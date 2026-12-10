@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة المشرف | لمحة كتاب</title><meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img class="logo" src="logo.png" alt=""><span>لوحة المشرف</span></a></div></header>
+<main class="wrap page" style="max-width:820px">
+<div id="msg"></div>
+<section id="login" class="box">
+ <h2>الدخول</h2>
+ <label class="field"><span>يوزر GitHub</span><input id="owner"></label>
+ <label class="field"><span>اسم المستودع (repo)</span><input id="repo"></label>
+ <label class="field"><span>المفتاح (Token) — يتحفظ في هذا الجهاز فقط</span><input id="token" type="password"></label>
+ <button class="btn main" id="loginBtn">دخول</button>
+</section>
+<div id="panel" hidden>
+ <section class="box">
+  <h2 id="fTitle">إضافة كتاب</h2>
+  <input type="hidden" id="editId">
+  <label class="field"><span>اسم الكتاب</span><input id="title"></label>
+  <label class="field"><span>الكاتب</span><input id="author"></label>
+  <div class="field"><span>التصنيفات (الأول تختارو هو الأساسي)</span><div class="chips" id="cats" style="flex-wrap:wrap"></div></div>
+  <label class="field"><span>لمحة عن الكتاب</span><textarea id="desc" rows="4"></textarea></label>
+  <label class="field"><span>رابط صورة الغلاف (اتركه فارغ = غلاف أوتوماتيكي)</span><input id="cover" dir="ltr"></label>
+  <label class="field"><span>رابط تيليغرام</span><input id="lt" dir="ltr"></label>
+  <label class="field"><span>رابط ميديا فاير</span><input id="lm" dir="ltr"></label>
+  <label class="field"><span>عدد الصفحات</span><input id="pages" inputmode="numeric"></label>
+  <label class="field" style="display:flex;gap:8px;align-items:center"><input id="featured" type="checkbox" style="width:auto"> ⭐ في «الأكثر تحميلا»</label>
+  <button class="btn main" id="saveBook">نشر الكتاب</button> <button class="btn" id="cancel" hidden>إلغاء التعديل</button>
+ </section>
+ <section class="box"><h2>الكتب المنشورة <small id="count"></small></h2><input id="filter" class="field" placeholder="بحث…" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)"><div id="blist"></div></section>
+ <section class="box">
+  <h2>الإعدادات</h2>
+  <label class="field"><span>الإيميل</span><input id="sEmail" dir="ltr"></label>
+  <label class="field"><span>يوزر تيليغرام</span><input id="sUser" dir="ltr"></label>
+  <label class="field"><span>رابط القناة</span><input id="sChan" dir="ltr"></label>
+  <label class="field"><span>كود إعلان فوق</span><textarea id="aTop" rows="2" dir="ltr"></textarea></label>
+  <label class="field"><span>كود إعلان بين الكتب</span><textarea id="aFeed" rows="2" dir="ltr"></textarea></label>
+  <label class="field"><span>كود إعلان صفحة الكتاب</span><textarea id="aBook" rows="2" dir="ltr"></textarea></label>
+  <button class="btn main" id="saveSet">حفظ الإعدادات</button>
+ </section>
+ <button class="btn" id="logout">خروج</button>
+</div>
+</main>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),API='https://api.github.com/repos/';
+let S={},books=[],cfg=null,shas={},sel=[];
+const store={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const say=(t,bad)=>{$('msg').innerHTML=`<div class="msg" style="${bad?'background:rgba(220,80,80,.25)':''}">${t}</div>`;scrollTo(0,0)};
+const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))),b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){const r=await fetch(API+S.owner+'/'+S.repo+'/contents/'+path,{...opt,headers:{Authorization:'token '+S.token,Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);return r.json()}
+async function load(name){const j=await gh(name+'?t='+Date.now());shas[name]=j.sha;const txt=b64d(j.content);return JSON.parse(txt.slice(txt.indexOf('=')+1).trim().replace(/;\s*$/,''))}
+async function save(name,varName,data,m){const body=`window.${varName} = ${JSON.stringify(data,null,2)};\n`;
+ const j=await gh(name,{method:'PUT',body:JSON.stringify({message:m,content:b64e(body),sha:shas[name]})});shas[name]=j.content.sha}
+$('owner').value=store.get('owner')||CONFIG.github.owner;$('repo').value=store.get('repo')||CONFIG.github.repo;$('token').value=store.get('token');
+$('loginBtn').onclick=async()=>{S={owner:$('owner').value.trim(),repo:$('repo').value.trim(),token:$('token').value.trim()};
+ try{books=await load('books.js');cfg=await load('config.js');['owner','repo','token'].forEach(k=>store.set(k,S[k]));$('login').hidden=true;$('panel').hidden=false;$('msg').innerHTML='';fill();list()}
+ catch(e){say('ماقدرناش ندخلو ('+e.message+'). تأكد من اليوزر، اسم المستودع، والمفتاح.',1)}};
+$('logout').onclick=()=>{store.set('token','');location.reload()};
+function chips(){$('cats').innerHTML=cfg.categories.map(c=>`<button type="button" class="chip${sel.includes(c.id)?' on':''}" data-c="${c.id}">${sel.includes(c.id)?(sel.indexOf(c.id)+1)+'. ':''}${c.ar}</button>`).join('')}
+$('cats').onclick=e=>{const c=e.target.dataset.c;if(!c)return;sel=sel.includes(c)?sel.filter(x=>x!==c):[...sel,c];chips()};
+function fill(){$('sEmail').value=cfg.email;$('sUser').value=cfg.telegramUser;$('sChan').value=cfg.channel;$('aTop').value=cfg.ads.top;$('aFeed').value=cfg.ads.feed;$('aBook').value=cfg.ads.book;chips()}
+function list(){const f=$('filter').value.trim();const L=books.filter(b=>!f||(b.title+b.author).includes(f));$('count').textContent=books.length;
+ $('blist').innerHTML=L.map(b=>`<div style="display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><div style="flex:1">${b.featured?'⭐ ':''}<b>${b.title.replace(/</g,'&lt;')}</b><br><small style="color:var(--muted)">${b.author.replace(/</g,'&lt;')}</small></div><button class="ib" data-e="${b.id}">تعديل</button><button class="ib" data-d="${b.id}">حذف</button></div>`).join('')}
+$('filter').oninput=list;
+const slug=s=>(s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'book')+'-'+Date.now().toString(36);
+function reset(){['editId','title','author','desc','cover','lt','lm','pages'].forEach(k=>$(k).value='');$('featured').checked=false;sel=[];chips();$('fTitle').textContent='إضافة كتاب';$('saveBook').textContent='نشر الكتاب';$('cancel').hidden=true}
+$('cancel').onclick=reset;
+$('blist').onclick=async e=>{const id=e.target.dataset.e||e.target.dataset.d;if(!id)return;const b=books.find(x=>x.id===id);
+ if(e.target.dataset.e){$('editId').value=id;$('title').value=b.title;$('author').value=b.author;$('desc').value=b.desc;$('cover').value=b.cover||'';$('lt').value=b.links.telegram||'';$('lm').value=b.links.mediafire||'';$('pages').value=b.pages||'';$('featured').checked=!!b.featured;sel=[...b.cats];chips();$('fTitle').textContent='تعديل: '+b.title;$('saveBook').textContent='حفظ التعديل';$('cancel').hidden=false;scrollTo(0,0);return}
+ if(e.target.dataset.c2!=='y'){e.target.dataset.c2='y';e.target.textContent='أكيد؟';return}
+ try{const nb=books.filter(x=>x.id!==id);await save('books.js','BOOKS',nb,'حذف: '+b.title);books=nb;list();say('تحذف «'+b.title+'». يختفي من الموقع خلال دقيقة.')}catch(err){say('ماتحذفش ('+err.message+'). عاود جرب.',1)}};
+$('saveBook').onclick=async()=>{if(!$('title').value.trim()||!$('author').value.trim()||!sel.length)return say('اكتب الاسم والكاتب واختار تصنيف واحد على الأقل.',1);
+ const id=$('editId').value,old=books.find(x=>x.id===id);
+ const b={id:id||slug($('title').value),title:$('title').value.trim(),author:$('author').value.trim(),cats:sel,desc:$('desc').value.trim(),cover:$('cover').value.trim(),pages:$('pages').value.trim(),date:old?old.date:new Date().toISOString().slice(0,10),featured:$('featured').checked,links:{telegram:$('lt').value.trim(),mediafire:$('lm').value.trim()}};
+ const nb=id?books.map(x=>x.id===id?b:x):[b,...books];$('saveBook').disabled=true;
+ try{await save('books.js','BOOKS',nb,(id?'تعديل: ':'إضافة: ')+b.title);books=nb;list();reset();say('تنشر «'+b.title+'». يبان في الموقع خلال دقيقة تقريبا.')}catch(err){say('ماتنشرش ('+err.message+'). عاود جرب.',1)}
+ $('saveBook').disabled=false};
+$('saveSet').onclick=async()=>{const n={...cfg,email:$('sEmail').value.trim(),telegramUser:$('sUser').value.trim().replace('@',''),channel:$('sChan').value.trim(),ads:{top:$('aTop').value,feed:$('aFeed').value,book:$('aBook').value}};
+ try{await save('config.js','CONFIG',n,'تحديث الإعدادات');cfg=n;say('تحفظت الإعدادات.')}catch(err){say('ماتحفظتش ('+err.message+').',1)}};
+</script>
+</body>
+</html>
