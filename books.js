@@ -55,7 +55,7 @@ window.BOOKS = [
   },
   {
     "id": "empty-template",
-    "title": "اسم الكتاب هنا",
+    "title": "الزمهرير",
     "author": "اسم الكاتب",
     "cats": [
       "sad"
