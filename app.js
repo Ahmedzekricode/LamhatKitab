@@ -45,7 +45,7 @@ const PAGES={
  dmca:{ar:`<p>نحترم حقوق المؤلفين ودور النشر. إذا كنت صاحب حقوق كتاب منشور هنا ولا تريد نشره، راسلنا مع اسم الكتاب ورابط صفحته وما يثبت ملكيتك، وسنحذفه خلال 48 ساعة.</p>`,en:`<p>We respect the rights of authors and publishers. If you own the rights to a book listed here and don't want it shared, send us the book's title, its page link and proof of ownership, and we will remove it within 48 hours.</p>`}};
 function page(k){return `<section class="page"><h1>${t(k)}</h1>${PAGES[k][lang]}${['contact','dmca'].includes(k)?contactBtns():''}<a class="back" href="#home">${t('back')}</a></section>`}
 function render(){
- const h=location.hash.slice(1)||'home';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ const h=decodeURIComponent(location.hash.slice(1))||'home';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  $('#bn').textContent=C.siteName[lang];$('#langBtn').textContent=lang==='ar'?'EN':'ع';$('#tgBtn').href=C.channel;
  $('#fnav').innerHTML=['about','contact','privacy','terms','dmca'].map(k=>`<a href="#${k}">${t(k)}</a>`).join('')+`<a href="${esc(C.channel)}" target="_blank" rel="noopener">${t('channel')}</a>`;
  $('#copy').textContent=`© ${new Date().getFullYear()} ${C.siteName[lang]}. ${t('rights')}.`;
