@@ -56,7 +56,7 @@ window.BOOKS = [
   {
     "id": "empty-template",
     "title": "الزمهرير",
-    "author": "اسم الكاتب",
+    "author": "أحمد آل حمدان",
     "cats": [
       "fantasy"
     ],
