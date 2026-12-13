@@ -6,6 +6,7 @@
 <link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>.rowi{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.rowi div{flex:1;min-width:0}.rowi small{color:var(--muted)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{color:var(--ink);font-size:.85rem;margin:4px 0}.sc{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-top:6px}details summary{cursor:pointer;font:700 1.2rem var(--fh);padding:4px 0}.cr{display:grid;grid-template-columns:1fr 1fr 110px 40px;gap:6px;margin:6px 0}.cr input,.cr select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px}#cprev{max-height:80px;border-radius:6px;margin-top:6px}.warn{background:rgba(230,160,60,.22)}</style>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="index.html"><img class="logo" src="logo.png" alt=""><span>لوحة المشرف</span></a></div></header>
@@ -15,75 +16,190 @@
  <h2>الدخول</h2>
  <label class="field"><span>يوزر GitHub</span><input id="owner"></label>
  <label class="field"><span>اسم المستودع (repo)</span><input id="repo"></label>
- <label class="field"><span>المفتاح (Token) — يتحفظ في هذا الجهاز فقط</span><input id="token" type="password"></label>
+ <label class="field"><span>المفتاح (Token): يتحفظ في هذا الجهاز فقط</span><input id="token" type="password"></label>
  <button class="btn main" id="loginBtn">دخول</button>
 </section>
 <div id="panel" hidden>
- <section class="box">
+ <div id="banner"></div>
+ <section class="box" id="form">
   <h2 id="fTitle">إضافة كتاب</h2>
-  <input type="hidden" id="editId">
-  <label class="field"><span>اسم الكتاب</span><input id="title"></label>
-  <label class="field"><span>الكاتب</span><input id="author"></label>
-  <div class="field"><span>التصنيفات (الأول تختارو هو الأساسي)</span><div class="chips" id="cats" style="flex-wrap:wrap"></div></div>
+  <label class="field"><span>اسم الكتاب *</span><input id="title"></label>
+  <label class="field"><span>الكاتب *</span><input id="author"></label>
+  <div class="g2">
+   <label class="field"><span>السلسلة (اختياري)</span><input id="series" list="sl"><datalist id="sl"></datalist></label>
+   <label class="field"><span>رقم الجزء</span><input id="part" inputmode="numeric"></label>
+  </div>
+  <div class="hint" id="serHint"></div>
+  <div class="field"><span>التصنيفات * (الأول هو الأساسي)</span><div class="chips" id="selCats" style="flex-wrap:wrap;padding:4px 0"></div>
+   <input id="catQ" placeholder="ابحث عن تصنيف…" style="width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px"><div class="sc" id="catList"></div></div>
   <label class="field"><span>لمحة عن الكتاب</span><textarea id="desc" rows="4"></textarea></label>
-  <label class="field"><span>رابط صورة الغلاف (اتركه فارغ = غلاف أوتوماتيكي)</span><input id="cover" dir="ltr"></label>
+  <label class="field"><span>رابط صورة الغلاف (فارغ = غلاف أوتوماتيكي)</span><input id="cover" dir="ltr"><img id="cprev" alt="" hidden></label>
   <label class="field"><span>رابط تيليغرام</span><input id="lt" dir="ltr"></label>
   <label class="field"><span>رابط ميديا فاير</span><input id="lm" dir="ltr"></label>
-  <label class="field"><span>عدد الصفحات</span><input id="pages" inputmode="numeric"></label>
+  <label class="field"><span>رابط بديل (اختياري)</span><input id="lx" dir="ltr"></label>
+  <label class="field"><span>عدد الصفحات (اختياري)</span><input id="pages" inputmode="numeric"></label>
   <label class="field" style="display:flex;gap:8px;align-items:center"><input id="featured" type="checkbox" style="width:auto"> ⭐ في «الأكثر تحميلا»</label>
-  <button class="btn main" id="saveBook">نشر الكتاب</button> <button class="btn" id="cancel" hidden>إلغاء التعديل</button>
+  <label class="field" id="applyBox" style="display:none;gap:8px;align-items:center"><input id="applySer" type="checkbox" style="width:auto"> طبّق الكاتب والتصنيفات على كل أجزاء السلسلة</label>
+  <button class="btn main" id="saveBook">نشر الكتاب</button> <button class="btn" id="cancel" hidden>إلغاء</button> <button class="btn" id="delBook" hidden style="color:#ff8a8a">حذف الكتاب</button>
  </section>
- <section class="box"><h2>الكتب المنشورة <small id="count"></small></h2><input id="filter" class="field" placeholder="بحث…" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)"><div id="blist"></div></section>
+ <section class="box"><h2>الكتب المنشورة <small id="count"></small></h2><input id="filter" placeholder="بحث…" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin-bottom:6px"><div id="blist"></div></section>
  <section class="box">
-  <h2>الإعدادات</h2>
+  <details><summary>الإعدادات</summary>
   <label class="field"><span>الإيميل</span><input id="sEmail" dir="ltr"></label>
   <label class="field"><span>يوزر تيليغرام</span><input id="sUser" dir="ltr"></label>
   <label class="field"><span>رابط القناة</span><input id="sChan" dir="ltr"></label>
+  <label class="field"><span>رابط الموقع (ينتهي بـ /)</span><input id="sUrl" dir="ltr"></label>
   <label class="field"><span>كود إعلان فوق</span><textarea id="aTop" rows="2" dir="ltr"></textarea></label>
   <label class="field"><span>كود إعلان بين الكتب</span><textarea id="aFeed" rows="2" dir="ltr"></textarea></label>
   <label class="field"><span>كود إعلان صفحة الكتاب</span><textarea id="aBook" rows="2" dir="ltr"></textarea></label>
-  <button class="btn main" id="saveSet">حفظ الإعدادات</button>
+  <button class="btn main" id="saveSet">حفظ الإعدادات</button></details>
  </section>
+ <section class="box"><details><summary>التصنيفات</summary><div id="catEd"></div><button class="btn" id="addCat">+ تصنيف جديد</button> <button class="btn main" id="saveCats">حفظ التصنيفات</button></details></section>
+ <section class="box"><details><summary>أدوات</summary><p class="meta">يعيد بناء صفحة لكل كتاب (لمحرك البحث وللمشاركة) وخريطة الموقع. استعملها مرة وحدة بعد التحديث، وكل ما بدلت رابط الموقع.</p><button class="btn main" id="rebuild">إعادة بناء الصفحات</button></details></section>
  <button class="btn" id="logout">خروج</button>
 </div>
 </main>
-<script src="config.js"></script>
+<script src="cats.js"></script>
+<script id="lib">
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+const AR={'ا':'a','أ':'a','إ':'i','آ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'a','و':'w','ي':'y','ى':'a','ؤ':'w','ئ':'y'};
+function slugify(t,ids){let s=String(t).split('').map(c=>AR[c]!==undefined?AR[c]:c).join('').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50).replace(/-$/,'')||'book';let r=s,i=2;while(ids.includes(r))r=s+'-'+i++;return r}
+const fmt=(v,d)=>`window.${v} = ${JSON.stringify(d,null,2)};\n`;
+function hue(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%360;return[20,35,45,170,190,205,215,0,150][h%9]}
+function pageHtml(b,cfg,cn){
+ const site=cfg.siteUrl,nm=cfg.siteName.ar,url=site+'books/'+encodeURIComponent(b.id)+'.html',L=b.links||{};
+ const desc=(b.desc||'').replace(/\s+/g,' ').slice(0,155),img=/^https?:/.test(b.cover||'')?b.cover:site+'logo.png';
+ const title=`تحميل ${b.title} PDF - ${b.author} | ${nm}`;
+ const ld={"@context":"https://schema.org","@type":"Book","name":b.title,"author":{"@type":"Person","name":b.author},"description":desc,"image":img,"inLanguage":"ar","url":url};
+ if(b.series)ld.isPartOf={"@type":"BookSeries","name":b.series};
+ const btn=(u,l,m)=>u?`<a class="btn${m?' main':''}" href="${esc(u)}" target="_blank" rel="noopener nofollow">${l}</a>`:'';
+ const h=hue(b.id),cov=b.cover?`<img src="${esc(b.cover)}" alt="${esc(b.title)}">`:`<div class="gen" style="background:linear-gradient(160deg,hsl(${h} 45% 30%),hsl(${h} 50% 12%))"><i>${esc(cn((b.cats||[])[0]))}</i><b>${esc(b.title)}</b><i>${esc(b.author)}</i></div>`;
+ return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(url)}">
+<meta property="og:type" content="book"><meta property="og:site_name" content="${esc(nm)}"><meta property="og:title" content="${esc(b.title+' - '+b.author)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(img)}"><meta property="og:url" content="${esc(url)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a101a">
+<link rel="icon" href="../icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}<\/script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}<\/script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="../index.html"><img class="logo" src="../logo.png" alt=""><span>${esc(nm)}</span></a></div></header>
+<main class="wrap">
+<article class="book"><div class="bk"><div class="cover">${cov}</div></div><div>
+<h1>${esc(b.title)}</h1><a class="by" href="../index.html#a-${encodeURIComponent(b.author)}">بقلم ${esc(b.author)}</a>
+${b.series?`<br><a class="ser" href="../index.html#s-${encodeURIComponent(b.series)}">سلسلة: ${esc(b.series)}${b.part?' · الجزء '+esc(b.part):''}</a>`:''}
+<div class="meta">${(b.cats||[]).map(c=>`<a class="tag" href="../index.html#c-${esc(c)}">${esc(cn(c))}</a>`).join(' ')}</div>
+<p class="desc">${esc(b.desc)}</p>
+<div class="dl">${btn(L.telegram,'تحميل من تيليغرام',1)}${btn(L.mediafire,'تحميل من ميديا فاير')}${btn(L.extra,'رابط تحميل بديل')}<a class="btn" href="../index.html">تصفح المكتبة</a></div>
+<p class="meta">إذا كنت صاحب حقوق هذا الكتاب، راسلنا ونحذفه. <a href="../index.html#dmca">حقوق النشر والإبلاغ</a></p>
+</div></article>
+</main>
+<footer><div class="wrap"><nav><a href="../index.html#about">من نحن</a><a href="../index.html#contact">تواصل معنا</a><a href="../index.html#privacy">سياسة الخصوصية</a><a href="../index.html#terms">شروط الاستخدام</a></nav><div>© ${esc(nm)}</div></div></footer>
+</body>
+</html>
+`}
+const sitemapXml=(books,site)=>`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${esc(site)}</loc></url>\n`+books.map(b=>`<url><loc>${esc(site+'books/'+encodeURIComponent(b.id)+'.html')}</loc>${b.date?`<lastmod>${esc(b.date)}</lastmod>`:''}</url>`).join('\n')+`\n</urlset>\n`;
+const robotsTxt=site=>`User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`;
+function warns(f){const w=[];if(!f.lt&&!f.lm&&!f.lx)w.push('ما حطيتش أي رابط تحميل');
+ if(f.lt&&!/^https:\/\/(t|telegram)\.me\//.test(f.lt))w.push('رابط تيليغرام ماشي من t.me');
+ if(f.lm&&!/^https?:\/\/(www\.)?mediafire\.com\//.test(f.lm))w.push('رابط ميديا فاير غير عادي');
+ if(f.lx&&!/^https?:\/\//.test(f.lx))w.push('الرابط البديل لازم يبدا بـ https');
+ if(f.cover&&!/^https:\/\//.test(f.cover))w.push('رابط الغلاف لازم يبدا بـ https');
+ if(!f.desc)w.push('ما كتبتش لمحة');return w}
+</script>
 <script>
-const $=id=>document.getElementById(id),API='https://api.github.com/repos/';
-let S={},books=[],cfg=null,shas={},sel=[];
+const $=id=>document.getElementById(id),GR=window.CATS_GR;
+let S={},books=[],cfg=null,sel=[],editId='',warned=false,delArm=false,catsEd=[];
 const store={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const say=(t,bad)=>{$('msg').innerHTML=`<div class="msg" style="${bad?'background:rgba(220,80,80,.25)':''}">${t}</div>`;scrollTo(0,0)};
-const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))),b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
-async function gh(path,opt={}){const r=await fetch(API+S.owner+'/'+S.repo+'/contents/'+path,{...opt,headers:{Authorization:'token '+S.token,Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);return r.json()}
-async function load(name){const j=await gh(name+'?t='+Date.now());shas[name]=j.sha;const txt=b64d(j.content);return JSON.parse(txt.slice(txt.indexOf('=')+1).trim().replace(/;\s*$/,''))}
-async function save(name,varName,data,m){const body=`window.${varName} = ${JSON.stringify(data,null,2)};\n`;
- const j=await gh(name,{method:'PUT',body:JSON.stringify({message:m,content:b64e(body),sha:shas[name]})});shas[name]=j.content.sha}
-$('owner').value=store.get('owner')||CONFIG.github.owner;$('repo').value=store.get('repo')||CONFIG.github.repo;$('token').value=store.get('token');
+const say=(t,c)=>{$('msg').innerHTML=`<div class="msg ${c||''}">${t}</div>`;scrollTo(0,0)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function api(p,o={}){const r=await fetch('https://api.github.com/repos/'+S.owner+'/'+S.repo+p,{...o,headers:{Authorization:'token '+S.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,100));return r.json()}
+async function load(n){const j=await api('/contents/'+n+'?t='+Date.now()),t=b64d(j.content);return JSON.parse(t.slice(t.indexOf('=')+1).trim().replace(/;\s*$/,''))}
+async function commit(files,msg){
+ const run=async fs=>{const br=(await api('')).default_branch,ref=await api('/git/ref/heads/'+br),base=ref.object.sha,bc=await api('/git/commits/'+base),tree=[];
+  for(let i=0;i<fs.length;i+=6)await Promise.all(fs.slice(i,i+6).map(async f=>{if(f.del)tree.push({path:f.path,mode:'100644',type:'blob',sha:null});else{const b=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:f.content,encoding:'utf-8'})});tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha})}}));
+  const nt=await api('/git/trees',{method:'POST',body:JSON.stringify({base_tree:bc.tree.sha,tree})}),nc=await api('/git/commits',{method:'POST',body:JSON.stringify({message:msg,tree:nt.sha,parents:[base]})});
+  await api('/git/refs/heads/'+br,{method:'PATCH',body:JSON.stringify({sha:nc.sha})})};
+ try{await run(files)}catch(e){if(files.some(f=>f.del)){await run(files.filter(f=>!f.del))}else throw e}}
+const allCats=()=>{const L=cfg.catsFull?[]:(window.CATS_DEF||[]).map(c=>({...c}));(cfg.categories||[]).forEach(c=>{const i=L.findIndex(x=>x.id===c.id);if(i<0)L.push({g:'other',...c});else Object.assign(L[i],c)});return L};
+const cn=id=>(allCats().find(c=>c.id===id)||{ar:id||''}).ar;
+const siteUrl=()=>{let u=cfg.siteUrl||`https://${S.owner.toLowerCase()}.github.io/${S.repo}/`;return u.endsWith('/')?u:u+'/'};
+$('owner').value=store.get('owner');$('repo').value=store.get('repo');$('token').value=store.get('token');
 $('loginBtn').onclick=async()=>{S={owner:$('owner').value.trim(),repo:$('repo').value.trim(),token:$('token').value.trim()};
- try{books=await load('books.js');cfg=await load('config.js');['owner','repo','token'].forEach(k=>store.set(k,S[k]));$('login').hidden=true;$('panel').hidden=false;$('msg').innerHTML='';fill();list()}
- catch(e){say('ماقدرناش ندخلو ('+e.message+'). تأكد من اليوزر، اسم المستودع، والمفتاح.',1)}};
+ try{books=await load('books.js');cfg=await load('config.js');['owner','repo','token'].forEach(k=>store.set(k,S[k]));$('login').hidden=true;$('panel').hidden=false;$('msg').innerHTML='';init()}
+ catch(e){say('ماقدرناش ندخلو ('+esc(e.message)+'). تأكد من اليوزر، اسم المستودع، والمفتاح.','warn')}};
 $('logout').onclick=()=>{store.set('token','');location.reload()};
-function chips(){$('cats').innerHTML=cfg.categories.map(c=>`<button type="button" class="chip${sel.includes(c.id)?' on':''}" data-c="${c.id}">${sel.includes(c.id)?(sel.indexOf(c.id)+1)+'. ':''}${c.ar}</button>`).join('')}
-$('cats').onclick=e=>{const c=e.target.dataset.c;if(!c)return;sel=sel.includes(c)?sel.filter(x=>x!==c):[...sel,c];chips()};
-function fill(){$('sEmail').value=cfg.email;$('sUser').value=cfg.telegramUser;$('sChan').value=cfg.channel;$('aTop').value=cfg.ads.top;$('aFeed').value=cfg.ads.feed;$('aBook').value=cfg.ads.book;chips()}
-function list(){const f=$('filter').value.trim();const L=books.filter(b=>!f||(b.title+b.author).includes(f));$('count').textContent=books.length;
- $('blist').innerHTML=L.map(b=>`<div style="display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><div style="flex:1">${b.featured?'⭐ ':''}<b>${b.title.replace(/</g,'&lt;')}</b><br><small style="color:var(--muted)">${b.author.replace(/</g,'&lt;')}</small></div><button class="ib" data-e="${b.id}">تعديل</button><button class="ib" data-d="${b.id}">حذف</button></div>`).join('')}
+function banner(){let h='';
+ if(!cfg.staticPages)h+=`<div class="box warn"><b>خطوة وحيدة:</b> اضغط «إعادة بناء الصفحات» (في أدوات) باش يتصنع لكل كتاب صفحة لـ Google ولمعاينة المشاركة.</div>`;
+ const d=store.get('lk_draft');if(d)h+=`<div class="box">عندك مسودة غير منشورة. <button class="btn" id="dRes">استرجاع</button> <button class="btn" id="dDel">حذف</button></div>`;
+ $('banner').innerHTML=h;if($('dRes'))$('dRes').onclick=()=>{setForm(JSON.parse(d));$('banner').innerHTML=''};if($('dDel'))$('dDel').onclick=()=>{store.set('lk_draft','');banner()}}
+function init(){banner();fillSet();pick();list();series();catEd()}
+const F=['title','author','series','part','desc','cover','lt','lm','lx','pages'];
+const getForm=()=>{const o={};F.forEach(k=>o[k]=$(k).value.trim());o.featured=$('featured').checked;o.sel=[...sel];o.editId=editId;return o};
+function setForm(o){F.forEach(k=>$(k).value=o[k]||'');$('featured').checked=!!o.featured;sel=[...(o.sel||[])];editId=o.editId||'';ui();pick()}
+function ui(){$('fTitle').textContent=editId?'تعديل الكتاب':'إضافة كتاب';$('saveBook').textContent=editId?'حفظ التعديل':'نشر الكتاب';$('cancel').hidden=!editId&&!store.get('lk_draft');$('delBook').hidden=!editId;warned=false;delArm=false;$('delBook').textContent='حذف الكتاب';
+ const sr=$('series').value.trim();$('applyBox').style.display=editId&&sr&&books.filter(b=>b.series===sr).length>1?'flex':'none';
+ const c=$('cover').value.trim();$('cprev').hidden=!/^https:/.test(c);if(!$('cprev').hidden)$('cprev').src=c}
+function reset(){setForm({});store.set('lk_draft','');ui()}
+let dt;document.getElementById('form').addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(()=>{const f=getForm();if(f.title||f.author||f.desc)store.set('lk_draft',JSON.stringify(f));ui()},400)});
+function pick(){const q=norm($('catQ').value),L=allCats();
+ $('selCats').innerHTML=sel.map((id,i)=>`<button type="button" class="chip on" data-x="${esc(id)}">${i+1}. ${esc(cn(id))} ✕</button>`).join('')||'<small style="color:var(--muted)">لم تختر تصنيفا بعد</small>';
+ $('catList').innerHTML=Object.keys(GR).map(g=>{const c=L.filter(x=>x.g===g&&!sel.includes(x.id)&&(!q||norm(x.ar+' '+x.en).includes(q)));return c.length?`<div><small style="color:var(--muted)">${GR[g][0]}</small><div class="chips" style="flex-wrap:wrap;padding:4px 0">${c.map(x=>`<button type="button" class="chip" data-a="${esc(x.id)}">${esc(x.ar)}</button>`).join('')}</div></div>`:''}).join('')}
+$('catQ').oninput=pick;
+$('catList').onclick=e=>{const a=e.target.dataset.a;if(a){sel.push(a);pick();$('form').dispatchEvent(new Event('input'))}};
+$('selCats').onclick=e=>{const x=e.target.dataset.x;if(x){sel=sel.filter(i=>i!==x);pick();$('form').dispatchEvent(new Event('input'))}};
+function series(){$('sl').innerHTML=[...new Set(books.map(b=>b.series).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('')}
+$('series').onchange=()=>{const s=$('series').value.trim(),sib=books.filter(b=>b.series===s);if(!sib.length||editId)return;
+ const last=sib.slice().sort((a,b)=>(+b.part||0)-(+a.part||0))[0];if(!$('author').value)$('author').value=last.author;if(!sel.length){sel=[...last.cats];pick()}if(!$('part').value)$('part').value=(+last.part||sib.length)+1;
+ $('serHint').textContent='تعمّرو الكاتب والتصنيفات ورقم الجزء من السلسلة. تقدر تبدلهم.';$('form').dispatchEvent(new Event('input'))};
+function list(){const f=norm($('filter').value),L=books.filter(b=>!f||norm(b.title+' '+b.author+' '+(b.series||'')).includes(f));$('count').textContent=books.length;
+ $('blist').innerHTML=L.map(b=>`<div class="rowi"><div>${b.featured?'⭐ ':''}<b>${esc(b.title)}</b><br><small>${esc(b.author)}${b.series?' · '+esc(b.series)+(b.part?' '+esc(b.part):''):''}</small></div><button class="ib" data-e="${esc(b.id)}">تعديل</button></div>`).join('')}
 $('filter').oninput=list;
-const slug=s=>(s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'book')+'-'+Date.now().toString(36);
-function reset(){['editId','title','author','desc','cover','lt','lm','pages'].forEach(k=>$(k).value='');$('featured').checked=false;sel=[];chips();$('fTitle').textContent='إضافة كتاب';$('saveBook').textContent='نشر الكتاب';$('cancel').hidden=true}
+$('blist').onclick=e=>{const id=e.target.dataset.e;if(!id)return;const b=books.find(x=>x.id===id);
+ setForm({title:b.title,author:b.author,series:b.series||'',part:b.part||'',desc:b.desc,cover:b.cover||'',lt:b.links.telegram||'',lm:b.links.mediafire||'',lx:b.links.extra||'',pages:b.pages||'',featured:b.featured,sel:b.cats,editId:id});scrollTo(0,0)};
 $('cancel').onclick=reset;
-$('blist').onclick=async e=>{const id=e.target.dataset.e||e.target.dataset.d;if(!id)return;const b=books.find(x=>x.id===id);
- if(e.target.dataset.e){$('editId').value=id;$('title').value=b.title;$('author').value=b.author;$('desc').value=b.desc;$('cover').value=b.cover||'';$('lt').value=b.links.telegram||'';$('lm').value=b.links.mediafire||'';$('pages').value=b.pages||'';$('featured').checked=!!b.featured;sel=[...b.cats];chips();$('fTitle').textContent='تعديل: '+b.title;$('saveBook').textContent='حفظ التعديل';$('cancel').hidden=false;scrollTo(0,0);return}
- if(e.target.dataset.c2!=='y'){e.target.dataset.c2='y';e.target.textContent='أكيد؟';return}
- try{const nb=books.filter(x=>x.id!==id);await save('books.js','BOOKS',nb,'حذف: '+b.title);books=nb;list();say('تحذف «'+b.title+'». يختفي من الموقع خلال دقيقة.')}catch(err){say('ماتحذفش ('+err.message+'). عاود جرب.',1)}};
-$('saveBook').onclick=async()=>{if(!$('title').value.trim()||!$('author').value.trim()||!sel.length)return say('اكتب الاسم والكاتب واختار تصنيف واحد على الأقل.',1);
- const id=$('editId').value,old=books.find(x=>x.id===id);
- const b={id:id||slug($('title').value),title:$('title').value.trim(),author:$('author').value.trim(),cats:sel,desc:$('desc').value.trim(),cover:$('cover').value.trim(),pages:$('pages').value.trim(),date:old?old.date:new Date().toISOString().slice(0,10),featured:$('featured').checked,links:{telegram:$('lt').value.trim(),mediafire:$('lm').value.trim()}};
- const nb=id?books.map(x=>x.id===id?b:x):[b,...books];$('saveBook').disabled=true;
- try{await save('books.js','BOOKS',nb,(id?'تعديل: ':'إضافة: ')+b.title);books=nb;list();reset();say('تنشر «'+b.title+'». يبان في الموقع خلال دقيقة تقريبا.')}catch(err){say('ماتنشرش ('+err.message+'). عاود جرب.',1)}
- $('saveBook').disabled=false};
-$('saveSet').onclick=async()=>{const n={...cfg,email:$('sEmail').value.trim(),telegramUser:$('sUser').value.trim().replace('@',''),channel:$('sChan').value.trim(),ads:{top:$('aTop').value,feed:$('aFeed').value,book:$('aBook').value}};
- try{await save('config.js','CONFIG',n,'تحديث الإعدادات');cfg=n;say('تحفظت الإعدادات.')}catch(err){say('ماتحفظتش ('+err.message+').',1)}};
+$('catQ').addEventListener('input',e=>e.stopPropagation());
+async function publish(){
+ const f=getForm();if(!f.title||!f.author||!f.sel.length)return say('اكتب الاسم والكاتب واختار تصنيف واحد على الأقل.','warn');
+ const w=warns(f);if(w.length&&!warned){warned=true;$('saveBook').textContent='نشر رغم التنبيهات';return say('تنبيهات:<br>• '+w.map(esc).join('<br>• '),'warn')}
+ const old=books.find(x=>x.id===editId),id=editId||slugify(f.title,books.map(b=>b.id));
+ const b={id,title:f.title,author:f.author,cats:f.sel,desc:f.desc,cover:f.cover,pages:f.pages,date:old?old.date:new Date().toISOString().slice(0,10),featured:f.featured,links:{telegram:f.lt,mediafire:f.lm,extra:f.lx}};
+ if(f.series){b.series=f.series;if(f.part)b.part=f.part}
+ let nb=editId?books.map(x=>x.id===editId?b:x):[b,...books],ch=[b];
+ if($('applySer').checked&&b.series){nb=nb.map(x=>x.series===b.series&&x.id!==b.id?{...x,author:b.author,cats:b.cats}:x);ch=nb.filter(x=>x.series===b.series)}
+ $('saveBook').disabled=true;
+ try{const files=[{path:'books.js',content:fmt('BOOKS',nb)},{path:'sitemap.xml',content:sitemapXml(nb,siteUrl())}];ch.forEach(x=>files.push({path:'books/'+x.id+'.html',content:pageHtml(x,{...cfg,siteUrl:siteUrl()},cn)}));
+  await commit(files,(editId?'تعديل: ':'إضافة: ')+b.title);books=nb;store.set('lk_draft','');reset();series();list();banner();say('تنشر «'+esc(b.title)+'». يبان في الموقع خلال دقيقة تقريبا.')}
+ catch(e){say('ماتنشرش ('+esc(e.message)+'). مسودتك محفوظة، عاود جرب.','warn')}
+ $('saveBook').disabled=false}
+$('saveBook').onclick=publish;
+$('delBook').onclick=async()=>{if(!delArm){delArm=true;$('delBook').textContent='أكيد؟ اضغط مرة أخرى';return}
+ const b=books.find(x=>x.id===editId),nb=books.filter(x=>x.id!==editId);
+ try{await commit([{path:'books.js',content:fmt('BOOKS',nb)},{path:'sitemap.xml',content:sitemapXml(nb,siteUrl())},{path:'books/'+editId+'.html',del:true}],'حذف: '+b.title);books=nb;reset();series();list();say('تحذف «'+esc(b.title)+'». يختفي من الموقع خلال دقيقة.')}
+ catch(e){say('ماتحذفش ('+esc(e.message)+'). عاود جرب.','warn')}};
+function fillSet(){$('sEmail').value=cfg.email;$('sUser').value=cfg.telegramUser;$('sChan').value=cfg.channel;$('sUrl').value=siteUrl();$('aTop').value=cfg.ads.top;$('aFeed').value=cfg.ads.feed;$('aBook').value=cfg.ads.book}
+$('saveSet').onclick=async()=>{const n={...cfg,email:$('sEmail').value.trim(),telegramUser:$('sUser').value.trim().replace('@',''),channel:$('sChan').value.trim(),siteUrl:$('sUrl').value.trim(),ads:{top:$('aTop').value,feed:$('aFeed').value,book:$('aBook').value}};
+ try{await commit([{path:'config.js',content:fmt('CONFIG',n)}],'تحديث الإعدادات');cfg=n;fillSet();say('تحفظت الإعدادات. إذا بدلت رابط الموقع اضغط «إعادة بناء الصفحات».')}catch(e){say('ماتحفظتش ('+esc(e.message)+').','warn')}};
+function catEd(){if(!catsEd.length)catsEd=allCats().map(c=>({...c}));
+ $('catEd').innerHTML=catsEd.map((c,i)=>`<div class="cr"><input value="${esc(c.ar)}" data-i="${i}" data-k="ar"><input value="${esc(c.en)}" data-i="${i}" data-k="en" dir="ltr"><select data-i="${i}" data-k="g">${Object.keys(GR).map(g=>`<option value="${g}"${c.g===g?' selected':''}>${GR[g][0]}</option>`).join('')}</select><button class="ib" data-d="${i}">✕</button></div>`).join('')}
+$('catEd').oninput=e=>{const{i,k}=e.target.dataset;if(i!==undefined)catsEd[i][k]=e.target.value};
+$('catEd').onclick=e=>{const d=e.target.dataset.d;if(d===undefined)return;const c=catsEd[d];if(books.some(b=>(b.cats||[]).includes(c.id))&&!confirm('فيه كتب تستعمل هذا التصنيف. تحذفو؟'))return;catsEd.splice(d,1);catEd()};
+$('addCat').onclick=()=>{catsEd.push({id:'c'+Date.now().toString(36),ar:'',en:'',g:'nov'});catEd()};
+$('saveCats').onclick=async()=>{const L=catsEd.filter(c=>c.ar.trim()).map(c=>({id:c.id,ar:c.ar.trim(),en:(c.en||c.ar).trim(),g:c.g}));const n={...cfg,categories:L,catsFull:true};
+ try{await commit([{path:'config.js',content:fmt('CONFIG',n)}],'تحديث التصنيفات');cfg=n;catsEd=[];catEd();pick();say('تحفظت التصنيفات.')}catch(e){say('ماتحفظتش ('+esc(e.message)+').','warn')}};
+$('rebuild').onclick=async()=>{const n={...cfg,siteUrl:siteUrl(),staticPages:true};$('rebuild').disabled=true;say('نبنيو '+books.length+' صفحة…');
+ try{const files=[{path:'config.js',content:fmt('CONFIG',n)},{path:'sitemap.xml',content:sitemapXml(books,n.siteUrl)},{path:'robots.txt',content:robotsTxt(n.siteUrl)}];books.forEach(b=>files.push({path:'books/'+b.id+'.html',content:pageHtml(b,n,cn)}));
+  await commit(files,'إعادة بناء الصفحات');cfg=n;banner();say('تبنات '+books.length+' صفحة والخريطة. تظهر في الموقع بعد دقيقة.')}catch(e){say('ماتبناتش ('+esc(e.message)+').','warn')}
+ $('rebuild').disabled=false};
 </script>
 </body>
 </html>
