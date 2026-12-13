@@ -22,7 +22,7 @@ window.BOOKS = [
   },
   {
     "id": "study-in-scarlet",
-    "title": "لاراسيا 2 إثارة ثأر",
+    "title": "لاراسيا إثارة ثأر",
     "author": "نجاح سلامة",
     "cats": [
       "fantasy",
