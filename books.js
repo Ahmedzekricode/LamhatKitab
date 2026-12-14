@@ -186,7 +186,7 @@ window.BOOKS = [
       "mediafire": "https://www.mediafire.com/file/su4vpp14yyol3mk/الزمهرير+5+.pdf/file",
       "extra": ""
     },
-    "series": "أبابيل",
+    "series": "ملحمة الطين والنار",
     "part": "5"
   }
 ];
