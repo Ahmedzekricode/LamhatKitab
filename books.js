@@ -161,7 +161,7 @@ window.BOOKS = [
     "featured": true,
     "links": {
       "telegram": "https://t.me/LamhatKitab/1440",
-      "mediafire": "",
+      "mediafire": "https://www.mediafire.com/file/lfij9ml2t91njft/مئة+وتسعة+109+.pdf/file",
       "extra": ""
     },
     "series": "متلازمة فريجولي",
