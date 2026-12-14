@@ -11,9 +11,9 @@ window.BOOKS = [
     "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797251885/c6ec9027954592a0231f307e6051d7c0.jpg",
     "pages": "",
     "date": "2026-12-14",
-    "featured": false,
+    "featured": true,
     "links": {
-      "telegram": "",
+      "telegram": "https://t.me/LamhatKitab/112",
       "mediafire": "https://www.mediafire.com/file/nmr3jsb6q9l1jzd/%25D8%25A7%25D8%25A8%25D8%25A7%25D8%25A8%25D9%258A%25D9%2584_1_.pdf/file",
       "extra": ""
     },
