@@ -162,7 +162,7 @@ window.BOOKS = [
     "featured": true,
     "links": {
       "telegram": "https://t.me/LamhatKitab/1127",
-      "mediafire": "",
+      "mediafire": "https://www.mediafire.com/file/su4vpp14yyol3mk/الزمهرير+5+.pdf/file",
       "extra": ""
     },
     "series": "أبابيل",
