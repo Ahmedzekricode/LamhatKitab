@@ -204,7 +204,7 @@ window.BOOKS = [
     "featured": false,
     "links": {
       "telegram": "https://t.me/LamhatKitab/1365",
-      "mediafire": "",
+      "mediafire": "https://www.mediafire.com/file/smejnc5j0coctyi/%25D8%25B8%25D9%2584_%25D8%25A7%25D9%2584%25D9%2586%25D8%25B9%25D9%258A%25D9%2585_%25D8%25AF%25D8%25A7%25D9%2588_2_.pdf/file",
       "extra": ""
     },
     "series": "داو",
