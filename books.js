@@ -1,5 +1,27 @@
 window.BOOKS = [
   {
+    "id": "larasya-astwra-mndthra",
+    "title": "لاراسيا أسطورة مندثرة",
+    "author": "نجاح سلامة",
+    "cats": [
+      "fantasy",
+      "mystery",
+      "scifi"
+    ],
+    "desc": "• تنطلق من فرضية وجود حضارات ذكية ومتقدمة حكمت الأرض قبل ملايين السنين، وتداخل ذلك مع حكايات الكائنات الليلية ومصاصي الدماء (المعروفين بأسماء مثل النزّافة أو أحفاد دراكولا) واندثار عصرهم.\n• تتابع الرواية كيريل (صاحب الدماء الباردة الأول) وهو ينتقل إلى ممالك البشر وسط أجواء من الغموض والانتقام ومواجهة الجرائم والأسرار المنسية.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797311315/4e79e1d7a2cde4b4dd6cba6ebe880498.jpg",
+    "pages": "",
+    "date": "2026-12-15",
+    "featured": true,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/uc7mh77pv926zge/لاراسيا+.pdf/file",
+      "extra": ""
+    },
+    "series": "لاراسيا",
+    "part": "1"
+  },
+  {
     "id": "hql-altfah",
     "title": "حقل التفاح",
     "author": "منال معشي",
