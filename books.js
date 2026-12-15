@@ -290,7 +290,7 @@ window.BOOKS = [
     "featured": false,
     "links": {
       "telegram": "https://t.me/LamhatKitab/1364",
-      "mediafire": "",
+      "mediafire": "https://www.mediafire.com/file/3wih6pt5fe5qo0p/%25D8%25AF%25D8%25A7%25D9%2588_.pdf/file",
       "extra": ""
     },
     "series": "داو",
