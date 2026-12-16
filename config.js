@@ -291,5 +291,7 @@ window.CONFIG = {
       "g": "edu"
     }
   ],
-  "catsFull": true
+  "catsFull": true,
+  "siteUrl": "https://ahmedzekricode.github.io/LamhatKitab/",
+  "staticPages": true
 };
