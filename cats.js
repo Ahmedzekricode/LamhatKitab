@@ -1,7 +1,7 @@
-window.CATS_GR={nov:['روايات وقصص','Novels & stories'],rel:['كتب دينية','Religious'],self:['تطوير الذات','Self-growth'],know:['معرفة وعلوم','Knowledge'],lit:['أدب وسير','Literature'],edu:['تعليم وأطفال','Education & kids'],other:['أخرى','Other']};
-window.CATS_DEF=('crime|بوليسية|Crime|nov;thriller|تشويق وإثارة|Thriller|nov;mystery|غموض|Mystery|nov;horror|رعب|Horror|nov;dark|دارك|Dark|nov;sad|حزينة|Sad|nov;romance|رومانسية|Romance|nov;fantasy|فانتازيا|Fantasy|nov;scifi|خيال علمي|Sci-fi|nov;dystopia|ديستوبيا|Dystopian|nov;history|تاريخية|Historical|nov;social|اجتماعية|Social|nov;adventure|مغامرات|Adventure|nov;drama|دراما|Drama|nov;comedy|كوميديا|Comedy|nov;war|حرب|War|nov;supernatural|خوارق|Supernatural|nov;classic|كلاسيكيات|Classics|nov;shorts|قصص قصيرة|Short stories|nov;'+
-'religion|دينية عامة|Religious|rel;fiqh|فقه|Fiqh|rel;seerah|سيرة نبوية|Seerah|rel;tafsir|تفسير وعلوم القرآن|Quran studies|rel;hadith|حديث|Hadith|rel;aqeedah|عقيدة|Creed|rel;tazkiya|رقائق وتزكية|Spirituality|rel;'+
-'selfhelp|تنمية بشرية|Self-help|self;psych|علم نفس|Psychology|self;family|علاقات وأسرة|Relationships|self;business|أعمال ونجاح|Business|self;'+
-'philo|فلسفة|Philosophy|know;histnf|تاريخ وحضارات|History|know;politics|سياسة واجتماع|Politics|know;science|علوم|Science|know;health|صحة|Health|know;tech|تقنية وبرمجة|Tech|know;economy|اقتصاد ومال|Economy|know;languages|لغات|Languages|know;'+
-'poetry|شعر|Poetry|lit;essays|مقالات ونصوص|Essays|lit;bio|سير وتراجم|Biography|lit;memoir|مذكرات ويوميات|Memoirs|lit;theatre|مسرح|Theatre|lit;'+
-'study|علمية ودراسية|Study|edu;kids|كتب الأطفال|Kids|edu').split(';').map(s=>{const[a,b,c,d]=s.split('|');return{id:a,ar:b,en:c,g:d}});
+window.CATS_GR={nov:['روايات وقصص'],rel:['كتب دينية'],self:['تطوير الذات'],know:['معرفة وعلوم'],lit:['أدب وسير'],edu:['تعليم وأطفال'],other:['أخرى']};
+window.CATS_DEF=('crime|بوليسية|nov;thriller|تشويق وإثارة|nov;mystery|غموض|nov;horror|رعب|nov;dark|دارك|nov;sad|حزينة|nov;romance|رومانسية|nov;fantasy|فانتازيا|nov;scifi|خيال علمي|nov;dystopia|ديستوبيا|nov;history|تاريخية|nov;social|اجتماعية|nov;adventure|مغامرات|nov;drama|دراما|nov;comedy|كوميديا|nov;war|حرب|nov;supernatural|خوارق|nov;classic|كلاسيكيات|nov;shorts|قصص قصيرة|nov;'+
+'religion|دينية عامة|rel;fiqh|فقه|rel;seerah|سيرة نبوية|rel;tafsir|تفسير وعلوم القرآن|rel;hadith|حديث|rel;aqeedah|عقيدة|rel;tazkiya|رقائق وتزكية|rel;'+
+'selfhelp|تنمية بشرية|self;psych|علم نفس|self;family|علاقات وأسرة|self;business|أعمال ونجاح|self;'+
+'philo|فلسفة|know;histnf|تاريخ وحضارات|know;politics|سياسة واجتماع|know;science|علوم|know;health|صحة|know;tech|تقنية وبرمجة|know;economy|اقتصاد ومال|know;languages|لغات|know;'+
+'poetry|شعر|lit;essays|مقالات ونصوص|lit;bio|سير وتراجم|lit;memoir|مذكرات ويوميات|lit;theatre|مسرح|lit;'+
+'study|علمية ودراسية|edu;kids|كتب الأطفال|edu').split(';').map(s=>{const[a,b,d]=s.split('|');return{id:a,ar:b,g:d}});
