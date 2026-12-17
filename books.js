@@ -309,6 +309,29 @@ window.BOOKS = [
     "part": "4"
   },
   {
+    "id": "albarwn",
+    "title": "البارون",
+    "author": "شهد قربان",
+    "cats": [
+      "mystery",
+      "thriller",
+      "romance"
+    ],
+    "desc": "• الحبكة والموضوع: تعود «روبي» إلى «مارسيل» متأملة في بداية جديدة، لكنها تصطدم ببروده وعاداته التي لا تتغير، وسط صراع نفسي وخيانة وخطر يطاردها في لعبة يديرها «البارون» في أجواء عصابات ومافيا وتشويق.\n• الطابع والأسلوب: تطرح صدمات ما بعد الصدمة، وتعتمد فصولًا قصيرة معنونة ومذكرات روبي، وتُصنّف للبالغين.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797515299/de3c16e19cf0046a56aaa73060e4c653.jpg",
+    "pages": "",
+    "date": "2026-12-17",
+    "added": 1797516291578,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/mbywuyflqmr0u33/%25D8%25A7%25D9%2584%25D8%25A8%25D8%25A7%25D8%25B1%25D9%2588%25D9%2586_.pdf/file",
+      "extra": ""
+    },
+    "series": "005",
+    "part": "3"
+  },
+  {
     "id": "amaryta",
     "title": "أماريتا",
     "author": "عمرو عبد الحميد",
