@@ -37,8 +37,8 @@ window.BOOKS = [
     "added": 1797511588837,
     "featured": false,
     "links": {
-      "telegram": "",
-      "mediafire": "https://www.mediafire.com/file/olomi10516nyegr/في+قلبي+أنثى+عبرية+.pdf/file",
+      "telegram": "https://t.me/LamhatKitab/60",
+      "mediafire": "",
       "extra": ""
     }
   },
