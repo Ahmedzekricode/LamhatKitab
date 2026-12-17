@@ -27,7 +27,7 @@
   <label class="field"><span>الكاتب *</span><input id="author"></label>
   <div class="g2">
    <label class="field"><span>السلسلة (اختياري)</span><input id="series" list="sl"><datalist id="sl"></datalist></label>
-   <label class="field"><span>رقم الجزء</span><input id="part" inputmode="numeric"></label>
+   <label class="field"><span>رقم الجزء (اختياري: 2 أو 1.5 أو 0، وفارغ = كتاب تابع للسلسلة بلا رقم)</span><input id="part" inputmode="decimal"></label>
   </div>
   <div class="hint" id="serHint"></div>
   <div class="field"><span>التصنيفات * (الأول هو الأساسي)</span><div class="chips" id="selCats" style="flex-wrap:wrap;padding:4px 0"></div>
@@ -157,9 +157,10 @@ function pick(){const q=norm($('catQ').value),L=allCats();
 $('catQ').oninput=pick;
 $('catList').onclick=e=>{const a=e.target.dataset.a;if(a){sel.push(a);pick();$('form').dispatchEvent(new Event('input'))}};
 $('selCats').onclick=e=>{const x=e.target.dataset.x;if(x){sel=sel.filter(i=>i!==x);pick();$('form').dispatchEvent(new Event('input'))}};
+const b0=n=>Number.isInteger(n)&&n>=0;
 function series(){$('sl').innerHTML=[...new Set(books.map(b=>b.series).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('')}
 $('series').onchange=()=>{const s=$('series').value.trim(),sib=books.filter(b=>b.series===s);if(!sib.length||editId)return;
- const last=sib.slice().sort((a,b)=>(+b.part||0)-(+a.part||0))[0];if(!$('author').value)$('author').value=last.author;if(!sel.length){sel=[...last.cats];pick()}if(!$('part').value)$('part').value=(+last.part||sib.length)+1;
+ const pn=b=>b.part===undefined||b.part===''?-1:+b.part,last=sib.slice().sort((a,b)=>pn(b)-pn(a))[0],ints=sib.map(b=>+b.part).filter(n=>b0(n));if(!$('author').value)$('author').value=last.author;if(!sel.length){sel=[...last.cats];pick()}if(!$('part').value)$('part').value=ints.length?Math.max(...ints)+1:1;
  $('serHint').textContent='تعمّرو الكاتب والتصنيفات ورقم الجزء من السلسلة. تقدر تبدلهم.';$('form').dispatchEvent(new Event('input'))};
 function list(){const f=norm($('filter').value),L=books.filter(b=>!f||norm(b.title+' '+b.author+' '+(b.series||'')).includes(f));$('count').textContent=books.length;
  $('blist').innerHTML=L.map(b=>`<div class="rowi"><div>${b.featured?'⭐ ':''}<b>${esc(b.title)}</b><br><small>${esc(b.author)}${b.series?' · '+esc(b.series)+(b.part?' '+esc(b.part):''):''}</small></div><button class="ib" data-e="${esc(b.id)}">تعديل</button></div>`).join('')}
@@ -171,6 +172,7 @@ $('catQ').addEventListener('input',e=>e.stopPropagation());
 function ins(arr,b){const n=arr.slice();n.splice(Math.floor(Math.random()*(n.length+1)),0,b);return n}
 async function publish(){
  const f=getForm();if(!f.title||!f.author||!f.sel.length)return say('اكتب الاسم والكاتب واختار تصنيف واحد على الأقل.','warn');
+ if(f.part){const p=f.part.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[,،٫]/g,'.');if(!/^\d+(\.\d+)?$/.test(p))return say('رقم الجزء لازم يكون رقم مثل 2 أو 1.5 أو 0، ولا خليه فارغ.','warn');f.part=String(+p)}
  const w=warns(f);if(w.length&&!warned){warned=true;$('saveBook').textContent='نشر رغم التنبيهات';return say('تنبيهات:<br>• '+w.map(esc).join('<br>• '),'warn')}
  const old=books.find(x=>x.id===editId),id=editId||slugify(f.title,books.map(b=>b.id));
  const b={id,title:f.title,author:f.author,cats:f.sel,desc:f.desc,cover:f.cover,pages:f.pages,date:old?old.date:new Date().toISOString().slice(0,10),added:old?old.added:Date.now(),featured:f.featured,links:{telegram:f.lt,mediafire:f.lm,extra:f.lx}};

@@ -8,7 +8,7 @@ const GR=window.CATS_GR||{other:['أخرى']};
 const CATS=C.catsFull?[]:(window.CATS_DEF||[]).map(c=>({...c}));
 (C.categories||[]).forEach(c=>{const i=CATS.findIndex(x=>x.id===c.id);if(i<0)CATS.push({g:'other',...c});else Object.assign(CATS[i],c)});
 const T={
-ar:{search:'ابحث باسم الكتاب أو الكاتب أو السلسلة…',all:'الكل',newest:'وصل حديثا',top:'الأكثر تحميلا',library:'المكتبة',books:'كتاب',none:'ما لقيناش كتاب بهذا الاسم. جرب كلمة أخرى أو اقترح علينا الكتاب.',suggest:'اقترح كتابا',by:'بقلم',pages:'صفحة',dlT:'تحميل من تيليغرام',dlM:'تحميل من ميديا فاير',dlX:'رابط تحميل بديل',soon:'رابط التحميل يوصل قريبا.',back:'رجوع للمكتبة',notfound:'هذا الكتاب ماكانش، ربما تنحى.',about:'من نحن',contact:'تواصل معنا',privacy:'سياسة الخصوصية',terms:'شروط الاستخدام',dmca:'حقوق النشر والإبلاغ',channel:'قناة التيليغرام',rights:'جميع الحقوق محفوظة',report:'إذا كنت صاحب حقوق أحد هذه الكتب، راسلنا ونحذفه.',emailUs:'راسلنا بالإيميل',tgUs:'راسلنا على تيليغرام',part:'الجزء',inSeries:'سلسلة',prev:'الجزء السابق',next:'الجزء التالي',more:'عرض المزيد',left:'باقي',share:'مشاركة',copied:'تم نسخ الرابط',related:'كتب مشابهة',allCats:'كل التصنيفات',series:'السلاسل',allSer:'كل السلاسل',isnew:'جديد'}};
+ar:{search:'ابحث باسم الكتاب أو الكاتب أو السلسلة…',all:'الكل',newest:'وصل حديثا',top:'الأكثر تحميلا',library:'المكتبة',books:'كتاب',none:'ما لقيناش كتاب بهذا الاسم. جرب كلمة أخرى أو اقترح علينا الكتاب.',suggest:'اقترح كتابا',by:'بقلم',pages:'صفحة',dlT:'تحميل من تيليغرام',dlM:'تحميل من ميديا فاير',dlX:'رابط تحميل بديل',soon:'رابط التحميل يوصل قريبا.',back:'رجوع للمكتبة',notfound:'هذا الكتاب ماكانش، ربما تنحى.',about:'من نحن',contact:'تواصل معنا',privacy:'سياسة الخصوصية',terms:'شروط الاستخدام',dmca:'حقوق النشر والإبلاغ',channel:'قناة التيليغرام',rights:'جميع الحقوق محفوظة',report:'إذا كنت صاحب حقوق أحد هذه الكتب، راسلنا ونحذفه.',emailUs:'راسلنا بالإيميل',tgUs:'راسلنا على تيليغرام',part:'الجزء',inSeries:'سلسلة',prev:'الجزء السابق',next:'الجزء التالي',more:'عرض المزيد',left:'باقي',share:'مشاركة',copied:'تم نسخ الرابط',related:'كتب مشابهة',allCats:'كل التصنيفات',series:'السلاسل',extras:'أجزاء خاصة وكتب بلا رقم',allSer:'كل السلاسل',isnew:'جديد'}};
 const t=k=>T[lang][k],$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
@@ -20,11 +20,21 @@ function hue(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%360;return[2
 const gen=b=>{const h=hue(b.id);return `<div class="gen" style="background:linear-gradient(160deg,hsl(${h} 45% 30%),hsl(${h} 50% 12%))"><i>${esc(catName((b.cats||[])[0]))}</i><b>${esc(b.title)}</b><i>${esc(b.author)}</i></div>`};
 const cover=(b,nb)=>`<div class="bk"><div class="cover">${b.cover?`<img src="${esc(b.cover)}" alt="${esc(b.title)}" loading="lazy">`:gen(b)}</div>${!nb&&isNew(b)?`<span class="bdg new">${t('isnew')}</span>`:''}${!nb&&b.part?`<span class="bdg part">${t('part')} ${esc(b.part)}</span>`:''}</div>`;
 const card=b=>`<a class="card" href="#b-${encodeURIComponent(b.id)}">${cover(b)}<h3>${esc(b.title)}</h3><p>${esc(b.author)}</p><span class="tag">${esc(catName((b.cats||[])[0]))}</span></a>`;
+const isMain=b=>Number.isInteger(num(b))&&num(b)>=1;
+const sk=b=>{const n=num(b);return isNaN(n)?1e9:n};
 const num=b=>(b.part===undefined||b.part==='')?NaN:+b.part;
 function seriesList(){const m=new Map();B.forEach((b,i)=>{if(!b.series)return;if(!m.has(b.series))m.set(b.series,[]);m.get(b.series).push({b,i})});
- return[...m].map(([name,L])=>{const ok=L.filter(o=>num(o.b)>=1).sort((x,y)=>num(x.b)-num(y.b)),al=L.filter(o=>!isNaN(num(o.b))).sort((x,y)=>num(x.b)-num(y.b)),rep=(ok[0]||al[0]||L[0]);return{name,rep:rep.b,pos:rep.i,n:L.length}}).sort((x,y)=>x.pos-y.pos)}
+ return[...m].map(([name,L])=>{const ok=L.filter(o=>num(o.b)>=1).sort((x,y)=>num(x.b)-num(y.b)),al=L.filter(o=>!isNaN(num(o.b))).sort((x,y)=>num(x.b)-num(y.b)),rep=(ok[0]||al[0]||L[0]),mn=L.filter(o=>isMain(o.b)).length;return{name,rep:rep.b,pos:rep.i,n:mn||L.length}}).sort((x,y)=>x.pos-y.pos)}
 const scount=n=>n===2?'جزآن':n<=10?n+' أجزاء':n+' جزءا';
 const scard=s=>`<a class="card" href="#s-${encodeURIComponent(s.name)}">${cover({...s.rep,title:s.name},1).replace(/<\/div>$/,`<span class="bdg part">${scount(s.n)}</span></div>`)}<h3>${esc(s.name)}</h3><p>${esc(s.rep.author)}</p></a>`;
+function seriesDetail(name){const L=B.filter(b=>b.series===name);
+ if(!L.length)return `<p class="empty">${t('notfound')}</p><a class="back" href="#home">${t('back')}</a>`;
+ document.title=name+' | '+C.siteName[lang];
+ const main=L.filter(isMain).sort((x,y)=>num(x)-num(y)),ex=L.filter(b=>!isMain(b)).sort((x,y)=>sk(x)-sk(y)),rep=main[0]||ex[0];
+ return `<section class="page"><h1>${esc(name)}</h1><p class="meta">${t('by')} <a class="by" href="#a-${encodeURIComponent(rep.author)}">${esc(rep.author)}</a> · ${scount(main.length||L.length)}</p>
+ ${main.length?`<div class="grid">${main.map(card).join('')}</div>`:''}
+ ${ex.length?`<h2>${main.length?t('extras'):t('books')}</h2><div class="grid">${ex.map(card).join('')}</div>`:''}
+ <a class="back" href="#series">${t('allSer')}</a></section>`}
 const seriesPage=()=>`<section class="page"><h1>${t('allSer')}</h1><div class="grid">${seriesList().map(scard).join('')}</div><a class="back" href="#home">${t('back')}</a></section>`;
 const ad=k=>`<div class="ad">${C.ads&&C.ads[k]||''}</div>`;
 function chipsHtml(){const n={};B.forEach(b=>(b.cats||[]).forEach(c=>n[c]=(n[c]||0)+1));
@@ -35,7 +45,7 @@ function home(){return `<section class="hero"><img class="logo" src="logo.png" a
 function list(){
  const s=norm(q),ws=s.split(' ').filter(Boolean);
  const f=B.filter(b=>(cat==='all'||(b.cats||[]).includes(cat))&&(!ws.length||ws.every(w=>norm(b.title+' '+b.author+' '+(b.series||'')).includes(w))));
- if(s&&f.some(b=>norm(b.series)===s))f.sort((a,b)=>((norm(a.series)===s?0:1)-(norm(b.series)===s?0:1))||((+a.part||0)-(+b.part||0)));
+ if(s&&f.some(b=>norm(b.series)===s))f.sort((a,b)=>((norm(a.series)===s?0:1)-(norm(b.series)===s?0:1))||(sk(a)-sk(b)));
  let h='';
  if(!s&&cat==='all'){const top=B.filter(b=>b.featured);
   if(top.length)h+=`<h2>${t('top')}</h2><div class="row">${top.map(card).join('')}</div>`;
@@ -54,7 +64,7 @@ function catsPage(){const n={};B.forEach(b=>(b.cats||[]).forEach(c=>n[c]=(n[c]||
 function book(id){const b=B.find(x=>x.id===id);
  if(!b)return `<p class="empty">${t('notfound')}</p><a class="back" href="#home">${t('back')}</a>`;
  document.title=b.title+' | '+C.siteName[lang];const L=b.links||{},ar=lang==='ar';
- const ser=b.series?B.filter(x=>x.series===b.series).sort((x,y)=>(+x.part||0)-(+y.part||0)):[],i=ser.findIndex(x=>x.id===b.id),pv=ser[i-1],nx=ser[i+1];
+ const ser=b.series?B.filter(x=>x.series===b.series).sort((x,y)=>sk(x)-sk(y)):[],i=ser.findIndex(x=>x.id===b.id),pv=ser[i-1],nx=ser[i+1];
  const dl=(L.telegram?`<a class="btn main" href="${esc(L.telegram)}" target="_blank" rel="noopener">${I.tg} ${t('dlT')}</a>`:'')+(L.mediafire?`<a class="btn" href="${esc(L.mediafire)}" target="_blank" rel="noopener">${t('dlM')}</a>`:'')+(L.extra?`<a class="btn" href="${esc(L.extra)}" target="_blank" rel="noopener">${t('dlX')}</a>`:'');
  const rel=B.filter(x=>x.id!==b.id).map(x=>({x,s:(x.author===b.author?2:0)+(x.cats||[]).filter(c=>(b.cats||[]).includes(c)).length+(b.series&&x.series===b.series?3:0)})).filter(o=>o.s>0).sort((p,r)=>r.s-p.s).slice(0,8).map(o=>o.x);
  return `<article class="book">${cover(b,1)}<div><h1>${esc(b.title)}</h1><a class="by" href="#a-${encodeURIComponent(b.author)}">${t('by')} ${esc(b.author)}</a>
@@ -70,7 +80,7 @@ function toast(m){const d=document.createElement('div');d.className='toast';d.te
 function render(reset){
  const raw=location.hash.slice(1)||'home';let h=raw;try{h=decodeURIComponent(raw)}catch(e){}
  if(h!==last){last=h;shown=PAGE;
-  if(h==='home'){cat='all';q=''}else if(h.startsWith('c-')){cat=h.slice(2);q=''}else if(h.startsWith('s-')||h.startsWith('a-')){cat='all';q=h.slice(2)}}
+  if(h==='home'){cat='all';q=''}else if(h.startsWith('c-')){cat=h.slice(2);q=''}else if(h.startsWith('a-')){cat='all';q=h.slice(2)}}
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  $('#bn').textContent=C.siteName[lang];$('#tgBtn').href=C.channel;
  $('#themeBtn').innerHTML=document.documentElement.dataset.theme==='light'?I.moon:I.sun;
@@ -80,6 +90,7 @@ function render(reset){
  if(h.startsWith('b-')){app.innerHTML=book(h.slice(2));const s=$('#shareBtn');if(s)s.onclick=async()=>{const b=B.find(x=>x.id===h.slice(2)),d={title:b.title,text:b.title+' — '+C.siteName[lang],url:C.staticPages?new URL('books/'+encodeURIComponent(b.id)+'.html',new URL('.',location.href)).href:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast(t('copied'))}}catch(e){}}}
  else if(h==='cats')app.innerHTML=catsPage();
  else if(h==='series')app.innerHTML=seriesPage();
+ else if(h.startsWith('s-'))app.innerHTML=seriesDetail(h.slice(2));
  else if(P[h])app.innerHTML=page(h);
  else{app.innerHTML=home();list();
   $('#q').oninput=e=>{q=e.target.value;shown=PAGE;list()};
