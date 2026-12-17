@@ -42,7 +42,7 @@
   <label class="field" id="applyBox" style="display:none;gap:8px;align-items:center"><input id="applySer" type="checkbox" style="width:auto"> طبّق الكاتب والتصنيفات على كل أجزاء السلسلة</label>
   <button class="btn main" id="saveBook">نشر الكتاب</button> <button class="btn" id="cancel" hidden>إلغاء</button> <button class="btn" id="delBook" hidden style="color:#ff8a8a">حذف الكتاب</button>
  </section>
- <section class="box"><h2>الكتب المنشورة <small id="count"></small></h2><input id="filter" placeholder="بحث…" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin-bottom:6px"><div id="blist"></div></section>
+ <section class="box"><details><summary>الكتب المنشورة <small id="count"></small></summary><input id="filter" placeholder="بحث…" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin-bottom:6px"><div id="blist"></div></details></section>
  <section class="box">
   <details><summary>الإعدادات</summary>
   <label class="field"><span>الإيميل</span><input id="sEmail" dir="ltr"></label>
@@ -168,13 +168,14 @@ $('blist').onclick=e=>{const id=e.target.dataset.e;if(!id)return;const b=books.f
  setForm({title:b.title,author:b.author,series:b.series||'',part:b.part||'',desc:b.desc,cover:b.cover||'',lt:b.links.telegram||'',lm:b.links.mediafire||'',lx:b.links.extra||'',pages:b.pages||'',featured:b.featured,sel:b.cats,editId:id});scrollTo(0,0)};
 $('cancel').onclick=reset;
 $('catQ').addEventListener('input',e=>e.stopPropagation());
+function ins(arr,b){const n=arr.slice();n.splice(Math.floor(Math.random()*(n.length+1)),0,b);return n}
 async function publish(){
  const f=getForm();if(!f.title||!f.author||!f.sel.length)return say('اكتب الاسم والكاتب واختار تصنيف واحد على الأقل.','warn');
  const w=warns(f);if(w.length&&!warned){warned=true;$('saveBook').textContent='نشر رغم التنبيهات';return say('تنبيهات:<br>• '+w.map(esc).join('<br>• '),'warn')}
  const old=books.find(x=>x.id===editId),id=editId||slugify(f.title,books.map(b=>b.id));
- const b={id,title:f.title,author:f.author,cats:f.sel,desc:f.desc,cover:f.cover,pages:f.pages,date:old?old.date:new Date().toISOString().slice(0,10),featured:f.featured,links:{telegram:f.lt,mediafire:f.lm,extra:f.lx}};
+ const b={id,title:f.title,author:f.author,cats:f.sel,desc:f.desc,cover:f.cover,pages:f.pages,date:old?old.date:new Date().toISOString().slice(0,10),added:old?old.added:Date.now(),featured:f.featured,links:{telegram:f.lt,mediafire:f.lm,extra:f.lx}};
  if(f.series){b.series=f.series;if(f.part)b.part=f.part}
- let nb=editId?books.map(x=>x.id===editId?b:x):[b,...books],ch=[b];
+ let nb=editId?books.map(x=>x.id===editId?b:x):ins(books,b),ch=[b];
  if($('applySer').checked&&b.series){nb=nb.map(x=>x.series===b.series&&x.id!==b.id?{...x,author:b.author,cats:b.cats}:x);ch=nb.filter(x=>x.series===b.series)}
  $('saveBook').disabled=true;
  try{const files=[{path:'books.js',content:fmt('BOOKS',nb)},{path:'sitemap.xml',content:sitemapXml(nb,siteUrl())}];ch.forEach(x=>files.push({path:'books/'+x.id+'.html',content:pageHtml(x,{...cfg,siteUrl:siteUrl()},cn)}));

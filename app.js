@@ -1,6 +1,7 @@
 (function(){
 const C=window.CONFIG,P=window.PAGES||{};
-const B=(window.BOOKS||[]).filter(b=>!b.hidden).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+const B=(window.BOOKS||[]).filter(b=>!b.hidden);
+const stamp=b=>b.added||Date.parse(b.date)||0;
 const PAGE=24;
 let lang='ar',cat='all',q='',shown=PAGE,last='';
 try{lang=localStorage.getItem('lang')||'ar'}catch(e){}
@@ -16,7 +17,7 @@ const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g
 const catName=id=>{const c=CATS.find(x=>x.id===id);return c?c[lang]:id};
 const tgUser='https://t.me/'+String(C.telegramUser).replace('@','');
 const I={sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',share:'<svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>',tg:'<svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>'};
-const isNew=b=>b.date&&(Date.now()-new Date(b.date))/864e5<=7&&(Date.now()-new Date(b.date))>-864e5;
+const isNew=b=>b.date&&(Date.now()-new Date(b.date))/864e5<=3&&(Date.now()-new Date(b.date))>-864e5;
 function hue(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%360;return[20,35,45,170,190,205,215,0,150][h%9]}
 const gen=b=>{const h=hue(b.id);return `<div class="gen" style="background:linear-gradient(160deg,hsl(${h} 45% 30%),hsl(${h} 50% 12%))"><i>${esc(catName((b.cats||[])[0]))}</i><b>${esc(b.title)}</b><i>${esc(b.author)}</i></div>`};
 const cover=(b,nb)=>`<div class="bk"><div class="cover">${b.cover?`<img src="${esc(b.cover)}" alt="${esc(b.title)}" loading="lazy">`:gen(b)}</div>${!nb&&isNew(b)?`<span class="bdg new">${t('isnew')}</span>`:''}${!nb&&b.part?`<span class="bdg part">${t('part')} ${esc(b.part)}</span>`:''}</div>`;
@@ -34,8 +35,10 @@ function list(){
  let h='';
  if(!s&&cat==='all'){const top=B.filter(b=>b.featured);
   if(top.length)h+=`<h2>${t('top')}</h2><div class="row">${top.map(card).join('')}</div>`;
-  h+=`<h2>${t('newest')}</h2><div class="row">${B.slice(0,8).map(card).join('')}</div>${ad('feed')}`}
- h+=`<h2>${esc(cat==='all'?t('library'):catName(cat))} <small>${f.length} ${t('books')}</small></h2>`;
+  const nw=B.filter(b=>{const d=(Date.now()-stamp(b))/864e5;return d<=14&&d>-1}).sort((x,y)=>stamp(y)-stamp(x)).slice(0,12);
+  if(nw.length)h+=`<h2>${t('newest')}</h2><div class="row">${nw.map(card).join('')}</div>`;
+  h+=ad('feed')}
+ h+=`<h2>${esc(cat==='all'?t('library'):catName(cat))}</h2>`;
  if(!f.length)h+=`<p class="empty">${t('none')}<br><br><a class="btn" href="#contact">${t('suggest')}</a></p>`;
  else{h+=`<div class="grid">${f.slice(0,shown).map(card).join('')}</div>`;
   if(f.length>shown)h+=`<div class="morewrap"><button class="btn main" id="more">${t('more')} <small>(${t('left')} ${f.length-shown})</small></button></div>`}
