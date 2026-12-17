@@ -195,6 +195,30 @@ window.BOOKS = [
     "part": "4"
   },
   {
+    "id": "amaryta",
+    "title": "أماريتا",
+    "author": "عمرو عبد الحميد",
+    "cats": [
+      "fantasy",
+      "scifi",
+      "adventure",
+      "thriller"
+    ],
+    "desc": "تبدأ الأحداث بعد تسرب أخبار «أسيل» في زيكولا، لتجد نفسها مطاردة وتنتقل إلى «أماريتا» وسط ظروف قاسية مرتبطة بالفقراء والعمل الشاق. هناك تتشابك خيوط السلطة والحب والولاء، ويعود «خالد» في رحلة محفوفة بالمخاطر لإنقاذ من يهمونه وكشف ما خفي من قوانين وصراعات، وصولًا إلى مواجهات كبرى تغيّر موازين القوى بين أماريتا وزيكولا.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797504361/4ab1ac62e3bc88d6ba679100d70db83b.jpg",
+    "pages": "",
+    "date": "2026-12-17",
+    "added": 1797504903840,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/d2b6myd9xacmux5/أماريتا+.pdf/file",
+      "extra": ""
+    },
+    "series": "أرض زيكولا",
+    "part": "2"
+  },
+  {
     "id": "jwmana",
     "title": "جومانا",
     "author": "أحمد آل حمدان",
