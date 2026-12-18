@@ -778,6 +778,28 @@ window.BOOKS = [
     "part": "6"
   },
   {
+    "id": "thwra-alhwr",
+    "title": "ثورة الحور",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "drama"
+    ],
+    "desc": "يغوص هذا الجزء في الماضي ليكشف جذور النزاعات التاريخية بين الممالك البحرية ويربطها بالحاضر. يسلط الضوء على الثمن الحقيقي لتولي حكم البحور السبعة، ويتعمق في دوافع شخصيات محورية مثل سايدن ووجيف، والناسك، إلى جانب ظهور ديانكا.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621648/Screenshot_20261218_181018_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797622927700,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/lhpy3lt1cfkn7w9/%25D8%25AB%25D9%2588%25D8%25B1%25D8%25A9_%25D8%25A7%25D9%2584%25D8%25AD%25D9%2588%25D8%25B1_3_.pdf/file",
+      "extra": ""
+    },
+    "series": "ملحمة البحور السبعة",
+    "part": "3"
+  },
+  {
     "id": "mlka-alghranyq",
     "title": "ملكة الغرانيق",
     "author": "أسامة المسلم",
