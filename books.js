@@ -43,6 +43,31 @@ window.BOOKS = [
     }
   },
   {
+    "id": "sqtra",
+    "title": "سقطرى",
+    "author": "د حنان لاشين",
+    "cats": [
+      "fantasy",
+      "scifi",
+      "adventure",
+      "drama",
+      "romance"
+    ],
+    "desc": "يظهر في هذا الجزء دور المستكشفين (وهي رتبة أعلى من المحاربين)، وينتقل أفراد عائلة أبادول إلى عوالم وجزر منسية مستوحاة من جزيرة سقطرى لإنقاذ شعوبها ومواجهة قوى الشر.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621656/Screenshot_20261218_185246_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797624965927,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/urkwuhlnxxh3gbv/%25D8%25B3%25D9%2582%25D8%25B7%25D8%25B1%25D9%2589_5_%25E2%2581%25A9.pdf/file",
+      "extra": ""
+    },
+    "series": "مملكة البلاغة",
+    "part": "5"
+  },
+  {
     "id": "lanha-kyara",
     "title": "لأنها كيارا",
     "author": "سما سامي",
