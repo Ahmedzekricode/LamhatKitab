@@ -449,6 +449,28 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "sraa-almlkat",
+    "title": "صراع الملكات",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "drama"
+    ],
+    "desc": "يبلغ التنافس على العرش ذروته؛ إذ تتحول المواجهات إلى صراع شرس ومباشر بين الحاكمات والملوك. تتشابك مصائر لُجّ، وأمفرتيت، وديانكا حاكمة السايرينات، وبقية ملوك الكائنات البحرية في معركة نفوذ وبقاء لا تعرف الرحمة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621672/Screenshot_20261218_181105_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797623128857,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/s5ep3r2dszibtqv/%25D8%25B5%25D8%25B1%25D8%25A7%25D8%25B9_%25D8%25A7%25D9%2584%25D9%2585%25D9%2584%25D9%2583%25D8%25A7%25D8%25AA_4_.pdf/file",
+      "extra": ""
+    },
+    "series": "ملحمة البحور السبعة",
+    "part": "4"
+  },
+  {
     "id": "aktb-hta-la-anksr",
     "title": "أكتب حتى لا أنكسر",
     "author": "مريم الحيسي",
