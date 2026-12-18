@@ -471,6 +471,28 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "lj",
+    "title": "لج",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "drama"
+    ],
+    "desc": "يضعنا الجزء الأول في قلب عالم البحور السبعة، ويعرّفنا على البطلة لُجّ ومختلف الفصائل البحرية كالحوريات، والسايرينات، والغرانيق، وعلاقتهم المعقدة بالبشر. تبدأ هنا الشرارة الأولى لرحلة لُجّ ومحاولاتها لإثبات ذاتها واستعادة حقها المسلوب في الحكم وسط عالم مليء بالأسرار والمؤامرات.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621643/Screenshot_20261218_180653_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797622499467,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/pfk69k1rm4oqv4e/لج+1+.pdf/file",
+      "extra": ""
+    },
+    "series": "ملحمة البحور السبعة",
+    "part": "1"
+  },
+  {
     "id": "jwmana",
     "title": "جومانا",
     "author": "أحمد آل حمدان",
