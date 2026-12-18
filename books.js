@@ -271,6 +271,28 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "fjr-alsayrynat",
+    "title": "فجر السايرينات",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "drama"
+    ],
+    "desc": "بعد أن تتمكن ديانكا من بسط سيطرتها على حكم البحور السبعة، يجد جميع ملوك الممالك البحرية المتناحرة أنفسهم أمام تهديد وجودي مشترك، مما يضطرهم لتجميد خلافاتهم والتحالف معاً لمواجهة ديانكا ومملكة السايرينات بأكملها.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621657/Screenshot_20261218_181201_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797623309425,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/tc0u9c2wr4vde5k/%25D9%2581%25D8%25AC%25D8%25B1_%25D8%25A7%25D9%2584%25D8%25B3%25D8%25A7%25D9%258A%25D8%25B1%25D9%258A%25D9%2586%25D8%25A7%25D8%25AA_5_.pdf/file",
+      "extra": ""
+    },
+    "series": "ملحمة البحور السبعة",
+    "part": "5"
+  },
+  {
     "id": "larasya-astwra-mndthra",
     "title": "لاراسيا أسطورة مندثرة",
     "author": "نجاح سلامة",
