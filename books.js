@@ -645,6 +645,31 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "awbal",
+    "title": "أوبال",
+    "author": "د حنان لاشين",
+    "cats": [
+      "fantasy",
+      "scifi",
+      "adventure",
+      "drama",
+      "romance"
+    ],
+    "desc": "ينتقل السرد إلى محاربين جدد ومهمة مختلفة داخل المملكة لاسترداد كتاب مفقود، مع التركيز على الصراع النفسي والاجتماعي وتقديم حلول تربوية للمشكلات المعاصرة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621648/Screenshot_20261218_184943_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797624530489,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/6ut31pvka5m9bm8/%25D8%25A7%25D9%2594%25D9%2588%25D8%25A8%25D8%25A7%25D9%2584_2_%25E2%2581%25A9.pdf/file",
+      "extra": ""
+    },
+    "series": "مملكة البلاغة",
+    "part": "2"
+  },
+  {
     "id": "almmlka-almtshabka",
     "title": "المملكة المتشابكة",
     "author": "طاهرة مافي",
