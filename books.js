@@ -38,7 +38,7 @@ window.BOOKS = [
     "featured": false,
     "links": {
       "telegram": "https://t.me/LamhatKitab/60",
-      "mediafire": "",
+      "mediafire": "https://www.mediafire.com/file/0ji9pvg8bmt8vwo/في+قلبي+أنثى+عبرية+.pdf/file",
       "extra": ""
     }
   },
