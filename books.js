@@ -315,6 +315,31 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "amanws",
+    "title": "أمانوس",
+    "author": "د حنان لاشين",
+    "cats": [
+      "fantasy",
+      "scifi",
+      "adventure",
+      "drama",
+      "romance"
+    ],
+    "desc": "تسلط الضوء على عائلة أبادول ومغامرة الشاب حمزة وخالد في أجواء تجمع بين التراث والخيال، وتناقش قيم المسؤولية والوفاء ومقاومة التزييف.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621658/Screenshot_20261218_185132_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797624646792,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/v1qgcqpgej0p60f/%25D8%25A7%25D9%2594%25D9%2585%25D8%25A7%25D9%2586%25D9%2588%25D8%25B3_3_%25E2%2581%25A9.pdf/file",
+      "extra": ""
+    },
+    "series": "مملكة البلاغة",
+    "part": "3"
+  },
+  {
     "id": "hql-altfah",
     "title": "حقل التفاح",
     "author": "منال معشي",
