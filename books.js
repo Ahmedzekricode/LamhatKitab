@@ -778,6 +778,28 @@ window.BOOKS = [
     "part": "6"
   },
   {
+    "id": "mlka-alghranyq",
+    "title": "ملكة الغرانيق",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "drama"
+    ],
+    "desc": "تواصل لُجّ سعيها نحو العرش رغم تزايد العقبات والمطاردات التي تواجهها. يتسع نطاق الأحداث في هذا الجزء مع ظهور شخصيات جديدة وتصاعد أدوار شخصيات سابقة، مثل أمفرتيت الغرنيقة، وكوفان البشري، وبلشون البحارة، مما يغيّر موازين القوى في البحور.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621645/Screenshot_20261218_180805_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797622711135,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/np1nm2ojkk6tjs1/%25D9%2585%25D9%2584%25D9%2583%25D8%25A9_%25D8%25A7%25D9%2584%25D8%25BA%25D8%25B1%25D8%25A7%25D9%2586%25D9%258A%25D9%2582_2_.pdf/file",
+      "extra": ""
+    },
+    "series": "ملحمة البحور السبعة",
+    "part": "2"
+  },
+  {
     "id": "riyad-salihin",
     "title": "داو إلا قليلا",
     "author": "دعاء عبد الرحمن",
