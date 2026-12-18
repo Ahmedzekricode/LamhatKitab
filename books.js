@@ -92,6 +92,31 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "abadwl",
+    "title": "أبادول",
+    "author": "د حنان لاشين",
+    "cats": [
+      "fantasy",
+      "scifi",
+      "adventure",
+      "drama",
+      "romance"
+    ],
+    "desc": "الجزء السابع والختامي الذي يربط خيوط السلسلة ويكشف أسرار العائلة ومؤسسها الجد أبادول في المعركة الفاصلة لحماية مملكة البلاغة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621660/Screenshot_20261218_185345_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797625309703,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/nuvla9us4v4o3lq/%25D8%25A7%25D9%2594%25D8%25A8%25D8%25A7%25D8%25AF%25D9%2588%25D9%2584_7_.pdf/file",
+      "extra": ""
+    },
+    "series": "مملكة البلاغة",
+    "part": "7"
+  },
+  {
     "id": "qdya-dhyl-alqt",
     "title": "قضية ذيل القط",
     "author": "ميرنا المهدي",
