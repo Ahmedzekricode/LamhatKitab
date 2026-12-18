@@ -478,6 +478,31 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "syrwsh",
+    "title": "سيروش",
+    "author": "د حنان لاشين",
+    "cats": [
+      "fantasy",
+      "scifi",
+      "adventure",
+      "drama",
+      "romance"
+    ],
+    "desc": "تتصاعد المواجهة بين عائلة أبادول وقوى الظلام بقيادة الجنية عشتار، حيث تُختطف \"رواء\" وتدور الأحداث في أجواء مستوحاة من حضارة بابل القديمة للدفاع عن المعرفة ومنع محو الكتب.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621658/Screenshot_20261218_185319_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797625105165,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/6w698dzdf5rh7m9/%25D8%25B3%25D9%258A%25D8%25B1%25D9%2588%25D8%25B4_6_.pdf/file",
+      "extra": ""
+    },
+    "series": "مملكة البلاغة",
+    "part": "6"
+  },
+  {
     "id": "alsjyl",
     "title": "السجيل",
     "author": "أحمد آل حمدان",
