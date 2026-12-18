@@ -887,6 +887,31 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "iykadwly",
+    "title": "إيكادولي",
+    "author": "د حنان لاشين",
+    "cats": [
+      "fantasy",
+      "scifi",
+      "adventure",
+      "drama",
+      "romance"
+    ],
+    "desc": "يبدأ فيها الشاب أنس رحلته بعد أن يستدعيه كتاب قديم إلى مملكة البلاغة، وتركز الرواية على معنى الحب الطاهر والعفة ومواجهة الفساد وصراعات الشباب بأسلوب يمزج الفانتازيا بالرومانسية الهادفة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621649/Screenshot_20261218_184825_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797624364215,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/s1eas7irr79nms0/%25D8%25A7%25D9%2595%25D9%258A%25D9%2583%25D8%25A7%25D8%25AF%25D9%2588%25D9%2584%25D9%258A_1_%25E2%2581%25A9.pdf/file",
+      "extra": ""
+    },
+    "series": "مملكة البلاغة",
+    "part": "1"
+  },
+  {
     "id": "aktb-hta-la-asab-baljnwn",
     "title": "أكتب حتى لا أصاب بالجنون",
     "author": "مريم الحيسي",
