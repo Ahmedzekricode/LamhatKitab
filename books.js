@@ -405,6 +405,31 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "kwykwl",
+    "title": "كويكول",
+    "author": "د حنان لاشين",
+    "cats": [
+      "fantasy",
+      "scifi",
+      "adventure",
+      "drama",
+      "romance"
+    ],
+    "desc": "تدور أحداثها في مدينة جميلة الأثرية (كويكول) بالجزائر، حيث تتشابك الأساطير والتاريخ مع عالم المملكة لخوض معركة فكرية جديدة لحماية المبادئ والهوية.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797621658/Screenshot_20261218_185215_Google.jpg",
+    "pages": "",
+    "date": "2026-12-18",
+    "added": 1797624775760,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/4yb3eyx9hfimhzl/%25D9%2583%25D9%2588%25D9%258A%25D9%2583%25D9%2588%25D9%2584_4_.pdf/file",
+      "extra": ""
+    },
+    "series": "مملكة البلاغة",
+    "part": "4"
+  },
+  {
     "id": "khwf-1",
     "title": "خوف 1",
     "author": "أسامة المسلم",
