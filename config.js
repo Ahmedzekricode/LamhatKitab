@@ -292,6 +292,6 @@ window.CONFIG = {
     }
   ],
   "catsFull": true,
-  "siteUrl": "https://ahmedzekricode.github.io/LamhatKitab/",
+  "siteUrl": "https://lamhatkitab.com/",
   "staticPages": true
 };
