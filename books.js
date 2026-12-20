@@ -229,6 +229,30 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "arss",
+    "title": "آرسس",
+    "author": "أحمد آل حمدان",
+    "cats": [
+      "scifi",
+      "thriller",
+      "mystery",
+      "fantasy"
+    ],
+    "desc": "يرصد قسم أبحاث سري في السعودية ظاهرة كونية تقترب من الأرض، فيُكلَّف العقيد هاشم — المفجوع باغتيال زوجته بلقيس والأب لابنته أمل — بمهمة استكشافها. ينجرف هاشم عبر بوابة زمنية تعيده تسع سنوات إلى الوراء، فيتعاون مع زميلته راما ويحقق مع القنّاص آسر لمنع الاغتيال، ليكتشف أن العبث بالقدر يفتح باب مؤامرة أوسع.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764225/Screenshot_20261219_134821_Google.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797773875239,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/8ybydyjbe6gju7b/%25D8%25A2%25D8%25B1%25D8%25B3%25D8%25B3_1_.pdf/file",
+      "extra": ""
+    },
+    "series": "آرسس",
+    "part": "1"
+  },
+  {
     "id": "qdya-st-alhsn",
     "title": "قضية ست الحسن",
     "author": "ميرنا المهدي",
