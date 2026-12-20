@@ -820,6 +820,30 @@ window.BOOKS = [
     "part": "4"
   },
   {
+    "id": "skwrbyws",
+    "title": "سكوربيوس",
+    "author": "شهد قربان",
+    "cats": [
+      "fantasy",
+      "romance",
+      "drama",
+      "social"
+    ],
+    "desc": "تعيش دارلين سبعة عشر عاماً من النبذ داخل أسرتها ومدرستها دون أن تدرك أنها محكومة بلعنة سحرية قديمة، بينما يقبع ملك الشياطين سكوربيوس أسيراً إثر ثأر مع ساحرة هزمته. يجمعهما القدر حين تحرره دارلين عن غير قصد، فتُفتح أمامها أبواب عالم السحرة والكائنات الخارقة ويضطر سكوربيوس للتعامل مع عالم البشر.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764214/e5bf64c9b836bfea9f33b7f7cb9c98eb.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797777594689,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/v3tayic85tcmcy2/%25D8%25B3%25D9%2583%25D9%2588%25D8%25B1%25D8%25A8%25D9%258A%25D9%2588%25D8%25B3_1_.pdf/file",
+      "extra": ""
+    },
+    "series": "سكوربيوس",
+    "part": "1"
+  },
+  {
     "id": "aktb-hta-la-anksr",
     "title": "أكتب حتى لا أنكسر",
     "author": "مريم الحيسي",
