@@ -594,6 +594,27 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "lythylya",
+    "title": "ليثيليا",
+    "author": "محمد سلمان كامل",
+    "cats": [
+      "horror",
+      "thriller",
+      "mystery"
+    ],
+    "desc": "ينتقل الروائي الشهير براندون روزوود وزوجته أليسيا إلى شقة عتيقة في مبنى «ريد ستون» في محاولة لإصلاح علاقتهما وإغلاق صفحة الماضي. سرعان ما تتحول البداية الجديدة إلى لغز مرعب، فتستقصي أليسيا من الجيران سرّ الساكن السابق جون لازاروس، الساحر الذي اختفى فجأة بلا أثر قبل عامين من وصولهما.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764228/IMG_20261219_134117_662.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797774742402,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/h4r1wsphirorwu8/%25D9%2584%25D9%258A%25D8%25AB%25D9%258A%25D9%2584%25D9%258A%25D8%25A7_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "syrwsh",
     "title": "سيروش",
     "author": "د حنان لاشين",
