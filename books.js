@@ -1247,6 +1247,30 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "arss-2",
+    "title": "آرسس 2",
+    "author": "أحمد آل حمدان",
+    "cats": [
+      "scifi",
+      "thriller",
+      "mystery",
+      "fantasy"
+    ],
+    "desc": "يستفيق هاشم مقيّداً فاقداً جزءاً من ذاكرته في مواجهة نفسية مع المحقق نايف الأوسي الذي يزعزع ثقته بأقرب الناس إليه، بمن فيهم بلقيس وراما. ومع سعيه لحماية ابنته أمل، تظهر شخصيتان محوريتان هما أفروديت وحورائيل لكشف حقيقة «الأرسس»، لتقوده المواجهة إلى موقع زهرة البئر السوداء.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764225/Screenshot_20261219_134902_Google.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797773990575,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/x6n6e986a0g3yho/%25D8%25A2%25D8%25B1%25D8%25B3%25D8%25B3_2_.PDF/file",
+      "extra": ""
+    },
+    "series": "آرسس",
+    "part": "2"
+  },
+  {
     "id": "aktb-hta-la-asab-baljnwn",
     "title": "أكتب حتى لا أصاب بالجنون",
     "author": "مريم الحيسي",
