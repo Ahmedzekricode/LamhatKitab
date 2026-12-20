@@ -477,6 +477,28 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "mraa-alnhayat-allanhayya",
+    "title": "مرآة النهايات اللانهائية",
+    "author": "ستيفاني غاربر",
+    "cats": [
+      "romance",
+      "fantasy"
+    ],
+    "desc": "رواية قصيرة تعود إلى الشمال العظيم ومنطقة «ذا هولو» بعد أحداث الثلاثية، حيث يبدو أن إيفانجيلين وجاكس بلغا الاستقرار قبل أن يهدد سرّ غامض بإعادة كتابة الواقع. تضع الأحداث إيفانجيلين بين حياتها الحالية ونهاية بديلة، وتضم طبعات الكتاب خواتيم بديلة من وجهة نظر لالا.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797776941/IMG_20261220_152548_415.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797777186427,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/rm85j9x260uzzi4/مرآة+النهايات+اللانهائية+.pdf/file",
+      "extra": ""
+    },
+    "series": "حكاية قلب محطم",
+    "part": "3.5"
+  },
+  {
     "id": "amanws",
     "title": "أمانوس",
     "author": "د حنان لاشين",
