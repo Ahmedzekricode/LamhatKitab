@@ -662,6 +662,29 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "shhab-wlana-aldm",
+    "title": "شهاب ولعنة الدم",
+    "author": "فهد بن نايف",
+    "cats": [
+      "fantasy",
+      "mystery",
+      "adventure"
+    ],
+    "desc": "تفتح هذه الرواية نافذةً تمهيدية إلى عالم أُوستراث الذي تحكمه سلالات الدم وتطارده لعنات قديمة مدفونة منذ قرون. تتبع الحكاية ماضي شهاب آزر في مسارٍ مستقل تتقاطع فيه العهود والأسرار، ليدفع بطله ثمن كل حقيقة تنكشف أمامه مع امتداد خيوطها إلى بقية السلسلة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764220/Screenshot_20261219_135752_Google.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797768472900,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/3xx5jxrivp9v8lk/%25D8%25B4%25D9%2587%25D8%25A7%25D8%25A8_%25D9%2588%25D9%2584%25D8%25B9%25D9%2586%25D8%25A9_%25D8%25A7%25D9%2584%25D8%25AF%25D9%2585_.pdf/file",
+      "extra": ""
+    },
+    "series": "لحن الأمل والقدر",
+    "part": "0"
+  },
+  {
     "id": "jwmana",
     "title": "جومانا",
     "author": "أحمد آل حمدان",
