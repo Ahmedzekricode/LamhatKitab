@@ -16,7 +16,7 @@
  <h2>الدخول</h2>
  <label class="field"><span>يوزر GitHub</span><input id="owner"></label>
  <label class="field"><span>اسم المستودع (repo)</span><input id="repo"></label>
- <label class="field"><span>المفتاح (Token): يتحفظ في هذا الجهاز فقط</span><input id="token" type="password"></label>
+ <label class="field"><span>المفتاح (Token): ما يتحفظش، تدخلو كل مرة (حفظو في ملاحظاتك)</span><input id="token" type="password"></label>
  <button class="btn main" id="loginBtn">دخول</button>
 </section>
 <div id="panel" hidden>
@@ -137,11 +137,11 @@ async function commit(files,msg){
 const allCats=()=>{const L=cfg.catsFull?[]:(window.CATS_DEF||[]).map(c=>({...c}));(cfg.categories||[]).forEach(c=>{const i=L.findIndex(x=>x.id===c.id);if(i<0)L.push({g:'other',...c});else Object.assign(L[i],c)});return L};
 const cn=id=>(allCats().find(c=>c.id===id)||{ar:id||''}).ar;
 const siteUrl=()=>{let u=cfg.siteUrl||`https://${S.owner.toLowerCase()}.github.io/${S.repo}/`;return u.endsWith('/')?u:u+'/'};
-$('owner').value=store.get('owner');$('repo').value=store.get('repo');$('token').value=store.get('token');
+$('owner').value=store.get('owner');$('repo').value=store.get('repo');try{localStorage.removeItem('token')}catch(e){}
 $('loginBtn').onclick=async()=>{S={owner:$('owner').value.trim(),repo:$('repo').value.trim(),token:$('token').value.trim()};
- try{books=await load('books.js');cfg=await load('config.js');['owner','repo','token'].forEach(k=>store.set(k,S[k]));$('login').hidden=true;$('panel').hidden=false;$('msg').innerHTML='';init()}
+ try{books=await load('books.js');cfg=await load('config.js');['owner','repo'].forEach(k=>store.set(k,S[k]));$('login').hidden=true;$('panel').hidden=false;$('msg').innerHTML='';init()}
  catch(e){say('ماقدرناش ندخلو ('+esc(e.message)+'). تأكد من اليوزر، اسم المستودع، والمفتاح.','warn')}};
-$('logout').onclick=()=>{store.set('token','');location.reload()};
+$('logout').onclick=()=>{location.reload()};
 function banner(){let h='';
  if(!cfg.staticPages)h+=`<div class="box warn"><b>خطوة وحيدة:</b> اضغط «إعادة بناء الصفحات» (في أدوات) باش يتصنع لكل كتاب صفحة لـ Google ولمعاينة المشاركة.</div>`;
  const d=store.get('lk_draft');if(d)h+=`<div class="box">عندك مسودة غير منشورة. <button class="btn" id="dRes">استرجاع</button> <button class="btn" id="dDel">حذف</button></div>`;
