@@ -1357,6 +1357,30 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "antrysta-lana-alhrwb",
+    "title": "انتريستا لعنة الحروب",
+    "author": "نجاح سلامة",
+    "cats": [
+      "fantasy",
+      "romance",
+      "adventure",
+      "thriller"
+    ],
+    "desc": "بعد سنوات من ظهور كلمة «إنتريستا» مكتوبةً بالدماء أمام عينيها في الطفولة، تُسحب إيلان إلى ذلك العالم الممزّق بالحروب واللعنات بعيداً عن والدتها لانا. تجد نفسها مقحمةً في القتال إلى جانب شعب مظلوم وهي تبحث عن طريق للعودة، لكن مشاعرها تجاه قائد الجيش المعادي تضعها بين خيارين مصيريين.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764219/IMG_20261219_193819_879.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797775323313,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/amtw0mhmn90eh4j/%25D8%25A7%25D9%2586%25D8%25AA%25D8%25B1%25D9%258A%25D8%25B3%25D8%25AA%25D8%25A7_1_%25D9%2584%25D8%25B9%25D9%2586%25D8%25A9_%25D8%25A7%25D9%2584%25D8%25AD%25D8%25B1%25D9%2588%25D8%25A8_.pdf/file",
+      "extra": ""
+    },
+    "series": "انتريستا",
+    "part": "1"
+  },
+  {
     "id": "aktb-hta-la-asab-baljnwn",
     "title": "أكتب حتى لا أصاب بالجنون",
     "author": "مريم الحيسي",
