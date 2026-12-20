@@ -1357,6 +1357,30 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "antrysta-iyqaa-alnar",
+    "title": "انتريستا إيقاع النار",
+    "author": "نجاح سلامة",
+    "cats": [
+      "fantasy",
+      "romance",
+      "adventure",
+      "thriller"
+    ],
+    "desc": "عقب انتهاء الحرب بين مملكتي أوكين وأناما، يتسع عالم إنتريستا بظهور مملكة جديدة وقدرات خارقة وأسرار كانت خفية. يظل عرش الملك ملاذ مهدداً في ظل نبوءة قائمة، بينما تواجه إيلان أثماناً قاسية للعودة مجدداً إلى ذلك العالم المضطرب.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764219/Screenshot_20261219_193132_Google.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797775514518,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/0eu2lzaibh68c66/%25D8%25A7%25D9%2586%25D8%25AA%25D8%25B1%25D9%258A%25D8%25B3%25D8%25AA%25D8%25A7_2_%25D8%25A7%25D9%2595%25D9%258A%25D9%2582%25D8%25A7%25D8%25B9_%25D8%25A7%25D9%2584%25D9%2586%25D8%25A7%25D8%25B1_.pdf/file",
+      "extra": ""
+    },
+    "series": "انتريستا",
+    "part": "2"
+  },
+  {
     "id": "antrysta-lana-alhrwb",
     "title": "انتريستا لعنة الحروب",
     "author": "نجاح سلامة",
