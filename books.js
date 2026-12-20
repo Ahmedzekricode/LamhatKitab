@@ -1607,6 +1607,28 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "bla-khwf",
+    "title": "بلا خوف",
+    "author": "لورين روبرتس",
+    "cats": [
+      "fantasy",
+      "romance"
+    ],
+    "desc": "تُعاد بيدن إلى إيليا لتواجه مخططات الملك كيت أزر لتوحيد المملكة وأزماتها مع الجوار مثل دور وتاندو وإزرام، فتُفرض عليها تحديات سياسية وشخصية معقدة داخل القصر. تتعاقب الاختبارات والمواجهات في البر والبحر وسط نفوذ قارئ الأفكار كالوم، وتجاذبها بين واجبها ومشاعرها تجاه كاي.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764214/IMG_20261219_202001_358.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797778607261,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/eov0ub8pb22y3cu/%25D8%25A8%25D9%2584%25D8%25A7_%25D8%25AE%25D9%2588%25D9%2581_3_.pdf/file",
+      "extra": ""
+    },
+    "series": "بلا قوة",
+    "part": "3"
+  },
+  {
     "id": "antrysta-lana-alhrwb",
     "title": "انتريستا لعنة الحروب",
     "author": "نجاح سلامة",
