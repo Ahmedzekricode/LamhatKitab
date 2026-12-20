@@ -1131,6 +1131,29 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "mmlka-alashrar",
+    "title": "مملكة الأشرار",
+    "author": "كيري مانيسكالكو",
+    "cats": [
+      "fantasy",
+      "romance",
+      "mystery"
+    ],
+    "desc": "في جزيرة صقلية، تعيش التوأمتان إيميليا وفيتوريا سرّاً بين البشر بوصفهما ساحرتين، إلى أن يُعثر على فيتوريا مقتولةً بوحشية. تنطلق إيميليا في رحلة انتقام تلجأ فيها إلى السحر الأسود وتستدعي راث، أحد أمراء الجحيم السبعة، لكشف القاتل وسط سلسلة جرائم وخداع متشابك.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764222/Screenshot_20261219_135306_Google.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797772540245,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/bsfp1tu2x74mnc7/%25D9%2585%25D9%2585%25D9%2584%25D9%2583%25D8%25A9_%25D8%25A7%25D9%2584%25D8%25A3%25D8%25B4%25D8%25B1%25D8%25A7%25D8%25B1_1_.pdf/file",
+      "extra": ""
+    },
+    "series": "مملكة الأشرار",
+    "part": "1"
+  },
+  {
     "id": "aktb-hta-la-asab-baljnwn",
     "title": "أكتب حتى لا أصاب بالجنون",
     "author": "مريم الحيسي",
