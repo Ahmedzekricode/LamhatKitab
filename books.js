@@ -274,6 +274,28 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "lana-lhb-hqyqy",
+    "title": "لعنة لحب حقيقي",
+    "author": "ستيفاني غاربر",
+    "cats": [
+      "romance",
+      "fantasy"
+    ],
+    "desc": "تستفيق إيفانجيلين لتجد نفسها زوجة للأمير أبولو دون ذكريات عن ماضيها القريب أو عمّا خسرته مقابل ذلك. تتنقل الرواية بين وجهات نظر إيفانجيلين وجاكس وأبولو وسط محاولات إخفاء الحقيقة، وظهور أورورا فالور وعائلتها في صراع حاسم حول العرش والحب الحقيقي.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764214/739c19822ef7e5612c74d6343d98559d.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797776414476,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/2xq0ehbmh9rw2wu/%25D9%2584%25D8%25B9%25D9%2586%25D8%25A9_%25D9%2584%25D8%25AD%25D8%25A8_%25D8%25AD%25D9%2582%25D9%258A%25D9%2582%25D9%258A_3_.pdf/file",
+      "extra": ""
+    },
+    "series": "حكاية قلب محطم",
+    "part": "3"
+  },
+  {
     "id": "qdya-st-alhsn",
     "title": "قضية ست الحسن",
     "author": "ميرنا المهدي",
