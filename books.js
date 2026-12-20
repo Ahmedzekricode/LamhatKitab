@@ -43,6 +43,27 @@ window.BOOKS = [
     }
   },
   {
+    "id": "bytshyny",
+    "title": "بيتشيني",
+    "author": "مريم الحيسي",
+    "cats": [
+      "thriller",
+      "horror",
+      "drama"
+    ],
+    "desc": "تدور الأحداث داخل وعي «ظل»، شاب معزول يلقّب نفسه بـ«بيتشيني» ومهووس بجمع جثث الموتى وتجهيزها داخل منزله الذي يسميه «البيت السعيد». تتقاطع عزلته مع منبوذين مثل التوأمين كيارا وكيران والطبيبة النفسية ثيا، قبل أن تنقلب حياته حين يتلقى جثة بلا ملامح تجبره على مواجهة طفولته المريبة وماضيه الدفين.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764228/Screenshot_20261219_134510_Gallery.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797774461428,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/fidhzxeln5vezg3/%25D8%25A8%25D9%258A%25D8%25AA%25D8%25B4%25D9%258A%25D9%2586%25D9%258A_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "sqtra",
     "title": "سقطرى",
     "author": "د حنان لاشين",
