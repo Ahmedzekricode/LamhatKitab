@@ -318,6 +318,28 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "alqwya",
+    "title": "القوية",
+    "author": "لورين روبرتس",
+    "cats": [
+      "fantasy",
+      "romance"
+    ],
+    "desc": "تروي هذه الرواية القصيرة حكاية أدينا، صديقة بيدن المقربة والخياطة الموهوبة التي تُترك وحيدة في الأحياء الفقيرة عقب سحب صديقتها للاختبارات. يتقاطع طريقها مع الحداد الغامض ماك، لتخوض صراعها الخاص من أجل البقاء والصداقة والحب وسط قسوة إيليا.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764213/IMG_20261219_202033_568.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797778244802,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/5xdqd1yoao9obte/%25D8%25A7%25D9%2584%25D9%2582%25D9%2588%25D9%258A%25D8%25A9_.pdf/file",
+      "extra": ""
+    },
+    "series": "بلا قوة",
+    "part": "1.5"
+  },
+  {
     "id": "hkaya-qlb-mhtm",
     "title": "حكاية قلب محطم",
     "author": "ستيفاني غاربر",
