@@ -730,6 +730,30 @@ window.BOOKS = [
     "part": "6"
   },
   {
+    "id": "skwrbyws-2",
+    "title": "سكوربيوس 2",
+    "author": "شهد قربان",
+    "cats": [
+      "fantasy",
+      "romance",
+      "drama",
+      "social"
+    ],
+    "desc": "تواصل دارلين وسكوربيوس مغامرتهما عقب هجوم أناصوفيا المتوحش، وتنتقل الأحداث في هذا الجزء إلى عالم مورغوس. هناك تتصاعد الأسرار والخيانات وحالة الفوضى، مما يضع مصير علاقتهما وصراعهما مع القوى المتربصة أمام اختبارات قاسية.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764214/92caab3a5f5106350dada0f61250fb35.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797777741090,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/aarm4tmvnjhieo2/%25D8%25B3%25D9%2583%25D9%2588%25D8%25B1%25D8%25A8%25D9%258A%25D9%2588%25D8%25B3_2_.pdf/file",
+      "extra": ""
+    },
+    "series": "سكوربيوس",
+    "part": "2"
+  },
+  {
     "id": "alsjyl",
     "title": "السجيل",
     "author": "أحمد آل حمدان",
