@@ -162,6 +162,29 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "alghryb",
+    "title": "الغريب",
+    "author": "فهد بن نايف",
+    "cats": [
+      "fantasy",
+      "mystery",
+      "adventure"
+    ],
+    "desc": "تنطلق أحداث عالم أُوستراث حيث يمتلك بعض الأفراد قوى استثنائية تُعرف بـ«الإيثاي»، فتتصاعد الصراعات وسط الأسرار والعهود القديمة. يخوض أبطال الرواية رحلة محفوفة بالغموض والمخاطر تتقاطع فيها النبوءات والمشاعر، بينما تُحكم الأقدار قبضتها على مصائرهم.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764220/Screenshot_20261219_135703_Google.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797768642770,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/owx0ycm43lwmyft/%25D8%25A7%25D9%2584%25D8%25BA%25D8%25B1%25D9%258A%25D8%25A8_.pdf/file",
+      "extra": ""
+    },
+    "series": "لحن الأمل والقدر",
+    "part": "1"
+  },
+  {
     "id": "qdya-anb-althalb",
     "title": "قضية عنب الثعلب",
     "author": "ميرنا المهدي",
