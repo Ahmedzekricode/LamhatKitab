@@ -822,6 +822,30 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "dqat-alshamw",
+    "title": "دقات الشامو",
+    "author": "عمرو عبد الحميد",
+    "cats": [
+      "fantasy",
+      "adventure",
+      "drama",
+      "social"
+    ],
+    "desc": "عقب انهيار ما بُني في الوادي، يصبح فاضل والسيدة غفران ومن تبقى من أتباع المدرسة منبوذين، وتتعرض صفوفهم لضربة قاصمة في يوم الغفران. تمتد الأحداث مع رحلتهما للبحث عن الطفل آدم صاحب القدرات الاستثنائية، وسط تصاعد التوتر بين المعسكرات والسلطة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764229/Screenshot_20261219_132656_Google.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797779220986,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/lapizst049u5jo1/%25D9%2582%25D9%2588%25D8%25A7%25D8%25B9%25D8%25AF_%25D8%25AC%25D8%25A7%25D8%25B1%25D8%25AA%25D9%258A%25D9%2586_2_%25D8%25AF%25D9%2582%25D8%25A7%25D8%25AA_%25D8%25A7%25D9%2584%25D8%25B4%25D8%25A7%25D9%2585%25D9%2588_.pdf/file",
+      "extra": ""
+    },
+    "series": "قواعد جارتن",
+    "part": "2"
+  },
+  {
     "id": "alsjyl",
     "title": "السجيل",
     "author": "أحمد آل حمدان",
