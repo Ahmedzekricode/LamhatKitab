@@ -1152,6 +1152,29 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "azr-abn-dhyba-alwady",
+    "title": "آزر ابن ذئبة الوادي",
+    "author": "أحمد آل حمدان",
+    "cats": [
+      "fantasy",
+      "history",
+      "adventure",
+      "drama",
+      "scifi"
+    ],
+    "desc": "في حقبة ما قبل الإسلام عند سفح جبل أبي قُبيس في مكة، يُعثر على الرضيع آزر تحت رعاية ذئبة سوداء تُدعى حواء، ليتكفّل به نُمير بن ربيعة وسط عداوة الحارث بن الأجهر وابنه كعب. بعد وفاة كافله، يصطدم آزر بالنبذ والتقاليد القبلية، فتشابك حياته بنبوءة الكاهن شِق وتدريبه على يد اليمامة بنت أدحج العامرية، وتقاطعه مع منتهى في رحلة لإثبات الهوية والوفاء للقدر.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764224/Screenshot_20261219_135004_Google.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797773534564,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/mtvz1a2o26l6vrm/%25D8%25A2%25D8%25B2%25D8%25B1.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "iykadwly",
     "title": "إيكادولي",
     "author": "د حنان لاشين",
