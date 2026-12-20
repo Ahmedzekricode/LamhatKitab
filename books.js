@@ -409,6 +409,28 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "aljbana",
+    "title": "الجبانة",
+    "author": "لورين روبرتس",
+    "cats": [
+      "fantasy",
+      "romance"
+    ],
+    "desc": "رواية قصيرة تُروى من منظور مارا (الموت)، التي تجد فضولها مثاراً بقرار مصيري يتخذه الملك الشاب كيت أزر فتراقب عقله وسكان القصر قبل انضمامه إلى عالم الموتى (المورس). تتأرجح القصة بين رغبة الموت في تذوق معنى الحياة والحب وبين وطأة اللعنات والانتقام والسلطة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764214/IMG_20261219_202007_771.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797778799345,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/ledunoteic52h31/%25D8%25A7%25D9%2584%25D8%25AC%25D8%25A8%25D8%25A7%25D9%2586%25D8%25A9_.pdf/file",
+      "extra": ""
+    },
+    "series": "بلا قوة",
+    "part": "3.5"
+  },
+  {
     "id": "alarsh-alaswd",
     "title": "العرش الأسود",
     "author": "سما سامي",
