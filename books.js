@@ -1129,6 +1129,29 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "mmlka-almrabyn",
+    "title": "مملكة المرعبين",
+    "author": "كيري مانيسكالكو",
+    "cats": [
+      "fantasy",
+      "romance",
+      "mystery"
+    ],
+    "desc": "في ختام الثلاثية، تُصدم إيميليا بانكشاف أسرار تهزّ كل ما ظنت أنها تعرفه عن شقيقتها فيتوريا وحقيقة الأشرار المحيطين بها. وبين لعنتين ونبوءة واحدة تنذر بتصفية حسابات يخشاها الجميع، يتصاعد صراعها العاطفي والسياسي إلى جانب راث وسط أعداء ومؤامرات لا ترحم.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764224/Screenshot_20261219_135513_Google.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797772853558,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/iw1wex4d34m28d0/%25D9%2585%25D9%2585%25D9%2584%25D9%2583%25D8%25A9_%25D8%25A7%25D9%2584%25D9%2585%25D8%25B1%25D8%25B9%25D8%25A8%25D9%258A%25D9%2586_3_.pdf/file",
+      "extra": ""
+    },
+    "series": "مملكة الأشرار",
+    "part": "3"
+  },
+  {
     "id": "iykadwly",
     "title": "إيكادولي",
     "author": "د حنان لاشين",
