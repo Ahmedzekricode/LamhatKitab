@@ -973,6 +973,29 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "mmlka-almlawnyn",
+    "title": "مملكة الملعونين",
+    "author": "كيري مانيسكالكو",
+    "cats": [
+      "fantasy",
+      "romance",
+      "mystery"
+    ],
+    "desc": "بعد أن تبيع إيميليا روحها انتقاماً لأختها، تعبر برفقة راث (أمير الغضب) إلى «الدوائر السبع» في الجحيم حيث لا يُوثق بأحد داخل بلاط الأشرار. تجد نفسها محاصرةً بين راث وشقيقه برايد وسط قصور غادرة وقرائن متضاربة تكشف شيئاً فشيئاً أسرار ماضيها.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764224/Screenshot_20261219_135447_Google.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797772696629,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/vxp473gj0zwavfh/%25D9%2585%25D9%2585%25D9%2584%25D9%2583%25D8%25A9_%25D8%25A7%25D9%2584%25D9%2585%25D9%2584%25D8%25B9%25D9%2588%25D9%2586%25D9%258A%25D9%2586_2_.pdf/file",
+      "extra": ""
+    },
+    "series": "مملكة الأشرار",
+    "part": "2"
+  },
+  {
     "id": "mmlka-alkwabys-waldbab",
     "title": "مملكة الكوابيس والضباب",
     "author": "سما سامي",
