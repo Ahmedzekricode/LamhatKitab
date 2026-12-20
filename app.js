@@ -36,7 +36,7 @@ function seriesDetail(name){const L=B.filter(b=>b.series===name);
  ${ex.length?`<h2>${main.length?t('extras'):t('books')}</h2><div class="grid">${ex.map(card).join('')}</div>`:''}
  <a class="back" href="#series">${t('allSer')}</a></section>`}
 const seriesPage=()=>`<section class="page"><h1>${t('allSer')}</h1><div class="grid">${seriesList().map(scard).join('')}</div><a class="back" href="#home">${t('back')}</a></section>`;
-const ad=k=>`<div class="ad">${C.ads&&C.ads[k]||''}</div>`;
+const ad=k=>`<div class="ad">${window.adHtml?window.adHtml(k):''}</div>`;
 function chipsHtml(){const n={};B.forEach(b=>(b.cats||[]).forEach(c=>n[c]=(n[c]||0)+1));
  const used=CATS.filter(c=>n[c.id]).sort((a,b)=>n[b.id]-n[a.id]),top=used.slice(0,8);
  if(cat!=='all'&&!top.some(c=>c.id===cat)){const s=CATS.find(c=>c.id===cat);if(s)top.push(s)}
@@ -67,7 +67,7 @@ function book(id){const b=B.find(x=>x.id===id);
  const ser=b.series?B.filter(x=>x.series===b.series).sort((x,y)=>sk(x)-sk(y)):[],i=ser.findIndex(x=>x.id===b.id),pv=ser[i-1],nx=ser[i+1];
  const dl=(L.telegram?`<a class="btn main" href="${esc(L.telegram)}" target="_blank" rel="noopener">${I.tg} ${t('dlT')}</a>`:'')+(L.mediafire?`<a class="btn" href="${esc(L.mediafire)}" target="_blank" rel="noopener">${t('dlM')}</a>`:'')+(L.extra?`<a class="btn" href="${esc(L.extra)}" target="_blank" rel="noopener">${t('dlX')}</a>`:'');
  const rel=B.filter(x=>x.id!==b.id).map(x=>({x,s:(x.author===b.author?2:0)+(x.cats||[]).filter(c=>(b.cats||[]).includes(c)).length+(b.series&&x.series===b.series?3:0)})).filter(o=>o.s>0).sort((p,r)=>r.s-p.s).slice(0,8).map(o=>o.x);
- return `<article class="book">${cover(b,1)}<div><h1>${esc(b.title)}</h1><a class="by" href="#a-${encodeURIComponent(b.author)}">${t('by')} ${esc(b.author)}</a>
+ return `${ad('top')}<article class="book">${cover(b,1)}<div><h1>${esc(b.title)}</h1><a class="by" href="#a-${encodeURIComponent(b.author)}">${t('by')} ${esc(b.author)}</a>
  ${b.series?`<br><a class="ser" href="#s-${encodeURIComponent(b.series)}">${t('inSeries')}: ${esc(b.series)}${b.part?' · '+t('part')+' '+esc(b.part):''}</a>`:''}
  <div class="meta">${(b.cats||[]).map(c=>`<a class="tag" href="#c-${c}">${esc(catName(c))}</a>`).join(' ')}${b.pages?` &nbsp; ${esc(b.pages)} ${t('pages')}`:''}</div>
  <p class="desc">${esc(b.desc)}</p>${ad('book')}<div class="dl">${dl||`<p class="meta">${t('soon')}</p>`}<button class="btn" id="shareBtn">${I.share} ${t('share')}</button></div>

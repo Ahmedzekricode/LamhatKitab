@@ -94,6 +94,7 @@ function pageHtml(b,cfg,cn){
 <body>
 <header><div class="wrap bar"><a class="brand" href="../index.html"><img class="logo" src="../logo.png" alt=""><span>${esc(nm)}</span></a></div></header>
 <main class="wrap">
+<div class="ad" id="adTop"></div>
 <article class="book"><div class="bk"><div class="cover">${cov}</div></div><div>
 <h1>${esc(b.title)}</h1><a class="by" href="../index.html#a-${encodeURIComponent(b.author)}">بقلم ${esc(b.author)}</a>
 ${b.series?`<br><a class="ser" href="../index.html#s-${encodeURIComponent(b.series)}">سلسلة: ${esc(b.series)}${b.part?' · الجزء '+esc(b.part):''}</a>`:''}
@@ -104,6 +105,9 @@ ${b.series?`<br><a class="ser" href="../index.html#s-${encodeURIComponent(b.seri
 </div></article>
 </main>
 <footer><div class="wrap"><nav><a href="../index.html#about">من نحن</a><a href="../index.html#contact">تواصل معنا</a><a href="../index.html#privacy">سياسة الخصوصية</a><a href="../index.html#terms">شروط الاستخدام</a></nav><div>© ${esc(nm)}</div></div></footer>
+<script src="../config.js"><\/script>
+<script src="../ads.js"><\/script>
+<script>try{document.getElementById("adTop").innerHTML=adHtml("top")}catch(e){}<\/script>
 </body>
 </html>
 `}
