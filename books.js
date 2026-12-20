@@ -138,6 +138,30 @@ window.BOOKS = [
     "part": "7"
   },
   {
+    "id": "qwaad-jartyn",
+    "title": "قواعد جارتين",
+    "author": "عمرو عبد الحميد",
+    "cats": [
+      "fantasy",
+      "adventure",
+      "drama",
+      "social"
+    ],
+    "desc": "في أرض «جارتين» المحكومة بقواعد صارمة أبرزها ألا يتجاوز العمر خمسين عاماً، يسود انقسام قاسٍ بين «أشراف جارتين» وسكان «وادي النسالى» المحرومين من حق «الروح النقية». تتقاطع رحلة الطبيب فاضل بعد وصوله إلى الوادي مع السيدة غفران ومدرستها التي تحاول تعليم النسالى وتحدي قسوة النظام وجلاديه.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764228/a1bd8e8024053db0c3fbac79505e044b.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797779064496,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/qwca35olhkhdsha/%25D9%2582%25D9%2588%25D8%25A7%25D8%25B9%25D8%25AF_%25D8%25AC%25D8%25A7%25D8%25B1%25D8%25AA%25D9%258A%25D9%2586_1_.pdf/file",
+      "extra": ""
+    },
+    "series": "قواعد جارتن",
+    "part": "1"
+  },
+  {
     "id": "qdya-dhyl-alqt",
     "title": "قضية ذيل القط",
     "author": "ميرنا المهدي",
