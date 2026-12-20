@@ -434,6 +434,29 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "alghrba",
+    "title": "الغرباء",
+    "author": "فهد بن نايف",
+    "cats": [
+      "fantasy",
+      "mystery",
+      "adventure"
+    ],
+    "desc": "يتسع عالم أُوستراث في هذا الجزء مع تصارع الممالك والقوى الخفية وتزايد وطأة الحروب والنبوءات. وتنطلق خيوط جديدة من مجموعة أطفال في مدينة صغيرة يلجأون خفيةً إلى شيخ منبوذ طلبًا للعلم وقصصه، في أجواء يتصارع فيها الأمل مع قسوة الواقع.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764220/Screenshot_20261219_135718_Google.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797768757804,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/taqp8o81q7w4y6o/%25D8%25A7%25D9%2584%25D8%25BA%25D8%25B1%25D8%25A8%25D8%25A7%25D8%25A1_.pdf/file",
+      "extra": ""
+    },
+    "series": "لحن الأمل والقدر",
+    "part": "2"
+  },
+  {
     "id": "khwf-2",
     "title": "خوف 2",
     "author": "أسامة المسلم",
