@@ -594,6 +594,30 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "antrysta-rmad-altaj",
+    "title": "انتريستا رماد التاج",
+    "author": "نجاح سلامة",
+    "cats": [
+      "fantasy",
+      "romance",
+      "adventure",
+      "thriller"
+    ],
+    "desc": "توقظ نبوءة غامضة تحذيراً من قوة مظلمة ستولد داخل قصر إنتريستا، قادرة على تدمير العالم أو إعادة تشكيله. تتشابك خيوط الصراع بين أميرة تعجز عن ضبط نارها، وفتاة يتيمة تخفي قوة لم تدركها، وتوأم يواجه قدره، بينما تحرّك امرأة في الظل خيوط الانتقام لإحراق العروش.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797764219/IMG_20261219_193254_600.jpg",
+    "pages": "",
+    "date": "2026-12-20",
+    "added": 1797775681203,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/wo6swhdv1qlzvf7/%25D8%25A7%25D9%2586%25D8%25AA%25D8%25B1%25D9%258A%25D8%25B3%25D8%25AA%25D8%25A7_3_%25D8%25B1%25D9%2585%25D8%25A7%25D8%25AF_%25D8%25A7%25D9%2584%25D8%25AA%25D8%25A7%25D8%25AC_.pdf/file",
+      "extra": ""
+    },
+    "series": "انتريستا",
+    "part": "3"
+  },
+  {
     "id": "lythylya",
     "title": "ليثيليا",
     "author": "محمد سلمان كامل",
