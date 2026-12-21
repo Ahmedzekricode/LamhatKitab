@@ -932,6 +932,26 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "alaqyd",
+    "title": "العقيد",
+    "author": "أحمد آل حمدان",
+    "cats": [
+      "thriller",
+      "mystery"
+    ],
+    "desc": "داخل منشأة استخباراتية سرية تُدعى «سِترا»، يجد العقيد هاشم بن عبد العزيز نفسه بعد عشرين عاماً من الخبرة الميدانية أمام عدو غامض وتهديد يتجاوز المهام المعتادة. تتسارع الأحداث بوصول غرباء في مهمة مبهمة، واتصال طارئ يقطع هدوء فيلا هاشم وزوجته راما ويستدعيهما فوراً إلى دار الأوبرا لمواجهة خطر وشيك.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797859532/Screenshot_20261221_140859_Google.jpg",
+    "pages": "",
+    "date": "2026-12-21",
+    "added": 1797862932410,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/xvbdksqzbmdwdp2/%25D8%25A7%25D9%2584%25D8%25B9%25D9%2582%25D9%258A%25D8%25AF_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "alsjyl",
     "title": "السجيل",
     "author": "أحمد آل حمدان",
