@@ -244,6 +244,11 @@ window.CONFIG = {
       "id": "kids",
       "ar": "كتب الأطفال",
       "g": "edu"
+    },
+    {
+      "id": "cmxxbj3a7",
+      "ar": "تطوير الذات",
+      "g": "self"
     }
   ],
   "catsFull": true,
