@@ -364,6 +364,26 @@ window.BOOKS = [
     "part": "1.5"
   },
   {
+    "id": "fattny-slaa",
+    "title": "فاتتني صلاة",
+    "author": "إسلام جمال",
+    "cats": [
+      "religion",
+      "cmxxbj3a7"
+    ],
+    "desc": "يناقش الكتاب بأسلوب بسيط وعملي أسباب التسويف والأعذار التي تبعد الإنسان عن المحافظة على الصلاة، ويربط الالتزام بها بمعرفة الله وضبط النفس وقوانين بناء العادات. كما يقدّم خطوات ملموسة لترتيب اليوم حول مواقيت الصلاة وتحويلها من عبء مؤقت إلى ملاذ روحي ويومي ثابت.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797859531/Screenshot_20261221_140207_Google.jpg",
+    "pages": "",
+    "date": "2026-12-21",
+    "added": 1797861292172,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/you6fn65ubptzxd/%25D9%2581%25D8%25A7%25D8%25AA%25D8%25AA%25D9%2586%25D9%258A_%25D8%25A7%25D9%2584%25D8%25B5%25D9%2584%25D8%25A7%25D8%25A9_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "hkaya-qlb-mhtm",
     "title": "حكاية قلب محطم",
     "author": "ستيفاني غاربر",
