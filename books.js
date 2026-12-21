@@ -1246,6 +1246,30 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "10-mlyghram",
+    "title": "10 مليغرام",
+    "author": "قتيبة طريف قصاب باشي",
+    "cats": [
+      "thriller",
+      "mystery",
+      "crime",
+      "drama"
+    ],
+    "desc": "بعد أن تُسلب العدالة وتتحول الأحلام إلى رماد، يعود الطبيب النفسي غسّان — أخصائي العقاقير المحرّمة — حاملاً علماً قد ينقذ وغضباً قد يدمّر. تتشابك ظلال الماضي مع أسرار الحاضر في عالم تحكمه القوة لا الحق، حيث يصبح الصواب والانتقام وجهين لعملة واحدة وسط جرائم وغموض نفسي.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797859530/Screenshot_20261221_134444_Google.jpg",
+    "pages": "",
+    "date": "2026-12-21",
+    "added": 1797859843529,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/v5jqly4m0wkeg78/10_%25D9%2585%25D9%258A%25D9%2584%25D9%258A%25D8%25BA%25D8%25B1%25D8%25A7%25D9%2585_.pdf/file",
+      "extra": ""
+    },
+    "series": "10 مليغرام",
+    "part": "1"
+  },
+  {
     "id": "khwf-3",
     "title": "خوف 3",
     "author": "أسامة المسلم",
