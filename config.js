@@ -253,7 +253,7 @@ window.CONFIG = {
     {
       "id": "cmxxblczr",
       "ar": "صحة نفسية وتقبل الذات",
-      "g": "nov"
+      "g": "self"
     }
   ],
   "catsFull": true,
