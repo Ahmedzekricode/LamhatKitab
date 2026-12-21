@@ -563,6 +563,30 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "jmnwn",
+    "title": "جمنون",
+    "author": "ناديا الشهري",
+    "cats": [
+      "fantasy",
+      "horror",
+      "thriller",
+      "mystery"
+    ],
+    "desc": "تمزج الرواية بين الفانتازيا والغموض والبعد الروحي، وتفتتح أحداثها بمشهد غامض في قلب الطبيعة حين يقترب نمر أسود مهيب ببطء في لحظة تجمع بين الخطر والطمأنينة. ومن تلك النقطة ينطلق القارئ إلى عوالم خفية ورموز نفسية وأحداث خارقة تتجاوز حدود الواقع.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797859530/IMG_20261221_135120_623.jpg",
+    "pages": "",
+    "date": "2026-12-21",
+    "added": 1797862607748,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/tgtowxnkfm2oao2/%25D8%25AC%25D9%2585%25D9%2586%25D9%2588%25D9%2586_.pdf/file",
+      "extra": ""
+    },
+    "series": "جمنون",
+    "part": "1"
+  },
+  {
     "id": "fjr-alsayrynat",
     "title": "فجر السايرينات",
     "author": "أسامة المسلم",
