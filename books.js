@@ -499,6 +499,27 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "jlsat-nfsya",
+    "title": "جلسات نفسية",
+    "author": "د محمد إبراهيم",
+    "cats": [
+      "psych",
+      "cmxxbj3a7",
+      "cmxxblczr"
+    ],
+    "desc": "يغوص الكتاب في أبرز المشكلات النفسية اليومية التي تواجه الإنسان المعاصر، مثل الخوف من رفض الآخرين والسعي إلى الكمال والتسويف والتفكير المفرط وتعدد المهام. يجمع بين التشخيص الواضح وخطوات عملية لرسم الحدود الشخصية وقول «لا» واستعادة التوازن النفسي.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797859530/IMG_20261221_135600_609.jpg",
+    "pages": "",
+    "date": "2026-12-21",
+    "added": 1797862132468,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/9dj1jgfzdprc1dq/%25D8%25AC%25D9%2584%25D8%25B3%25D8%25A7%25D8%25AA_%25D9%2586%25D9%2581%25D8%25B3%25D9%258A%25D8%25A9_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "aktb-hta-la-yaklny-alshytan",
     "title": "أكتب حتى لا يأكلني الشيطان",
     "author": "مريم الحيسي",
