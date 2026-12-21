@@ -944,7 +944,7 @@ window.BOOKS = [
     "pages": "",
     "date": "2026-12-21",
     "added": 1797862932410,
-    "featured": false,
+    "featured": true,
     "links": {
       "telegram": "",
       "mediafire": "https://www.mediafire.com/file/xvbdksqzbmdwdp2/%25D8%25A7%25D9%2584%25D8%25B9%25D9%2582%25D9%258A%25D8%25AF_.pdf/file",
