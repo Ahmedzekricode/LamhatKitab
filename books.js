@@ -1339,6 +1339,26 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "fhm-alamrad-alnfsya-mntqya",
+    "title": "فهم الأمراض النفسية منطقياً",
+    "author": "د دين بيرنيت",
+    "cats": [
+      "psych",
+      "cmxxblczr"
+    ],
+    "desc": "يشرح عالم الأعصاب البريطاني دين بيرنيت كيف يعمل الدماغ وراء الاضطرابات النفسية الشائعة كالقلق والاكتئاب والإدمان، ولماذا تؤثر حياتنا المعاصرة بشدة في صحتنا العقلية. وبأسلوب علمي مبسّط يمزج المعرفة بالواقعية، يسعى إلى إزالة اللبس والوصمة المرتبطة بالأمراض النفسية.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797859531/Screenshot_20261221_140453_Google.jpg",
+    "pages": "",
+    "date": "2026-12-21",
+    "added": 1797861063032,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/bnkxskaia3tuzpk/%25D9%2581%25D9%2587%25D9%2585_%25D8%25A7%25D9%2584%25D8%25A3%25D9%2585%25D8%25B1%25D8%25A7%25D8%25B6_%25D8%25A7%25D9%2584%25D9%2586%25D9%2581%25D8%25B3%25D9%258A%25D8%25A9_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "mmlka-almlawnyn",
     "title": "مملكة الملعونين",
     "author": "كيري مانيسكالكو",
