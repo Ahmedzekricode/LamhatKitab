@@ -1733,6 +1733,30 @@ window.BOOKS = [
     }
   },
   {
+    "id": "jmnwn-2",
+    "title": "جمنون 2",
+    "author": "ناديا الشهري",
+    "cats": [
+      "fantasy",
+      "horror",
+      "thriller",
+      "mystery"
+    ],
+    "desc": "تواصل الرواية رحلتها في عالم جمنون الجامع بين الفانتازيا والرعب، متوغّلةً في أجواء الإثارة والتشويق والعلاقات العاطفية والأسرار التي تنتظر الانكشاف. وتتصاعد الأحداث الخارقة التي تضفي على السلسلة طابع المغامرة والغموض المستمر.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1797859531/Screenshot_20261221_140553_Google.jpg",
+    "pages": "",
+    "date": "2026-12-21",
+    "added": 1797862717822,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/b2r50uo7ttggozn/%25D8%25AC%25D9%2585%25D9%2586%25D9%2588%25D9%2586_2_.pdf/file",
+      "extra": ""
+    },
+    "series": "جمنون",
+    "part": "2"
+  },
+  {
     "id": "azr-abn-dhyba-alwady",
     "title": "آزر ابن ذئبة الوادي",
     "author": "أحمد آل حمدان",
