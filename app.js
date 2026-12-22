@@ -3,12 +3,12 @@ const C=window.CONFIG,P=window.PAGES||{};
 const B=(window.BOOKS||[]).filter(b=>!b.hidden);
 const stamp=b=>b.added||Date.parse(b.date)||0;
 const PAGE=24;
-const lang='ar';let cat='all',q='',shown=PAGE,last='';
+const lang='ar';let cat='all',seg='all',q='',shown=PAGE,last='';
 const GR=window.CATS_GR||{other:['أخرى']};
 const CATS=C.catsFull?[]:(window.CATS_DEF||[]).map(c=>({...c}));
 (C.categories||[]).forEach(c=>{const i=CATS.findIndex(x=>x.id===c.id);if(i<0)CATS.push({g:'other',...c});else Object.assign(CATS[i],c)});
 const T={
-ar:{search:'ابحث باسم الكتاب أو الكاتب أو السلسلة…',all:'الكل',newest:'وصل حديثا',top:'الأكثر تحميلا',library:'المكتبة',books:'كتاب',none:'ما لقيناش كتاب بهذا الاسم. جرب كلمة أخرى أو اقترح علينا الكتاب.',suggest:'اقترح كتابا',by:'بقلم',pages:'صفحة',dlT:'تحميل من تيليغرام',dlM:'تحميل من ميديا فاير',dlX:'رابط تحميل بديل',soon:'رابط التحميل يوصل قريبا.',back:'رجوع للمكتبة',notfound:'هذا الكتاب ماكانش، ربما تنحى.',about:'من نحن',contact:'تواصل معنا',privacy:'سياسة الخصوصية',terms:'شروط الاستخدام',dmca:'حقوق النشر والإبلاغ',channel:'قناة التيليغرام',rights:'جميع الحقوق محفوظة',report:'إذا كنت صاحب حقوق أحد هذه الكتب، راسلنا ونحذفه.',emailUs:'راسلنا بالإيميل',tgUs:'راسلنا على تيليغرام',part:'الجزء',inSeries:'سلسلة',prev:'الجزء السابق',next:'الجزء التالي',more:'عرض المزيد',left:'باقي',share:'مشاركة',copied:'تم نسخ الرابط',related:'كتب مشابهة',allCats:'كل التصنيفات',series:'السلاسل',extras:'أجزاء خاصة وكتب بلا رقم',allSer:'كل السلاسل',isnew:'جديد'}};
+ar:{search:'ابحث باسم الكتاب أو الكاتب أو السلسلة…',all:'الكل',newest:'وصل حديثا',top:'الأكثر تحميلا',library:'المكتبة',books:'كتاب',none:'ما لقيناش كتاب بهذا الاسم. جرب كلمة أخرى أو اقترح علينا الكتاب.',suggest:'اقترح كتابا',by:'بقلم',pages:'صفحة',dlT:'تحميل من تيليغرام',dlM:'تحميل مباشر',dlX:'رابط تحميل بديل',soon:'رابط التحميل يوصل قريبا.',back:'رجوع للمكتبة',notfound:'هذا الكتاب ماكانش، ربما تنحى.',about:'من نحن',contact:'تواصل معنا',privacy:'سياسة الخصوصية',terms:'شروط الاستخدام',dmca:'حقوق النشر والإبلاغ',channel:'قناة التيليغرام',rights:'جميع الحقوق محفوظة',report:'إذا كنت صاحب حقوق أحد هذه الكتب، راسلنا ونحذفه.',emailUs:'راسلنا بالإيميل',tgUs:'راسلنا على تيليغرام',part:'الجزء',inSeries:'سلسلة',prev:'الجزء السابق',next:'الجزء التالي',more:'عرض المزيد',left:'باقي',share:'مشاركة',copied:'تم نسخ الرابط',related:'كتب مشابهة',allCats:'كل التصنيفات',series:'السلاسل',extras:'أجزاء خاصة وكتب بلا رقم',allSer:'كل السلاسل',isnew:'جديد'}};
 const t=k=>T[lang][k],$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
@@ -37,27 +37,28 @@ function seriesDetail(name){const L=B.filter(b=>b.series===name);
  <a class="back" href="#series">${t('allSer')}</a></section>`}
 const seriesPage=()=>`<section class="page"><h1>${t('allSer')}</h1><div class="grid">${seriesList().map(scard).join('')}</div><a class="back" href="#home">${t('back')}</a></section>`;
 const ad=k=>`<div class="ad">${window.adHtml?window.adHtml(k):''}</div>`;
-function chipsHtml(){const n={};B.forEach(b=>(b.cats||[]).forEach(c=>n[c]=(n[c]||0)+1));
- const used=CATS.filter(c=>n[c.id]).sort((a,b)=>n[b.id]-n[a.id]),top=used.slice(0,8);
- if(cat!=='all'&&!top.some(c=>c.id===cat)){const s=CATS.find(c=>c.id===cat);if(s)top.push(s)}
- return `<button class="chip${cat==='all'?' on':''}" data-c="all">${t('all')}</button>`+top.map(c=>`<button class="chip${cat===c.id?' on':''}" data-c="${c.id}">${esc(c[lang])}</button>`).join('')+(used.length>8?`<a class="chip" href="#cats">${t('allCats')} ›</a>`:'')}
-function home(){return `<section class="hero"><img class="logo" src="logo.png" alt="${esc(C.siteName[lang])}"><p>${esc(C.tagline[lang])}</p><div class="search"><input id="q" type="search" placeholder="${t('search')}" value="${esc(q)}" aria-label="${t('search')}"></div></section>${ad('top')}<div class="chips" id="chips">${chipsHtml()}</div><div id="list"></div>`}
+const isNov=b=>(b.cats||[]).some(c=>{const x=CATS.find(y=>y.id===c);return x&&x.g==='nov'});
+const isOth=b=>(b.cats||[]).some(c=>{const x=CATS.find(y=>y.id===c);return !x||x.g!=='nov'});
+const SEGS=[['all','الكل'],['nov','روايات'],['oth','كتب']];
+const segHtml=()=>SEGS.map(([k,l])=>`<button class="segb${seg===k&&cat==='all'?' on':''}" data-s="${k}">${l}</button>`).join('');
+function home(){return `<section class="hero"><img class="logo" src="logo.png" alt="${esc(C.siteName[lang])}"><p>${esc(C.tagline[lang])}</p><div class="search"><input id="q" type="search" placeholder="${t('search')}" value="${esc(q)}" aria-label="${t('search')}"></div></section>${ad('top')}<div class="seg" id="seg">${segHtml()}</div><div id="list"></div>`}
 function list(){
  const s=norm(q),ws=s.split(' ').filter(Boolean);
- const f=B.filter(b=>(cat==='all'||(b.cats||[]).includes(cat))&&(!ws.length||ws.every(w=>norm(b.title+' '+b.author+' '+(b.series||'')).includes(w))));
+ const f=B.filter(b=>(cat==='all'||(b.cats||[]).includes(cat))&&(seg==='all'||(seg==='nov'?isNov(b):isOth(b)))&&(!ws.length||ws.every(w=>norm(b.title+' '+b.author+' '+(b.series||'')).includes(w))));
  if(s&&f.some(b=>norm(b.series)===s))f.sort((a,b)=>((norm(a.series)===s?0:1)-(norm(b.series)===s?0:1))||(sk(a)-sk(b)));
  let h='';
- if(!s&&cat==='all'){const top=B.filter(b=>b.featured);
-  if(top.length)h+=`<h2>${t('top')}</h2><div class="row">${top.map(card).join('')}</div>`;
+ if(!s&&cat==='all'&&seg==='all'){
   const nw=B.filter(b=>{const d=(Date.now()-stamp(b))/864e5;return d<=14&&d>-1}).sort((x,y)=>stamp(y)-stamp(x)).slice(0,12);
   if(nw.length)h+=`<h2>${t('newest')}</h2><div class="row">${nw.map(card).join('')}</div>`;
   const sl=seriesList();
   if(sl.length)h+=`<h2>${t('series')}${sl.length>12?` <small><a href="#series">${t('allSer')} ›</a></small>`:''}</h2><div class="row">${sl.slice(0,12).map(scard).join('')}</div>`;
+  const ot=B.filter(isOth).sort((x,y)=>stamp(y)-stamp(x)).slice(0,12);
+  if(ot.length)h+=`<h2>كتب متنوعة</h2><div class="row">${ot.map(card).join('')}</div>`;
   h+=ad('feed')}
- h+=`<h2>${esc(cat==='all'?t('library'):catName(cat))}</h2>`;
+ h+=`<h2>${esc(cat!=='all'?catName(cat):seg==='nov'?'روايات':seg==='oth'?'كتب':t('library'))}</h2>`;
  if(!f.length)h+=`<p class="empty">${t('none')}<br><br><a class="btn" href="#contact">${t('suggest')}</a></p>`;
  else{h+=`<div class="grid">${f.slice(0,shown).map(card).join('')}</div>`;
-  if(f.length>shown)h+=`<div class="morewrap"><button class="btn main" id="more">${t('more')} <small>(${t('left')} ${f.length-shown})</small></button></div>`}
+  if(f.length>shown)h+=`<div class="morewrap"><button class="btn main" id="more">${t('more')}</button></div>`}
  $('#list').innerHTML=h;const m=$('#more');if(m)m.onclick=()=>{shown+=PAGE;list()}}
 function catsPage(){const n={};B.forEach(b=>(b.cats||[]).forEach(c=>n[c]=(n[c]||0)+1));
  return `<section class="page"><h1>${t('allCats')}</h1>`+Object.keys(GR).map(g=>{const L=CATS.filter(c=>c.g===g&&n[c.id]);return L.length?`<div class="cg"><h3>${GR[g][0]}</h3><div class="chips">${L.map(c=>`<a class="chip" href="#c-${c.id}">${esc(c[lang])}<small>${n[c.id]}</small></a>`).join('')}</div></div>`:''}).join('')+`<a class="back" href="#home">${t('back')}</a></section>`}
@@ -65,7 +66,8 @@ function book(id){const b=B.find(x=>x.id===id);
  if(!b)return `<p class="empty">${t('notfound')}</p><a class="back" href="#home">${t('back')}</a>`;
  document.title=b.title+' | '+C.siteName[lang];const L=b.links||{},ar=lang==='ar';
  const ser=b.series?B.filter(x=>x.series===b.series).sort((x,y)=>sk(x)-sk(y)):[],i=ser.findIndex(x=>x.id===b.id),pv=ser[i-1],nx=ser[i+1];
- const dl=(L.telegram?`<a class="btn main" href="${esc(L.telegram)}" target="_blank" rel="noopener">${I.tg} ${t('dlT')}</a>`:'')+(L.mediafire?`<a class="btn" href="${esc(L.mediafire)}" target="_blank" rel="noopener">${t('dlM')}</a>`:'')+(L.extra?`<a class="btn" href="${esc(L.extra)}" target="_blank" rel="noopener">${t('dlX')}</a>`:'');
+ const mk=(u,l,ic,m)=>u?`<a class="btn${m?' main':''}" href="${esc(u)}" target="_blank" rel="noopener">${ic?ic+' ':''}${l}</a>`:'',fm=L.mediafire?'m':L.telegram?'t':'x';
+ const dl=mk(L.mediafire,t('dlM'),'',fm==='m')+mk(L.telegram,t('dlT'),I.tg,fm==='t')+mk(L.extra,t('dlX'),'',fm==='x');
  const rel=B.filter(x=>x.id!==b.id).map(x=>({x,s:(x.author===b.author?2:0)+(x.cats||[]).filter(c=>(b.cats||[]).includes(c)).length+(b.series&&x.series===b.series?3:0)})).filter(o=>o.s>0).sort((p,r)=>r.s-p.s).slice(0,8).map(o=>o.x);
  return `${ad('top')}<article class="book">${cover(b,1)}<div><h1>${esc(b.title)}</h1><a class="by" href="#a-${encodeURIComponent(b.author)}">${t('by')} ${esc(b.author)}</a>
  ${b.series?`<br><a class="ser" href="#s-${encodeURIComponent(b.series)}">${t('inSeries')}: ${esc(b.series)}${b.part?' · '+t('part')+' '+esc(b.part):''}</a>`:''}
@@ -80,7 +82,7 @@ function toast(m){const d=document.createElement('div');d.className='toast';d.te
 function render(reset){
  const raw=location.hash.slice(1)||'home';let h=raw;try{h=decodeURIComponent(raw)}catch(e){}
  if(h!==last){last=h;shown=PAGE;
-  if(h==='home'){cat='all';q=''}else if(h.startsWith('c-')){cat=h.slice(2);q=''}else if(h.startsWith('a-')){cat='all';q=h.slice(2)}}
+  if(h==='home'){cat='all';seg='all';q=''}else if(h.startsWith('c-')){cat=h.slice(2);seg='all';q=''}else if(h.startsWith('a-')){cat='all';seg='all';q=h.slice(2)}}
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  $('#bn').textContent=C.siteName[lang];$('#tgBtn').href=C.channel;
  $('#themeBtn').innerHTML=document.documentElement.dataset.theme==='light'?I.moon:I.sun;
@@ -94,7 +96,7 @@ function render(reset){
  else if(P[h])app.innerHTML=page(h);
  else{app.innerHTML=home();list();
   $('#q').oninput=e=>{q=e.target.value;shown=PAGE;list()};
-  $('#chips').onclick=e=>{const c=e.target.closest('[data-c]');if(!c)return;cat=c.dataset.c;shown=PAGE;q=$('#q').value;$('#chips').innerHTML=chipsHtml();list()}}
+  $('#seg').onclick=e=>{const c=e.target.closest('[data-s]');if(!c)return;seg=c.dataset.s;cat='all';shown=PAGE;q=$('#q').value;$('#seg').innerHTML=segHtml();list()}}
  if(reset)scrollTo(0,0)}
 $('#themeBtn').onclick=()=>{const n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}$('#themeBtn').innerHTML=n==='light'?I.moon:I.sun};
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});

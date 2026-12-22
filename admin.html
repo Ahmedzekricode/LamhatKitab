@@ -100,7 +100,7 @@ function pageHtml(b,cfg,cn){
 ${b.series?`<br><a class="ser" href="../index.html#s-${encodeURIComponent(b.series)}">سلسلة: ${esc(b.series)}${b.part?' · الجزء '+esc(b.part):''}</a>`:''}
 <div class="meta">${(b.cats||[]).map(c=>`<a class="tag" href="../index.html#c-${esc(c)}">${esc(cn(c))}</a>`).join(' ')}</div>
 <p class="desc">${esc(b.desc)}</p>
-<div class="dl">${btn(L.telegram,'تحميل من تيليغرام',1)}${btn(L.mediafire,'تحميل من ميديا فاير')}${btn(L.extra,'رابط تحميل بديل')}<a class="btn" href="../index.html">تصفح المكتبة</a></div>
+<div class="dl">${btn(L.mediafire,'تحميل مباشر',L.mediafire)}${btn(L.telegram,'تحميل من تيليغرام',!L.mediafire&&L.telegram)}${btn(L.extra,'رابط تحميل بديل',!L.mediafire&&!L.telegram)}<a class="btn" href="../index.html">تصفح المكتبة</a></div>
 <p class="meta">إذا كنت صاحب حقوق هذا الكتاب، راسلنا ونحذفه. <a href="../index.html#dmca">حقوق النشر والإبلاغ</a></p>
 </div></article>
 </main>
