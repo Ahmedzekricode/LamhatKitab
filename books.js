@@ -787,6 +787,26 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "qwa-altfkyr-aliyjaby",
+    "title": "قوة التفكير الإيجابي",
+    "author": "نورمان فينسنت بيل",
+    "cats": [
+      "cmxxbj3a7",
+      "psych"
+    ],
+    "desc": "يُعدّ من أشهر الكتب الكلاسيكية التي تركّز على أثر الإيمان بالذات والتفاؤل في التغلب على القلق والإحباط والعقبات اليومية. يقدّم أساليب عملية لبناء الطمأنينة الداخلية وتعزيز الثقة بالنفس وتحويل التفكير السلبي إلى دافع للإنجاز.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798038445/aea2c3fca361eb31b69ec10cc9edf720.jpg",
+    "pages": "",
+    "date": "2026-12-23",
+    "added": 1798053145603,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/85ics4lh3zmenas/%25D9%2582%25D9%2588%25D8%25A9_%25D8%25A7%25D9%2584%25D8%25AA%25D9%2581%25D9%2583%25D9%258A%25D8%25B1_%25D8%25A7%25D9%2584%25D8%25A7%25D9%2595%25D9%258A%25D8%25AC%25D8%25A7%25D8%25A8%25D9%258A_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "kwykwl",
     "title": "كويكول",
     "author": "د حنان لاشين",
