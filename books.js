@@ -974,6 +974,27 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "ghyr-tfkyrk-ghyr-hyatk",
+    "title": "غير تفكيرك غير حياتك",
+    "author": "براين تريسي",
+    "cats": [
+      "cmxxbj3a7",
+      "psych",
+      "business"
+    ],
+    "desc": "يركز الكتاب على الفكرة الجوهرية بأن جودة حياتنا ونجاحنا انعكاس مباشر لطريقة تفكيرنا ومعتقداتنا عن أنفسنا. يقدّم خطوات عملية لإعادة برمجة العقل وتطوير الثقة بالنفس وتحديد الأهداف بوضوح وإطلاق القدرات الكامنة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798038446/Screenshot_20261223_154325_Google.jpg",
+    "pages": "",
+    "date": "2026-12-23",
+    "added": 1798052892374,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/m8kysi7skw4iyyw/%25D8%25BA%25D9%258A%25D8%25B1_%25D8%25AA%25D9%2581%25D9%2583%25D9%258A%25D8%25B1%25D9%2583_%25D8%25BA%25D9%258A%25D8%25B1_%25D8%25AD%25D9%258A%25D8%25A7%25D8%25AA%25D9%2583_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "alaqyd",
     "title": "العقيد",
     "author": "أحمد آل حمدان",
