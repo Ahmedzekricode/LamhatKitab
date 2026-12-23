@@ -1175,6 +1175,29 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "mhat-balhmqa",
+    "title": "محاط بالحمقى",
+    "author": "توماس اريكسون",
+    "cats": [
+      "psych",
+      "family",
+      "cmxxbj3a7"
+    ],
+    "desc": "يشرح الكاتب نموذج الألوان الأربعة للسلوك البشري (الأحمر، الأصفر، الأخضر، الأزرق) ليفكك سبب سوء الفهم المتكرر بين الناس في العمل والحياة اليومية. يقدّم دليلاً مبسطاً لفهم طباعك وطباع من حولك وتكييف أسلوب تواصلك مع كل نمط شخصية بفاعلية.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798038446/Screenshot_20261223_153518_Google.jpg",
+    "pages": "",
+    "date": "2026-12-23",
+    "added": 1798041816381,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/c5dc53xn8ppsqjc/%25D9%2585%25D8%25AD%25D8%25A7%25D8%25B7_%25D8%25A8%25D8%25A7%25D9%2584%25D8%25AD%25D9%2585%25D9%2582%25D9%2589.pdf/file",
+      "extra": ""
+    },
+    "series": "المحاطون",
+    "part": "1"
+  },
+  {
     "id": "ababyl",
     "title": "أبابيل",
     "author": "أحمد آل حمدان",
