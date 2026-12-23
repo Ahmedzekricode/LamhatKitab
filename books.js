@@ -1585,6 +1585,28 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "fn-aliqnaa",
+    "title": "فن الإقناع",
+    "author": "هاري ميلز",
+    "cats": [
+      "cmy0it3r1",
+      "cmxxbj3a7",
+      "psych",
+      "business"
+    ],
+    "desc": "يقدّم الكتاب إطاراً عملياً لفهم كيفية تكوين الآراء وتغيير القناعات دون فرض أو إكراه. يستعرض تقنيات التأثير والتفاوض وبناء المصداقية وصياغة الرسائل المقنعة في العمل والحياة اليومية.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798038445/Screenshot_20261223_155110_Google.jpg",
+    "pages": "",
+    "date": "2026-12-23",
+    "added": 1798053935500,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/bghjwx0kua9euex/%25D9%2581%25D9%2586_%25D8%25A7%25D9%2584%25D8%25A7%25D9%2582%25D9%2586%25D8%25A7%25D8%25B9.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "amwaj-akma",
     "title": "أمواج أكما",
     "author": "عمرو عبد الحميد",
