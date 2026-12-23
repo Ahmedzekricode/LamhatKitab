@@ -1652,6 +1652,26 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "alaadat-aldhrya",
+    "title": "العادات الذرية",
+    "author": "جيمس كلير",
+    "cats": [
+      "cmxxbj3a7",
+      "psych"
+    ],
+    "desc": "يوضح الكتاب كيف تؤدي التعديلات الصغيرة والمتراكمة يومياً إلى نتائج استثنائية على المدى البعيد، بدلاً من الاعتماد على الحماس المؤقت. ويقدّم نظاماً عملياً من أربعة قوانين لبناء العادات الجيدة وكسر العادات السيئة عبر تغيير البيئة والهوية الذاتية.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798038456/Screenshot_20261223_160040_Google.jpg",
+    "pages": "",
+    "date": "2026-12-23",
+    "added": 1798054373766,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/moc8f3whp5yxs50/The_Atomic_Habits.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "almthwran",
     "title": "المتهوران",
     "author": "لورين روبرتس",
