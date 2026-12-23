@@ -1034,6 +1034,27 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "hkdha-ttaafa-andma-tkwn-mstada",
+    "title": "هكذا تتعافى عندما تكون مستعدا",
+    "author": "بريانا ويست",
+    "cats": [
+      "cmxxblczr",
+      "cmxxbj3a7",
+      "psych"
+    ],
+    "desc": "يصحّح الكتاب التصور الشائع عن التعافي بوصفه مرحلة قصيرة ونهائية، ليقدّمه كعملية مستمرة لإعادة فهم الذات والحياة بعد الألم أو الخسارة. وعبر مقالات تأملية وقوائم عملية، يساعد القارئ على مواجهة مقاومة التغيير والتخلي عن الأنماط القديمة المؤذية.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798038444/Screenshot_20261223_155233_Google.jpg",
+    "pages": "",
+    "date": "2026-12-23",
+    "added": 1798054226279,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/csctr82lhv3viqe/%25D9%2587%25D9%2583%25D8%25B0%25D8%25A7_%25D8%25AA%25D8%25AA%25D8%25B9%25D8%25A7%25D9%2581%25D9%2589_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "ghyr-tfkyrk-ghyr-hyatk",
     "title": "غير تفكيرك غير حياتك",
     "author": "براين تريسي",
