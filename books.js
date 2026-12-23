@@ -1175,6 +1175,26 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "almnhj-aldhy-la-ydrs",
+    "title": "المنهج الذي لا يدرس",
+    "author": "خولة فؤاد علي",
+    "cats": [
+      "cmxxbj3a7",
+      "cmxxblczr"
+    ],
+    "desc": "يُعدّ دليلاً عملياً لاكتساب مهارات الحياة الأساسية التي لا تدرَّس عادةً في المدارس والجامعات التقليدية. يجمع بين الرؤى العميقة والخبرات اليومية الواقعية لمساعدة القارئ على تحقيق النضج الشخصي والتميز في حياته وعلاقاته.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798038446/Screenshot_20261223_153658_Google.jpg",
+    "pages": "",
+    "date": "2026-12-23",
+    "added": 1798042182737,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/4i3x9qnhr885v1m/%25D8%25A7%25D9%2584%25D9%2585%25D9%2586%25D9%2587%25D8%25AC_%25D8%25A7%25D9%2584%25D8%25B0%25D9%258A_%25D9%2584%25D8%25A7_%25D9%258A%25D8%25AF%25D8%25B1%25D8%25B3_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "mhat-balhmqa",
     "title": "محاط بالحمقى",
     "author": "توماس اريكسون",
