@@ -254,6 +254,11 @@ window.CONFIG = {
       "id": "cmxxblczr",
       "ar": "صحة نفسية وتقبل الذات",
       "g": "self"
+    },
+    {
+      "id": "cmy0it3r1",
+      "ar": "مهارات التواصل والاقناع",
+      "g": "self"
     }
   ],
   "catsFull": true,
