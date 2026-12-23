@@ -1488,6 +1488,29 @@ window.BOOKS = [
     }
   },
   {
+    "id": "mhat-balmrda-alnfsyyn",
+    "title": "محاط بالمرضى النفسيين",
+    "author": "توماس اريكسون",
+    "cats": [
+      "psych",
+      "family",
+      "cmxxbj3a7"
+    ],
+    "desc": "يبني الكتاب على نموذج الأنماط الأربعة نفسه، لكنه يسلّط الضوء على الشخصيات السيكوباتية والمتلاعبة التي تستغل نقاط ضعف الآخرين لمصالحها الخاصة. يشرح علامات التلاعب والاستغلال النفسي وكيف تحمي حدودك وعلاقاتك دون أن تقع ضحية لها.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798038447/d46b6fdb4f33ba07f5c7e525bdc98523.jpg",
+    "pages": "",
+    "date": "2026-12-23",
+    "added": 1798041966388,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/70o9lwrjv54j7eh/%25D9%2585%25D8%25AD%25D8%25A7%25D8%25B7_%25D8%25A8%25D8%25A7%25D9%2584%25D9%2585%25D8%25B1%25D8%25B6%25D9%2589_%25D8%25A7%25D9%2584%25D9%2586%25D9%2581%25D8%25B3%25D9%258A%25D9%258A%25D9%2586_.pdf/file",
+      "extra": ""
+    },
+    "series": "المحاطون",
+    "part": "2"
+  },
+  {
     "id": "mmlka-almlawnyn",
     "title": "مملكة الملعونين",
     "author": "كيري مانيسكالكو",
