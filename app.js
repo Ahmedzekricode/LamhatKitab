@@ -35,26 +35,40 @@ function seriesDetail(name){const L=B.filter(b=>b.series===name);
  ${main.length?`<div class="grid">${main.map(card).join('')}</div>`:''}
  ${ex.length?`<h2>${main.length?t('extras'):t('books')}</h2><div class="grid">${ex.map(card).join('')}</div>`:''}
  <a class="back" href="#series">${t('allSer')}</a></section>`}
-const seriesPage=()=>`<section class="page"><h1>${t('allSer')}</h1><div class="grid">${seriesList().map(scard).join('')}</div><a class="back" href="#home">${t('back')}</a></section>`;
+const seriesPage=()=>`<section class="page"><h1>${t('allSer')}</h1><div class="sgrid">${seriesList().map(scard2).join('')}</div><a class="back" href="#home">${t('back')}</a></section>`;
 const ad=k=>`<div class="ad">${window.adHtml?window.adHtml(k):''}</div>`;
 const isNov=b=>(b.cats||[]).some(c=>{const x=CATS.find(y=>y.id===c);return x&&x.g==='nov'});
 const isOth=b=>(b.cats||[]).some(c=>{const x=CATS.find(y=>y.id===c);return !x||x.g!=='nov'});
-const SEGS=[['all','الكل'],['nov','روايات'],['oth','كتب']];
-const segHtml=()=>SEGS.map(([k,l])=>`<button class="segb${seg===k&&cat==='all'?' on':''}" data-s="${k}">${l}</button>`).join('');
+const SEGS=[['all','الكل','كل المكتبة'],['nov','روايات','قصص وحكايات'],['oth','كتب','علم ودين وثقافة']];
+const segHtml=()=>'<i class="th"></i>'+SEGS.map(([k,l,d])=>`<button class="segb${seg===k&&cat==='all'?' on':''}" data-s="${k}">${l}<small>${d}</small></button>`).join('');
+function segMove(){const g=$('#seg');if(!g)return;const th=g.querySelector('.th'),b=g.querySelector('.on');if(!b){th.style.opacity=0;return}th.style.opacity=1;th.style.left=b.offsetLeft+'px';th.style.width=b.offsetWidth+'px'}
 function home(){return `<section class="hero"><img class="logo" src="logo.png" alt="${esc(C.siteName[lang])}"><p>${esc(C.tagline[lang])}</p><div class="search"><input id="q" type="search" placeholder="${t('search')}" value="${esc(q)}" aria-label="${t('search')}"></div></section>${ad('top')}<div class="seg" id="seg">${segHtml()}</div><div id="list"></div>`}
+const pick=L=>L[Math.floor(Math.random()*L.length)];
+const SEL={A:{},C:{}};
+const pool=sg=>sg==='nov'?B.filter(isNov):B.filter(isOth);
+function authorsOf(sg){const m={};pool(sg).forEach(b=>{m[b.author]=(m[b.author]||0)+1});let L=Object.keys(m).filter(k=>m[k]>=2);if(!L.length)L=Object.keys(m);return L.sort((x,y)=>m[y]-m[x]).map(k=>[k,m[k]])}
+function catsOf(sg){const m={},P=pool(sg);P.forEach(b=>(b.cats||[]).forEach(c=>{const x=CATS.find(y=>y.id===c);if(x&&((sg==='nov')===(x.g==='nov')))m[c]=(m[c]||0)+1}));return Object.keys(m).sort((x,y)=>m[y]-m[x]).map(k=>[k,m[k]])}
+function selVal(k,sg){const L=k==='A'?authorsOf(sg):catsOf(sg);if(!L.length)return null;const cur=SEL[k][sg];if(cur&&L.some(o=>o[0]===cur))return cur;const g=L.filter(o=>o[1]>=3);return SEL[k][sg]=pick(g.length?g:L)[0]}
+function shelfBooks(k,sg){const v=selVal(k,sg);return pool(sg).filter(b=>k==='A'?b.author===v:(b.cats||[]).includes(v)).sort((x,y)=>stamp(y)-stamp(x)).slice(0,20)}
+function pickShelf(k,sg){const L=k==='A'?authorsOf(sg):catsOf(sg);if(!L.length)return '';const v=selVal(k,sg);
+ return `<div class="shh"><h2>${k==='A'?'حسب الكاتب':'حسب التصنيف'}</h2><select class="sel" data-k="${k}" aria-label="${k==='A'?'اختر كاتبا':'اختر تصنيفا'}">${L.map(([id,n])=>`<option value="${esc(id)}"${id===v?' selected':''}>${esc(k==='A'?id:catName(id))} (${n})</option>`).join('')}</select></div><div class="row" id="row${k}">${shelfBooks(k,sg).map(card).join('')}</div>`}
+const scard2=s=>`<a class="scard2" href="#s-${encodeURIComponent(s.name)}"><div class="stk"><i></i><i></i>${cover({...s.rep,title:s.name},1)}</div><div class="si"><em>سلسلة</em><h3>${esc(s.name)}</h3><p>${esc(s.rep.author)}</p><b>${scount(s.n)}</b></div></a>`;
 function list(){
  const s=norm(q),ws=s.split(' ').filter(Boolean);
  const f=B.filter(b=>(cat==='all'||(b.cats||[]).includes(cat))&&(seg==='all'||(seg==='nov'?isNov(b):isOth(b)))&&(!ws.length||ws.every(w=>norm(b.title+' '+b.author+' '+(b.series||'')).includes(w))));
  if(s&&f.some(b=>norm(b.series)===s))f.sort((a,b)=>((norm(a.series)===s?0:1)-(norm(b.series)===s?0:1))||(sk(a)-sk(b)));
  let h='';
- if(!s&&cat==='all'&&seg==='all'){
-  const nw=B.filter(b=>{const d=(Date.now()-stamp(b))/864e5;return d<=14&&d>-1}).sort((x,y)=>stamp(y)-stamp(x)).slice(0,12);
-  if(nw.length)h+=`<h2>${t('newest')}</h2><div class="row">${nw.map(card).join('')}</div>`;
-  const sl=seriesList();
-  if(sl.length)h+=`<h2>${t('series')}${sl.length>12?` <small><a href="#series">${t('allSer')} ›</a></small>`:''}</h2><div class="row">${sl.slice(0,12).map(scard).join('')}</div>`;
-  const ot=B.filter(isOth).sort((x,y)=>stamp(y)-stamp(x)).slice(0,12);
-  if(ot.length)h+=`<h2>كتب متنوعة</h2><div class="row">${ot.map(card).join('')}</div>`;
-  h+=ad('feed')}
+ const serShelf=()=>{const sl=seriesList().filter(x=>seg==='all'||isNov(x.rep));if(!sl.length)return '';
+  return `<h2>سلاسل <span class="sub">اقرأها بالترتيب</span></h2><div class="row srow">${sl.slice(0,12).map(scard2).join('')}${sl.length>12?`<a class="smore" href="#series"><span>عرض كل السلاسل</span><b>${sl.length}</b></a>`:''}</div>`};
+ if(!s&&cat==='all'){
+  if(seg==='all'){
+   const nw=B.filter(b=>{const d=(Date.now()-stamp(b))/864e5;return d<=14&&d>-1}).sort((x,y)=>stamp(y)-stamp(x)).slice(0,12);
+   if(nw.length)h+=`<h2>${t('newest')}</h2><div class="row">${nw.map(card).join('')}</div>`;
+   h+=serShelf();
+   const ot=B.filter(isOth).sort((x,y)=>stamp(y)-stamp(x)).slice(0,12);
+   if(ot.length)h+=`<h2>كتب متنوعة</h2><div class="row">${ot.map(card).join('')}</div>`;
+   h+=ad('feed')}
+  else{if(seg==='nov')h+=serShelf();h+=pickShelf('A',seg)+pickShelf('C',seg)}}
  h+=`<h2>${esc(cat!=='all'?catName(cat):seg==='nov'?'روايات':seg==='oth'?'كتب':t('library'))}</h2>`;
  if(!f.length)h+=`<p class="empty">${t('none')}<br><br><a class="btn" href="#contact">${t('suggest')}</a></p>`;
  else{h+=`<div class="grid">${f.slice(0,shown).map(card).join('')}</div>`;
@@ -96,10 +110,13 @@ function render(reset){
  else if(P[h])app.innerHTML=page(h);
  else{app.innerHTML=home();list();
   $('#q').oninput=e=>{q=e.target.value;shown=PAGE;list()};
-  $('#seg').onclick=e=>{const c=e.target.closest('[data-s]');if(!c)return;seg=c.dataset.s;cat='all';shown=PAGE;q=$('#q').value;$('#seg').innerHTML=segHtml();list()}}
+  $('#list').onchange=e=>{const el=e.target.closest('.sel');if(!el)return;const k=el.dataset.k;SEL[k][seg]=el.value;const r=$('#row'+k);if(r){r.innerHTML=shelfBooks(k,seg).map(card).join('');r.scrollLeft=0}};
+  {const g=$('#seg'),th=g.querySelector('.th');th.style.transition='none';segMove();requestAnimationFrame(()=>requestAnimationFrame(()=>th.style.transition=''));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(segMove);
+  g.onclick=e=>{const c=e.target.closest('[data-s]');if(!c)return;seg=c.dataset.s;cat='all';shown=PAGE;q=$('#q').value;g.querySelectorAll('.segb').forEach(x=>x.classList.toggle('on',x===c));segMove();list()}}}
  if(reset)scrollTo(0,0)}
 $('#themeBtn').onclick=()=>{const n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}$('#themeBtn').innerHTML=n==='light'?I.moon:I.sun};
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 addEventListener('scroll',()=>$('#top').classList.toggle('show',scrollY>500),{passive:true});
 addEventListener('hashchange',()=>render(true));render(true);
+addEventListener('resize',()=>{try{segMove()}catch(e){}});
 })();
