@@ -273,6 +273,27 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "khrab-ktab-an-alaml",
+    "title": "خراب كتاب عن الأمل",
+    "author": "مارك مانسون",
+    "cats": [
+      "cmxxbj3a7",
+      "philo",
+      "psych"
+    ],
+    "desc": "يناقش الكتاب مفهوم الأمل وتأثيره في النفس البشرية داخل عالم يعاني من القلق المفرط وفقدان المعنى رغم التقدم المادي والتكنولوجي. ويمزج بين الفلسفة وعلم النفس لشرح التوازن بين العقل المنطقي والعاطفي، داعياً القارئ إلى تقبّل الألم والبحث عن نضج ومعنى أعمق بدلاً من مطاردة الأمل السطحي.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798038445/Screenshot_20261223_154712_Google.jpg",
+    "pages": "",
+    "date": "2026-12-23",
+    "added": 1798053412222,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/xi5wqtdjpfedjhv/%25D9%2583%25D8%25AA%25D8%25A7%25D8%25A8_%25D8%25AE%25D8%25B1%25D8%25A7%25D8%25A8_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "qdya-lwz-mr",
     "title": "قضية لوز مر",
     "author": "ميرنا المهدي",
