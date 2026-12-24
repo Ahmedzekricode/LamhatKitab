@@ -1096,6 +1096,25 @@ window.BOOKS = [
     }
   },
   {
+    "id": "almtmrd-x",
+    "title": "المتمرد x",
+    "author": "عبد الحليم بدران",
+    "cats": [
+      "philo"
+    ],
+    "desc": "عمل أدبي وفلسفي مستقل عن الثلاثية الأصلية، يضم نصوصاً وخواطر وجدانية موزّعة على ستة فصول تتناول الحب والألم والخذلان والانكسار. يتحوّل التمرد فيه من رفض للواقع إلى وسيلة لاكتشاف الذات والتحرر من القيود النفسية والاجتماعية، موجهاً لمن يخوضون صراعاتهم بصمت.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798104018/IMG_20261224_101124_229.jpg",
+    "pages": "",
+    "date": "2026-12-24",
+    "added": 1798104316022,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/x7phgpwexslxk4x/المتمرد+x+.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "alsjyl",
     "title": "السجيل",
     "author": "أحمد آل حمدان",
