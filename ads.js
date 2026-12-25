@@ -8,7 +8,7 @@ window.adHtml=function(k){
  var w=(code.match(/['"]?width['"]?\s*[:=]\s*['"]?(\d{2,4})/i)||[])[1]||300,
      h=(code.match(/['"]?height['"]?\s*[:=]\s*['"]?(\d{2,4})/i)||[])[1]||250;
  var doc='<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}body{display:flex;justify-content:center}</style></head><body>'+code+'</body></html>';
- return '<iframe class="adf" title="إعلان" scrolling="no" width="'+w+'" height="'+h+'" style="width:'+w+'px;height:'+h+'px" srcdoc="'+esc(doc)+'"></iframe>';
+ return '<iframe class="adf" title="إعلان" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" width="'+w+'" height="'+h+'" style="width:'+w+'px;height:'+h+'px" srcdoc="'+esc(doc)+'"></iframe>';
 };
 var P=['height','overflow','margin','padding'];
 function hide(b){b.style.setProperty('height','0');b.style.setProperty('overflow','hidden');b.style.setProperty('margin','0');b.style.setProperty('padding','0')}
