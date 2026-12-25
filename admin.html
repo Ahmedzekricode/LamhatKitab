@@ -50,7 +50,8 @@
   <label class="field"><span>رابط القناة</span><input id="sChan" dir="ltr"></label>
   <label class="field"><span>رابط الموقع (ينتهي بـ /)</span><input id="sUrl" dir="ltr"></label>
   <label class="field"><span>كود إعلان فوق</span><textarea id="aTop" rows="2" dir="ltr"></textarea></label>
-  <label class="field"><span>كود إعلان بين الكتب</span><textarea id="aFeed" rows="2" dir="ltr"></textarea></label>
+  <label class="field"><span>كود إعلان بين الرفوف (1)</span><textarea id="aFeed" rows="2" dir="ltr"></textarea></label>
+  <label class="field"><span>كود إعلان بين الرفوف (2، قبل المكتبة)</span><textarea id="aFeed2" rows="2" dir="ltr"></textarea></label>
   <label class="field"><span>كود إعلان صفحة الكتاب</span><textarea id="aBook" rows="2" dir="ltr"></textarea></label>
   <button class="btn main" id="saveSet">حفظ الإعدادات</button></details>
  </section>
@@ -193,8 +194,8 @@ $('delBook').onclick=async()=>{if(!delArm){delArm=true;$('delBook').textContent=
  const b=books.find(x=>x.id===editId),nb=books.filter(x=>x.id!==editId);
  try{await commit([{path:'books.js',content:fmt('BOOKS',nb)},{path:'sitemap.xml',content:sitemapXml(nb,siteUrl())},{path:'books/'+editId+'.html',del:true}],'حذف: '+b.title);books=nb;reset();series();list();say('تحذف «'+esc(b.title)+'». يختفي من الموقع خلال دقيقة.')}
  catch(e){say('ماتحذفش ('+esc(e.message)+'). عاود جرب.','warn')}};
-function fillSet(){$('sEmail').value=cfg.email;$('sUser').value=cfg.telegramUser;$('sChan').value=cfg.channel;$('sUrl').value=siteUrl();$('aTop').value=cfg.ads.top;$('aFeed').value=cfg.ads.feed;$('aBook').value=cfg.ads.book}
-$('saveSet').onclick=async()=>{const n={...cfg,email:$('sEmail').value.trim(),telegramUser:$('sUser').value.trim().replace('@',''),channel:$('sChan').value.trim(),siteUrl:$('sUrl').value.trim(),ads:{top:$('aTop').value,feed:$('aFeed').value,book:$('aBook').value}};
+function fillSet(){$('sEmail').value=cfg.email;$('sUser').value=cfg.telegramUser;$('sChan').value=cfg.channel;$('sUrl').value=siteUrl();$('aTop').value=cfg.ads.top;$('aFeed').value=cfg.ads.feed;$('aFeed2').value=cfg.ads.feed2||'';$('aBook').value=cfg.ads.book}
+$('saveSet').onclick=async()=>{const n={...cfg,email:$('sEmail').value.trim(),telegramUser:$('sUser').value.trim().replace('@',''),channel:$('sChan').value.trim(),siteUrl:$('sUrl').value.trim(),ads:{top:$('aTop').value,feed:$('aFeed').value,feed2:$('aFeed2').value,book:$('aBook').value}};
  try{await commit([{path:'config.js',content:fmt('CONFIG',n)}],'تحديث الإعدادات');cfg=n;fillSet();say('تحفظت الإعدادات. إذا بدلت رابط الموقع اضغط «إعادة بناء الصفحات».')}catch(e){say('ماتحفظتش ('+esc(e.message)+').','warn')}};
 function catEd(){if(!catsEd.length)catsEd=allCats().map(c=>({...c}));
  $('catEd').innerHTML=catsEd.map((c,i)=>`<div class="cr"><input value="${esc(c.ar)}" data-i="${i}" data-k="ar"><select data-i="${i}" data-k="g">${Object.keys(GR).map(g=>`<option value="${g}"${c.g===g?' selected':''}>${GR[g][0]}</option>`).join('')}</select><button class="ib" data-d="${i}">✕</button></div>`).join('')}

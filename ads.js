@@ -10,8 +10,8 @@ window.adHtml=function(k){
  var doc='<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}body{display:flex;justify-content:center}</style></head><body>'+code+'</body></html>';
  return '<iframe class="adf" title="إعلان" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" width="'+w+'" height="'+h+'" style="width:'+w+'px;height:'+h+'px" srcdoc="'+esc(doc)+'"></iframe>';
 };
-var P=['height','overflow','margin','padding'];
-function hide(b){b.style.setProperty('height','0');b.style.setProperty('overflow','hidden');b.style.setProperty('margin','0');b.style.setProperty('padding','0')}
+var P=['height','overflow','margin','padding','border-width'];
+function hide(b){b.style.setProperty('height','0');b.style.setProperty('overflow','hidden');b.style.setProperty('margin','0');b.style.setProperty('padding','0');b.style.setProperty('border-width','0')}
 function show(b){P.forEach(function(p){b.style.removeProperty(p)})}
 function watch(f){
  if(f._w)return;f._w=1;var b=f.parentNode;if(!b)return;hide(b);

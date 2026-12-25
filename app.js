@@ -36,7 +36,7 @@ function seriesDetail(name){const L=B.filter(b=>b.series===name);
  ${ex.length?`<h2>${main.length?t('extras'):t('books')}</h2><div class="grid">${ex.map(card).join('')}</div>`:''}
  <a class="back" href="#series">${t('allSer')}</a></section>`}
 const seriesPage=()=>`<section class="page"><h1>${t('allSer')}</h1><div class="sgrid">${seriesList().map(scard2).join('')}</div><a class="back" href="#home">${t('back')}</a></section>`;
-const ad=k=>`<div class="ad">${window.adHtml?window.adHtml(k):''}</div>`;
+const ad=(k,c='')=>`<div class="ad${c}">${window.adHtml?window.adHtml(k):''}</div>`;
 const isNov=b=>(b.cats||[]).some(c=>{const x=CATS.find(y=>y.id===c);return x&&x.g==='nov'});
 const isOth=b=>(b.cats||[]).some(c=>{const x=CATS.find(y=>y.id===c);return !x||x.g!=='nov'});
 const SEGS=[['all','الكل','كل المكتبة'],['nov','روايات','قصص وحكايات'],['oth','كتب','علم ودين وثقافة']];
@@ -61,17 +61,21 @@ function list(){
  const serShelf=()=>{const sl=seriesList().filter(x=>seg==='all'||isNov(x.rep));if(!sl.length)return '';
   return `<h2>سلاسل <span class="sub">اقرأها بالترتيب</span></h2><div class="row srow">${sl.slice(0,12).map(scard2).join('')}${sl.length>12?`<a class="smore" href="#series"><span>عرض كل السلاسل</span><b>${sl.length}</b></a>`:''}</div>`};
  if(!s&&cat==='all'){
+  const P=[];
   if(seg==='all'){
    const nw=B.filter(b=>{const d=(Date.now()-stamp(b))/864e5;return d<=14&&d>-1}).sort((x,y)=>stamp(y)-stamp(x)).slice(0,12);
-   if(nw.length)h+=`<h2>${t('newest')}</h2><div class="row">${nw.map(card).join('')}</div>`;
-   h+=serShelf();
+   if(nw.length)P.push(`<h2>${t('newest')}</h2><div class="row">${nw.map(card).join('')}</div>`);
+   P.push(serShelf());
    const ot=B.filter(isOth).sort((x,y)=>stamp(y)-stamp(x)).slice(0,12);
-   if(ot.length)h+=`<h2>كتب متنوعة</h2><div class="row">${ot.map(card).join('')}</div>`;
-   h+=ad('feed')}
-  else{if(seg==='nov')h+=serShelf();h+=pickShelf('A',seg)+pickShelf('C',seg)}}
+   if(ot.length)P.push(`<h2>كتب متنوعة</h2><div class="row">${ot.map(card).join('')}</div>`)}
+  else{if(seg==='nov')P.push(serShelf());P.push(pickShelf('A',seg),pickShelf('C',seg))}
+  const Q=P.filter(Boolean);
+  h+=(Q[0]||'')+(Q.length>1?ad('feed',' band')+Q.slice(1).join(''):'')}
+ const vis=f.slice(0,shown),inLib=!s&&cat==='all'&&vis.length>12;
+ if(!s&&cat==='all'&&!inLib)h+=ad('feed2',' band');
  h+=`<h2>${esc(cat!=='all'?catName(cat):seg==='nov'?'روايات':seg==='oth'?'كتب':t('library'))}</h2>`;
  if(!f.length)h+=`<p class="empty">${t('none')}<br><br><a class="btn" href="#contact">${t('suggest')}</a></p>`;
- else{h+=`<div class="grid">${f.slice(0,shown).map(card).join('')}</div>`;
+ else{const G=x=>`<div class="grid">${x.map(card).join('')}</div>`;h+=inLib?G(vis.slice(0,12))+ad('feed2',' band')+G(vis.slice(12)):G(vis);
   if(f.length>shown)h+=`<div class="morewrap"><button class="btn main" id="more">${t('more')}</button></div>`}
  $('#list').innerHTML=h;const m=$('#more');if(m)m.onclick=()=>{shown+=PAGE;list()}}
 function catsPage(){const n={};B.forEach(b=>(b.cats||[]).forEach(c=>n[c]=(n[c]||0)+1));
