@@ -1,5 +1,25 @@
 window.BOOKS = [
   {
+    "id": "rsayl-mn-alshaba",
+    "title": "رسائل من الصحابة",
+    "author": "أدهم شرقاوي",
+    "cats": [
+      "religion"
+    ],
+    "desc": "يقدّم ثلاثمئة رسالة وموقف مستلهمة من سِيَر الصحابة الكرام، مبرزاً تضحياتهم وثباتهم وكيف جسّدوا قيم الدين في حياتهم اليومية. تتوزّع الرسائل بين الأخلاق والعلاقات والزواج والعدل والتربية والحكمة، لتربط إرثهم بالتحديات المعاصرة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798326009/IMG_20261226_223327_019.jpg",
+    "pages": "",
+    "date": "2026-12-26",
+    "added": 1798326539274,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/htmp05zprbayav7/%25D8%25B1%25D8%25B3%25D8%25A7%25D8%25A6%25D9%2584_%25D9%2585%25D9%2586_%25D8%25A7%25D9%2584%25D8%25B5%25D8%25AD%25D8%25A7%25D8%25A8%25D8%25A9_.pdf/file",
+      "extra": ""
+    },
+    "series": "رسائل من"
+  },
+  {
     "id": "qdya-mkhalb-alqt",
     "title": "قضية مخالب القط",
     "author": "ميرنا المهدي",
