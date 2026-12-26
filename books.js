@@ -1574,6 +1574,26 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "rsayl-mn-alqran",
+    "title": "رسائل من القرآن",
+    "author": "أدهم شرقاوي",
+    "cats": [
+      "religion"
+    ],
+    "desc": "يتناول الكتاب آيات مختارة من القرآن الكريم بوصفها رسائل شخصية حيّة تخاطب القارئ في واقعه اليومي ومحن حياته. يبتعد عن التفسير التقليدي ليستخلص دروساً وجدانية حول الأمل والصبر والابتلاء والرضا بلغة أدبية سلسة وقريبة من القلب.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798326009/Screenshot_20261226_223254_Google.jpg",
+    "pages": "",
+    "date": "2026-12-26",
+    "added": 1798326236495,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/5o4ghs0smi6acd2/رسائل+من+القران+.pdf/file",
+      "extra": ""
+    },
+    "series": "رسائل من"
+  },
+  {
     "id": "stwkhwlm",
     "title": "ستوكهولم",
     "author": "شهد قربان",
