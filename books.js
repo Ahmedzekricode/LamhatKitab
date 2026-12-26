@@ -465,6 +465,26 @@ window.BOOKS = [
     }
   },
   {
+    "id": "rsayl-mn-aly-bn-aby-talb",
+    "title": "رسائل من علي بن أبي طالب",
+    "author": "أدهم شرقاوي",
+    "cats": [
+      "religion"
+    ],
+    "desc": "يستحضر الكتاب جانباً من أقوال ومواقف الإمام علي بن أبي طالب، الفارس الشجاع والقاضي الفذ والخليفة الحكيم الذي تأخذ كلماته بالقلب. تتنوع الرسائل بين العقيدة والحياة اليومية والبيوت والعلاقات والمعاملات بأسلوب أدبي مؤثر.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798326010/Screenshot_20261226_223501_Google.jpg",
+    "pages": "",
+    "date": "2026-12-26",
+    "added": 1798326886397,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/tgnam0uc9e2hyjb/%25D8%25B1%25D8%25B3%25D8%25A7%25D8%25A6%25D9%2584_%25D9%2585%25D9%2586_%25D8%25B9%25D9%2584%25D9%258A_%25D8%25A8%25D9%2586_%25D8%25A3%25D8%25A8%25D9%258A_%25D8%25B7%25D8%25A7%25D9%2584%25D8%25A8_.pdf/file",
+      "extra": ""
+    },
+    "series": "رسائل من"
+  },
+  {
     "id": "hkaya-qlb-mhtm",
     "title": "حكاية قلب محطم",
     "author": "ستيفاني غاربر",
