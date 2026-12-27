@@ -337,7 +337,7 @@ window.BOOKS = [
   },
   {
     "id": "khrab-ktab-an-alaml",
-    "title": "خراب كتاب عن الأمل",
+    "title": "خراب |  كتاب عن الأمل",
     "author": "مارك مانسون",
     "cats": [
       "cmxxbj3a7",
