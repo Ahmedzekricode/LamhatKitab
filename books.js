@@ -928,6 +928,30 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "mtjr-llqtla",
+    "title": "متجر للقتلة",
+    "author": "كانج جي يونج",
+    "cats": [
+      "thriller",
+      "cmy5z7i6k",
+      "mystery",
+      "drama"
+    ],
+    "desc": "تجد الطالبة الجامعية جي-آن نفسها في مواجهة عالم سفلي خفي بعد انكشاف حقيقة مخزن عمّها جين-مان، لتندلع معركة شرسة للبقاء داخل عالم لا يعترف بالقوانين وتُدار فيه صفقات الموت والأسلحة في الخفاء.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798379982/IMG_20261227_123600_819.jpg",
+    "pages": "",
+    "date": "2026-12-27",
+    "added": 1798384961107,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/sbhg04sa3di7oiz/%25D9%2585%25D8%25AA%25D8%25AC%25D8%25B1_%25D9%2584%25D9%2584%25D9%2582%25D8%25AA%25D9%2584%25D8%25A9_.pdf/file",
+      "extra": ""
+    },
+    "series": "متجر للقتلة",
+    "part": "1"
+  },
+  {
     "id": "mtlazma-fryjwly",
     "title": "متلازمة فريجولي",
     "author": "منال معشي",
