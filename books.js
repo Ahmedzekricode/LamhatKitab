@@ -2179,6 +2179,26 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "iaada-brmja-jhazk-alasby",
+    "title": "إعادة برمجة جهازك العصبي",
+    "author": "آنا فيرجسون",
+    "cats": [
+      "cmxxblczr",
+      "cmxxbj3a7"
+    ],
+    "desc": "يقدّم الكتاب دليلاً عملياً للتعافي من التوتر المزمن والقلق وآثار الصدمات عبر فهم دور العصب الحائر (Vagus Nerve) في تنظيم استجابات الجسم. ويعلّم القارئ ممارسات يومية كالتنفس الواعي واليقظة الذهنية والحركة للانتقال من حالة «الإنذار الدائم» إلى الأمان والهدوء.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798379989/IMG_20261227_125007_366.jpg",
+    "pages": "",
+    "date": "2026-12-27",
+    "added": 1798383132953,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/rrej3dlihf40j5k/%25D8%25A5%25D8%25B9%25D8%25A7%25D8%25AF%25D8%25A9_%25D8%25A8%25D8%25B1%25D9%2585%25D8%25AC%25D8%25A9_%25D8%25AC%25D9%2587%25D8%25A7%25D8%25B2%25D9%2583_%25D8%25A7%25D9%2584%25D8%25B9%25D8%25B5%25D8%25A8%25D9%258A_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "inny-atafn-raba",
     "title": "إنني أتعفن رعباً",
     "author": "مريم الحيسي",
