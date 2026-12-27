@@ -886,6 +886,25 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "ana-sahbk-alqran",
+    "title": "أنا صاحبك القرآن",
+    "author": "د أحمد العربي",
+    "cats": [
+      "religion"
+    ],
+    "desc": "ينطلق الكتاب من الحديث النبوي عن لقاء القرآن بقارئه يوم القيامة معرّفاً بنفسه: «أنا صاحبك القرآن»، ليعرض فضل التلاوة وأجرها. ويدعو القارئ إلى تقوية صلته بكتاب الله وتحويلها إلى عادة يومية ثابتة تجمع بين التلاوة والتدبّر والعمل.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798380015/Screenshot_20261227_130002_Google.jpg",
+    "pages": "",
+    "date": "2026-12-27",
+    "added": 1798382889894,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/imiwkr48ka3e0nr/%25D8%25A3%25D9%2586%25D8%25A7_%25D8%25B5%25D8%25A7%25D8%25AD%25D8%25A8%25D9%2583_%25D8%25A7%25D9%2584%25D9%2582%25D8%25B1%25D8%25A2%25D9%2586_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "ala-ymknny-alrhyl",
     "title": "ألا يمكنني الرحيل؟",
     "author": "لي جيوم لي",
