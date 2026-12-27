@@ -2049,6 +2049,28 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "mlykana",
+    "title": "مليكانا",
+    "author": "لبنى عبد اللاوي",
+    "cats": [
+      "fantasy",
+      "dark",
+      "romance",
+      "drama"
+    ],
+    "desc": "تنتقل القصة إلى عالم «سوبكتيس»، ساحة العذاب والمحاكمة التي تُختبر فيها الأرواح وتتجاوز حدود الحياة والموت. وتتمحور حول العلاقة المشحونة بالحب والخراب بين مليكانا، سيّدة الأرواح، ورايفان، سيّد العتمة، في صراع أسطوري بين الانحناء أمام العرش أو كسر اللعنة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798380011/IMG_20261227_130535_905.jpg",
+    "pages": "",
+    "date": "2026-12-27",
+    "added": 1798385262050,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/v77j901vzk44qf8/%25D9%2585%25D9%2584%25D9%258A%25D9%2583%25D8%25A7%25D9%2586%25D8%25A7_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "alaadat-aldhrya",
     "title": "العادات الذرية",
     "author": "جيمس كلير",
