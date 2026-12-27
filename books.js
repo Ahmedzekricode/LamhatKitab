@@ -573,6 +573,26 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "rbya-alandls",
+    "title": "ربيع الأندلس",
+    "author": "محمود ماهر",
+    "cats": [
+      "history",
+      "drama"
+    ],
+    "desc": "تأخذ الرواية القارئ إلى العصر الذهبي للأندلس تحت حكم عبد الرحمن الثالث الملقّب بالناصر لدين الله، عقب استهلال يعكس مأساة المورسكيين لاحقاً. وترصد مسيرة البناء والازدهار العلمي والحضاري التي حوّلت الأندلس إلى واحدة من أرقى حواضر زمانها.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798380019/IMG_20261227_124344_377.jpg",
+    "pages": "",
+    "date": "2026-12-27",
+    "added": 1798383940791,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/n0wesercjxs6buc/%25D8%25B1%25D8%25A8%25D9%258A%25D8%25B9_%25D8%25A7%25D9%2584%25D8%25A7%25D9%2586%25D8%25AF%25D9%2584%25D8%25B3_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "aljbana",
     "title": "الجبانة",
     "author": "لورين روبرتس",
