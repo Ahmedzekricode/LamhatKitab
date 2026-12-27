@@ -259,6 +259,11 @@ window.CONFIG = {
       "id": "cmy0it3r1",
       "ar": "مهارات التواصل والاقناع",
       "g": "self"
+    },
+    {
+      "id": "cmy5z7i6k",
+      "ar": "جريمة",
+      "g": "nov"
     }
   ],
   "catsFull": true,
