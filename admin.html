@@ -23,8 +23,8 @@
  <div id="banner"></div>
  <section class="box" id="form">
   <h2 id="fTitle">إضافة كتاب</h2>
-  <label class="field"><span>اسم الكتاب *</span><input id="title"></label>
-  <label class="field"><span>الكاتب *</span><input id="author"></label>
+  <label class="field"><span>اسم الكتاب * (عنوان فرعي: اكتبه بعد علامة | )</span><input id="title"></label>
+  <label class="field"><span>الكاتب * (أكثر من كاتب: افصل بينهم بـ ، )</span><input id="author"></label>
   <div class="g2">
    <label class="field"><span>السلسلة (اختياري)</span><input id="series" list="sl"><datalist id="sl"></datalist></label>
    <label class="field"><span>رقم الجزء (اختياري: 2 أو 1.5 أو 0، وفارغ = كتاب تابع للسلسلة بلا رقم)</span><input id="part" inputmode="decimal"></label>
@@ -69,13 +69,14 @@ function slugify(t,ids){let s=String(t).split('').map(c=>AR[c]!==undefined?AR[c]
 const fmt=(v,d)=>`window.${v} = ${JSON.stringify(d,null,2)};\n`;
 function hue(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%360;return[20,35,45,170,190,205,215,0,150][h%9]}
 function pageHtml(b,cfg,cn){
+ const mt=String(b.title||'').split('|')[0].trim(),sub=String(b.title||'').split('|').slice(1).join('|').trim(),aus=String(b.author||'').split(/[،,]/).map(x=>x.trim()).filter(Boolean),aj=aus.join('، ');
  const site=cfg.siteUrl,nm=cfg.siteName.ar,url=site+'books/'+encodeURIComponent(b.id)+'.html',L=b.links||{};
  const desc=(b.desc||'').replace(/\s+/g,' ').slice(0,155),img=/^https?:/.test(b.cover||'')?b.cover:site+'logo.png';
- const title=`تحميل ${b.title} PDF - ${b.author} | ${nm}`;
- const ld={"@context":"https://schema.org","@type":"Book","name":b.title,"author":{"@type":"Person","name":b.author},"description":desc,"image":img,"inLanguage":"ar","url":url};
+ const title=`تحميل ${mt} PDF - ${aj} | ${nm}`;
+ const ld={"@context":"https://schema.org","@type":"Book","name":mt,"author":aus.map(a=>({"@type":"Person","name":a})),"description":desc,"image":img,"inLanguage":"ar","url":url};
  if(b.series)ld.isPartOf={"@type":"BookSeries","name":b.series};
  const btn=(u,l,m)=>u?`<a class="btn${m?' main':''}" href="${esc(u)}" target="_blank" rel="noopener nofollow">${l}</a>`:'';
- const h=hue(b.id),cov=b.cover?`<img src="${esc(b.cover)}" alt="${esc(b.title)}">`:`<div class="gen" style="background:linear-gradient(160deg,hsl(${h} 45% 30%),hsl(${h} 50% 12%))"><i>${esc(cn((b.cats||[])[0]))}</i><b>${esc(b.title)}</b><i>${esc(b.author)}</i></div>`;
+ const h=hue(b.id),cov=b.cover?`<img src="${esc(b.cover)}" alt="${esc(mt)}">`:`<div class="gen" style="background:linear-gradient(160deg,hsl(${h} 45% 30%),hsl(${h} 50% 12%))"><i>${esc(cn((b.cats||[])[0]))}</i><b>${esc(mt)}</b><i>${esc(aus[0]||'')}</i></div>`;
  return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -83,7 +84,7 @@ function pageHtml(b,cfg,cn){
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(url)}">
-<meta property="og:type" content="book"><meta property="og:site_name" content="${esc(nm)}"><meta property="og:title" content="${esc(b.title+' - '+b.author)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(img)}"><meta property="og:url" content="${esc(url)}">
+<meta property="og:type" content="book"><meta property="og:site_name" content="${esc(nm)}"><meta property="og:title" content="${esc(mt+' - '+aj)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(img)}"><meta property="og:url" content="${esc(url)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a101a">
 <link rel="icon" href="../icon.png">
@@ -97,7 +98,7 @@ function pageHtml(b,cfg,cn){
 <main class="wrap">
 <div class="ad" id="adTop"></div>
 <article class="book"><div class="bk"><div class="cover">${cov}</div></div><div>
-<h1>${esc(b.title)}</h1><a class="by" href="../index.html#a-${encodeURIComponent(b.author)}">بقلم ${esc(b.author)}</a>
+<h1>${esc(mt)}</h1>${sub?`<p class="subt">${esc(sub)}</p>`:''}<div class="au">بقلم ${aus.map(a=>`<a class="by" href="../index.html#a-${encodeURIComponent(a)}">${esc(a)}</a>`).join('، ')}</div>
 ${b.series?`<br><a class="ser" href="../index.html#s-${encodeURIComponent(b.series)}">سلسلة: ${esc(b.series)}${b.part?' · الجزء '+esc(b.part):''}</a>`:''}
 <div class="meta">${(b.cats||[]).map(c=>`<a class="tag" href="../index.html#c-${esc(c)}">${esc(cn(c))}</a>`).join(' ')}</div>
 <p class="desc">${esc(b.desc)}</p>
@@ -179,7 +180,7 @@ async function publish(){
  const f=getForm();if(!f.title||!f.author||!f.sel.length)return say('اكتب الاسم والكاتب واختار تصنيف واحد على الأقل.','warn');
  if(f.part){const p=f.part.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[,،٫]/g,'.');if(!/^\d+(\.\d+)?$/.test(p))return say('رقم الجزء لازم يكون رقم مثل 2 أو 1.5 أو 0، ولا خليه فارغ.','warn');f.part=String(+p)}
  const w=warns(f);if(w.length&&!warned){warned=true;$('saveBook').textContent='نشر رغم التنبيهات';return say('تنبيهات:<br>• '+w.map(esc).join('<br>• '),'warn')}
- const old=books.find(x=>x.id===editId),id=editId||slugify(f.title,books.map(b=>b.id));
+ const old=books.find(x=>x.id===editId),id=editId||slugify(f.title.split('|')[0],books.map(b=>b.id));
  const b={id,title:f.title,author:f.author,cats:f.sel,desc:f.desc,cover:f.cover,pages:f.pages,date:old?old.date:new Date().toISOString().slice(0,10),added:old?old.added:Date.now(),featured:f.featured,links:{telegram:f.lt,mediafire:f.lm,extra:f.lx}};
  if(f.series){b.series=f.series;if(f.part)b.part=f.part}
  let nb=editId?books.map(x=>x.id===editId?b:x):ins(books,b),ch=[b];
