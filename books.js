@@ -532,7 +532,7 @@ window.BOOKS = [
   },
   {
     "id": "dyafwlw-awqz-alzlam-fy-aynyk",
-    "title": "ديافولو أوقظ الظلام في عينيك",
+    "title": "ديافولو | أوقظ الظلام في عينيك",
     "author": "نجاح سلامة",
     "cats": [
       "thriller"
