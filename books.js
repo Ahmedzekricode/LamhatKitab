@@ -1715,6 +1715,27 @@ window.BOOKS = [
     }
   },
   {
+    "id": "ashyra-brhwt",
+    "title": "عشيرة برهوت",
+    "author": "أحمد خالد مصطفى",
+    "cats": [
+      "horror",
+      "mystery",
+      "supernatural"
+    ],
+    "desc": "تأخذ الرواية القارئ في رحلة مظلمة نحو «بئر برهوت» وأرض العذاب الغامضة، حيث تحوم الأساطير والأسرار حول عشيرة من الجن تترصّد البشر من عند الباب. ويصوغها الكاتب بأجواء تحذيرية مشحونة بالرهبة والتشويق تجعل العبور إلى تلك الأرض محفوفاً بالخطر.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798380003/IMG_20261227_124442_937.jpg",
+    "pages": "",
+    "date": "2026-12-27",
+    "added": 1798384114130,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/8qsn9ongjd001kh/%25D8%25B9%25D8%25B4%25D9%258A%25D8%25B1%25D8%25A9_%25D8%25A8%25D8%25B1%25D9%2587%25D9%2588%25D8%25AA_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "almmlka-almtshabka",
     "title": "المملكة المتشابكة",
     "author": "طاهرة مافي",
