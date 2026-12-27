@@ -619,6 +619,29 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "trwfants",
+    "title": "تروفانتس",
+    "author": "د حنان لاشين",
+    "cats": [
+      "fantasy",
+      "scifi",
+      "thriller",
+      "mystery",
+      "drama"
+    ],
+    "desc": "تبدأ الحكاية بمقطورة قطار متهالكة ترسو آخر الرصيف حاملةً سرّاً غامضاً، وحين تُجتاز عتبتها ينبثق ضوء قوي ينقل المسافر إلى عالم آخر ينسحب فيه الواقع كأوراق كتاب. تمزج الرواية بين الفانتازيا والخيال العلمي في رحلة تُبرز قيم العائلة والصداقة وخطر الوحدة ومواجهة الندم.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798379993/IMG_20261227_125307_092.jpg",
+    "pages": "",
+    "date": "2026-12-27",
+    "added": 1798383346740,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/t8r4g81c4v3ceg6/%25D8%25AA%25D8%25B1%25D9%2588%25D9%2581%25D8%25A7%25D9%2586%25D8%25AA%25D9%2580%25D8%25B3_.pdf/file",
+      "extra": ""
+    }
+  },
+  {
     "id": "jlsat-nfsya",
     "title": "جلسات نفسية",
     "author": "د محمد إبراهيم",
