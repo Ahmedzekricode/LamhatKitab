@@ -312,6 +312,30 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "mtjr-llqtla-2",
+    "title": "متجر للقتلة 2",
+    "author": "كانج جي يونج",
+    "cats": [
+      "thriller",
+      "cmy5z7i6k",
+      "mystery",
+      "drama"
+    ],
+    "desc": "بعد نجاتها من الحرب التي دارت بمخزن عمّها جين-مان وعودتها إلى حياتها الجامعية، تُسحب جي-آن مجدداً إلى عالم القتلة وتجار السلاح والجواسيس الذي يُباع فيه الموت عبر التطبيقات. وبين ولاءات متبدلة ومنظمات سرية، تكتشف أن أخطر أعدائها هم أقرب من وثقت بهم.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798379984/IMG_20261227_123649_213.jpg",
+    "pages": "",
+    "date": "2026-12-27",
+    "added": 1798385077526,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/96fstgxoowsn0zr/%25D9%2585%25D8%25AA%25D8%25AC%25D8%25B1_%25D9%2584%25D9%2584%25D9%2582%25D8%25AA%25D9%2584%25D8%25A9_2_.pdf/file",
+      "extra": ""
+    },
+    "series": "متجر للقتلة",
+    "part": "2"
+  },
+  {
     "id": "khrab-ktab-an-alaml",
     "title": "خراب كتاب عن الأمل",
     "author": "مارك مانسون",
