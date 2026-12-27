@@ -1286,7 +1286,7 @@ window.BOOKS = [
   },
   {
     "id": "hkdha-ttaafa-andma-tkwn-mstada",
-    "title": "هكذا تتعافى عندما تكون مستعدا",
+    "title": "هكذا تتعافى | عندما تكون مستعدا",
     "author": "بريانا ويست",
     "cats": [
       "cmxxblczr",
