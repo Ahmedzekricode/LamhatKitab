@@ -2134,7 +2134,7 @@ window.BOOKS = [
   },
   {
     "id": "fhm-alamrad-alnfsya-mntqya",
-    "title": "فهم الأمراض النفسية منطقياً",
+    "title": "فهم الأمراض النفسية | منطقياً",
     "author": "د دين بيرنيت",
     "cats": [
       "psych",
