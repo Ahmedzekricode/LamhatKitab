@@ -2530,7 +2530,7 @@ window.BOOKS = [
   },
   {
     "id": "azr-abn-dhyba-alwady",
-    "title": "آزر ابن ذئبة الوادي",
+    "title": "آزر | ابن ذئبة الوادي",
     "author": "أحمد آل حمدان",
     "cats": [
       "fantasy",
