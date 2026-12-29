@@ -16,7 +16,8 @@ window.CONFIG = {
   },
   "ads": {
     "top": "<script>\n  atOptions = {\n    'key' : '8e17cb08c3328db72d3cc7f01d26e298',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/8e17cb08c3328db72d3cc7f01d26e298\"></script>",
-    "feed": "",
+    "feed": "<script>\n  atOptions = {\n    'key' : '8e17cb08c3328db72d3cc7f01d26e298',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/8e17cb08c3328db72d3cc7f01d26e298\"></script>",
+    "feed2": "<script>\n  atOptions = {\n    'key' : '8e17cb08c3328db72d3cc7f01d26e298',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/8e17cb08c3328db72d3cc7f01d26e298\"></script>",
     "book": ""
   },
   "categories": [
