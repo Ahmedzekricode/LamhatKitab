@@ -12,6 +12,9 @@ ar:{search:'ابحث باسم الكتاب أو الكاتب أو السلسلة
 const t=k=>T[lang][k],$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
+const IN_APP=(()=>{try{return window.parent!==window&&!!window.parent.LK_APP}catch(e){return false}})();
+const favGet=()=>{try{return JSON.parse(localStorage.getItem('lk_fav')||'[]')}catch(e){return[]}};
+const favSet=a=>{try{localStorage.setItem('lk_fav',JSON.stringify(a))}catch(e){}};
 const MT=b=>String(b.title||'').split('|')[0].trim(),ST=b=>String(b.title||'').split('|').slice(1).join('|').trim();
 const AU=b=>String(b.author||'').split(/[،,]/).map(x=>x.trim()).filter(Boolean);
 const auShort=b=>{const a=AU(b);return (a[0]||'')+(a.length>1?' +'+(a.length-1):'')};
@@ -120,7 +123,7 @@ function book(id){const b=B.find(x=>x.id===id);
  return `${ad('top')}<article class="book">${cover(b,1)}<div><h1>${esc(MT(b))}</h1>${ST(b)?`<p class="subt">${esc(ST(b))}</p>`:''}<div class="au">${t('by')} ${auLinks(b)}</div>
  ${b.series?`<br><a class="ser" href="#s-${encodeURIComponent(b.series)}">${t('inSeries')}: ${esc(b.series)}${b.part?' · '+t('part')+' '+esc(b.part):''}</a>`:''}
  <div class="meta">${(b.cats||[]).map(c=>`<a class="tag" href="#c-${c}">${esc(catName(c))}</a>`).join(' ')}${b.pages?` &nbsp; ${esc(b.pages)} ${t('pages')}`:''}</div>
- <p class="desc">${esc(b.desc)}</p>${ad('book')}<div class="dl">${dl||`<p class="meta">${t('soon')}</p>`}<button class="btn" id="shareBtn">${I.share} ${t('share')}</button></div>
+ <p class="desc">${esc(b.desc)}</p>${ad('book')}<div class="dl">${dl||`<p class="meta">${t('soon')}</p>`}<button class="btn" id="shareBtn">${I.share} ${t('share')}</button>${IN_APP?'<button class="btn" id="favBtn"></button>':''}</div>
  ${pv||nx?`<div class="snav">${pv?`<a class="btn" href="#b-${encodeURIComponent(pv.id)}">${ar?'→':'←'} ${t('prev')}</a>`:''}${nx?`<a class="btn" href="#b-${encodeURIComponent(nx.id)}">${t('next')} ${ar?'←':'→'}</a>`:''}</div>`:''}
  <p class="meta">${t('report')} <a href="#dmca">${t('dmca')}</a></p><a class="back" href="#home">${t('back')}</a></div></article>
  ${rel.length?`<h2>${t('related')}</h2><div class="row">${rel.map(card).join('')}</div>`:''}`}
@@ -138,7 +141,7 @@ function render(reset){
  $('#fnav').innerHTML=['about','contact','privacy','terms','dmca'].map(k=>`<a href="#${k}">${t(k)}</a>`).join('')+`<a href="${esc(C.channel)}" target="_blank" rel="noopener">${t('channel')}</a>`;
  $('#copy').textContent=`© ${new Date().getFullYear()} ${C.siteName[lang]}. ${t('rights')}.`;
  document.title=C.siteName.ar;const app=$('#app');
- if(h.startsWith('b-')){app.innerHTML=book(h.slice(2));const s=$('#shareBtn');if(s)s.onclick=async()=>{const b=B.find(x=>x.id===h.slice(2)),d={title:MT(b),text:MT(b)+' — '+C.siteName[lang],url:C.staticPages?new URL('books/'+encodeURIComponent(b.id)+'.html',new URL('.',location.href)).href:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast(t('copied'))}}catch(e){}}}
+ if(h.startsWith('b-')){app.innerHTML=book(h.slice(2));const fb=$('#favBtn');if(fb){const id=h.slice(2),lab=()=>{fb.textContent=favGet().includes(id)?'♥ في المفضلة':'♡ أضف إلى المفضلة';fb.classList.toggle('faved',favGet().includes(id))};lab();fb.onclick=()=>{const a=favGet(),k=a.indexOf(id);if(k>=0)a.splice(k,1);else a.push(id);favSet(a);lab()}}const s=$('#shareBtn');if(s)s.onclick=async()=>{const b=B.find(x=>x.id===h.slice(2)),d={title:MT(b),text:MT(b)+' — '+C.siteName[lang],url:C.staticPages?new URL('books/'+encodeURIComponent(b.id)+'.html',new URL('.',location.href)).href:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast(t('copied'))}}catch(e){}}}
  else if(h==='cats')app.innerHTML=catsPage();
  else if(h==='series')app.innerHTML=seriesPage();
  else if(h.startsWith('s-'))app.innerHTML=seriesDetail(h.slice(2));

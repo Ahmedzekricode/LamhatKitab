@@ -166,3 +166,5 @@ body.searching .hero{padding:12px 0 6px}
 .nores{text-align:center;padding:30px 8px 10px;color:var(--muted)}
 .nores svg{width:46px;height:46px;stroke:var(--lamp);fill:none;stroke-width:1.6;stroke-linecap:round;opacity:.9}
 .nores p{margin:10px auto 18px;max-width:34ch;line-height:1.9}
+
+#favBtn.faved{color:#ff7b8a;border-color:#ff7b8a}
