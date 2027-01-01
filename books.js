@@ -1311,7 +1311,7 @@ window.BOOKS = [
   },
   {
     "id": "skhb-alkhsyf-2",
-    "title": "صخب الخسيف",
+    "title": "صخب الخسيف 2",
     "author": "أسامة المسلم",
     "cats": [
       "horror",
