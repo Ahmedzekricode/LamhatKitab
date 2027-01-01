@@ -1310,6 +1310,30 @@ window.BOOKS = [
     }
   },
   {
+    "id": "skhb-alkhsyf-2",
+    "title": "صخب الخسيف",
+    "author": "أسامة المسلم",
+    "cats": [
+      "horror",
+      "shorts",
+      "mystery",
+      "fantasy"
+    ],
+    "desc": "يستكمل عالم القصص القصيرة المخيفة عبر أزمنة وشخصيات مختلفة، منطلقاً من فكرة أن «التكذيب لن يغيّر حقيقة». تتناول القصص الصراع بين العقلانية المادية المطلقة والظواهر الماورائية غير المرئية التي تتسلل إلى حياة البشر.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798824957/Screenshot_20270101_183140_Google.jpg",
+    "pages": "",
+    "date": "2027-01-01",
+    "added": 1798828026974,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/ivo4xpe5rkwfrqq/%25D8%25B5%25D8%25AE%25D8%25A8_%25D8%25A7%25D9%2584%25D8%25AE%25D8%25B3%25D9%258A%25D9%2581_2.pdf/file",
+      "extra": ""
+    },
+    "series": "صخب الخسيف",
+    "part": "2"
+  },
+  {
     "id": "syrwsh",
     "title": "سيروش",
     "author": "د حنان لاشين",
