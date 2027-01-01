@@ -2573,6 +2573,30 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "skhb-alkhsyf-3",
+    "title": "صخب الخسيف 3",
+    "author": "أسامة المسلم",
+    "cats": [
+      "horror",
+      "shorts",
+      "mystery",
+      "fantasy"
+    ],
+    "desc": "يواصل خاتم الثلاثية نسج حكايات مكثفة تتمحور حول الأوهام والحرية وحدود الإدراك البشري، حيث يجد الأبطال أنفسهم أسرى مخاوفهم وتداخلات العالم الخفي مع الواقع في نهايات مفتوحة ومفاجئة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798824958/0b6491676d7eef99050ded1650aa784c.jpg",
+    "pages": "",
+    "date": "2027-01-01",
+    "added": 1798828148733,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/rpgiznch7rvgwlw/%25D8%25B5%25D8%25AE%25D8%25A8_%25D8%25A7%25D9%2584%25D8%25AE%25D8%25B3%25D9%258A%25D9%2581_3.pdf/file",
+      "extra": ""
+    },
+    "series": "صخب الخسيف",
+    "part": "3"
+  },
+  {
     "id": "riyad-salihin",
     "title": "داو إلا قليلا",
     "author": "دعاء عبد الرحمن",
