@@ -1044,6 +1044,29 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "aldwayr-alkhms",
+    "title": "الدوائر الخمس",
+    "author": "أسامة المسلم",
+    "cats": [
+      "horror",
+      "fantasy",
+      "mystery",
+      "thriller"
+    ],
+    "desc": "تنتقل خيوط عالم «بساتين عربستان» إلى منتصف الثمانينات عبر خمس قصص متقاطعة يجمعها خاتم ملعون ذو فص أخضر ارتبط بـ«شيطان الهرم» ديوموس. تتشابك أقدار نورة وطارق وسيف وعمر وماجد والقاضي عادل في دوامة من الظواهر المرعبة التي تكشف أن لعنات الماضي ما زالت حيّة. (يُفضَّل قراءتها بعد الثلاثية الأولى على الأقل).",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798824957/9a4dee18ee4719d282dfe3d228229fae.jpg",
+    "pages": "",
+    "date": "2027-01-01",
+    "added": 1798827588792,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/97l9fhuuznfii4a/%25D8%25A7%25D9%2584%25D8%25AF%25D9%2588%25D8%25A7%25D8%25A6%25D8%25B1_%25D8%25A7%25D9%2584%25D8%25AE%25D9%2585%25D8%25B3.pdf/file",
+      "extra": ""
+    },
+    "series": "بساتين عربستان"
+  },
+  {
     "id": "mtjr-llqtla",
     "title": "متجر للقتلة",
     "author": "كانج جي يونج",
