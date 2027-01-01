@@ -1860,6 +1860,30 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "alsahra-alhjyna",
+    "title": "الساحرة الهجينة",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "history",
+      "horror",
+      "thriller"
+    ],
+    "desc": "تجد أنمار نفسها عالقةً بين هويتها الهجينة وإرث المهمة التي تركتها لها أفسار، وسط تزايد المؤامرات بين العرب وسحرة فارس. بالتوازي، تحتدم المواجهة بين فتيات نافجة وطائفة الجنتيين و«الماران»، مع بروز شخصية هند وانكشاف خفايا ماضي عوراء.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798824955/d1c5aabac692ef85d4c0895917811624.jpg",
+    "pages": "",
+    "date": "2027-01-01",
+    "added": 1798826746747,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/ekrabqape7vihu0/%25D8%25A8%25D8%25B3%25D8%25A7%25D8%25AA%25D9%258A%25D9%2586_%25D8%25B9%25D8%25B1%25D8%25A8%25D8%25B3%25D8%25AA%25D8%25A7%25D9%2586_5_%25D8%25A7%25D9%2584%25D8%25B3%25D8%25A7%25D8%25AD%25D8%25B1%25D8%25A9_%25D8%25A7%25D9%2584%25D9%2587%25D8%25AC%25D9%258A%25D9%2586%25D8%25A9%25E2%2581%25A9.pdf/file",
+      "extra": ""
+    },
+    "series": "بساتين عربستان",
+    "part": "5"
+  },
+  {
     "id": "twqf-an-alklam-wabda-alaml",
     "title": "توقف عن الكلام وابدأ العمل",
     "author": "ريتشارد نيوتن",
