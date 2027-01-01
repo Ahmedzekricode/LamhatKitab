@@ -1244,6 +1244,30 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "skhb-alkhsyf",
+    "title": "صخب الخسيف",
+    "author": "أسامة المسلم",
+    "cats": [
+      "horror",
+      "shorts",
+      "mystery",
+      "fantasy"
+    ],
+    "desc": "أولى تجارب الكاتب في القصة القصيرة؛ تضم حكايات منفصلة ومتداخلة عن العالم الآخر والظواهر الخارقة، تمزج بين الرعب والغموض والكوميديا السوداء والتراجيديا، وتُختتم بنهايات مفتوحة تترك القارئ معلقاً بالتساؤلات.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798824958/Screenshot_20270101_183157_Google.jpg",
+    "pages": "",
+    "date": "2027-01-01",
+    "added": 1798827873377,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/6lfzp49h2qoq6ti/%25D8%25B5%25D8%25AE%25D8%25A8_%25D8%25A7%25D9%2584%25D8%25AE%25D8%25B3%25D9%258A%25D9%2581_1.pdf/file",
+      "extra": ""
+    },
+    "series": "صخب الخسيف",
+    "part": "1"
+  },
+  {
     "id": "jryma-fy-ras-alsyd-hwd",
     "title": "جريمة في رأس السيد هود",
     "author": "منى سلامة",
