@@ -1549,6 +1549,30 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "ryah-hjr",
+    "title": "رياح هجر",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "history",
+      "horror",
+      "thriller"
+    ],
+    "desc": "تقترب الحرب الأولى من ذروتها حين تتقاطع مسارات دعجاء وأفسار مع شخصيات مؤثرة جديدة، في مقدمتها الفارسة نافجة بنت أملج وعانكة. وبين مؤامرات سحرة «تخت سليمان» وصراعات الخواتم الملعونة، تتسع المعركة لتحدد مصير العصبتين وتمهّد لفصلٍ أخطر يهدد أرض العرب.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798824954/27b1af6dcd27e8842f0f0d8292603002.jpg",
+    "pages": "",
+    "date": "2027-01-01",
+    "added": 1798826346440,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/1hu5xqbqlb6hrs5/%25D8%25A8%25D8%25B3%25D8%25A7%25D8%25AA%25D9%258A%25D9%2586_%25D8%25B9%25D8%25B1%25D8%25A8%25D8%25B3%25D8%25AA%25D8%25A7%25D9%2586_3_%25D8%25B1%25D9%258A%25D8%25A7%25D8%25AD_%25D9%2587%25D8%25AC%25D8%25B1.pdf/file",
+      "extra": ""
+    },
+    "series": "بساتين عربستان",
+    "part": "3"
+  },
+  {
     "id": "aktb-hta-la-anksr",
     "title": "أكتب حتى لا أنكسر",
     "author": "مريم الحيسي",
