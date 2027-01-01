@@ -42,6 +42,30 @@ window.BOOKS = [
     "part": "5"
   },
   {
+    "id": "bsatyn-arbstan",
+    "title": "بساتين عربستان",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "history",
+      "horror",
+      "thriller"
+    ],
+    "desc": "في زمنٍ يسبق الإسلام، تشهد الفتاة الفارسية أفسار مقتل والدها الساحر آشور، فتكرّس سنواتها لتكوين عصبة من الساحرات للثأر من الساحرة العربية دعجاء وابنتها. على الضفة الأخرى في أرض اليمامة، تؤسس دعجاء عصبتها مدعومةً بخواتم سحرية وقوى من العالم الآخر لحماية بناتها، لتندلع حرب دامية تتشابك فيها الخيانة والانتقام.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798824954/ae57de65dae7b9d0faa15aa2a779d1ef.jpg",
+    "pages": "",
+    "date": "2027-01-01",
+    "added": 1798825835740,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/4gknvbu2uw44d1p/%25D8%25A8%25D8%25B3%25D8%25A7%25D8%25AA%25D9%258A%25D9%2586_%25D8%25B9%25D8%25B1%25D8%25A8%25D8%25B3%25D8%25AA%25D8%25A7%25D9%2586_1%25E2%2581%25A9.pdf/file",
+      "extra": ""
+    },
+    "series": "بساتين عربستان",
+    "part": "1"
+  },
+  {
     "id": "fy-qlby-antha-abrya",
     "title": "في قلبي أنثى عبرية",
     "author": "د خولة حمدي",
