@@ -133,6 +133,30 @@ window.BOOKS = [
     "part": "5"
   },
   {
+    "id": "asba-alshyatyn",
+    "title": "عصبة الشياطين",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "history",
+      "horror",
+      "thriller"
+    ],
+    "desc": "مباشرةً عقب العاصفة التي عصفت بعصبة دعجاء، تسعى ابنتها هنان لتشكيل عصبة جديدة من الشياطين للانتقام من المشعوذة الفارسية أفسار. يتصاعد الصراع مع اتساع دائرة التورط لتشمل الجني أزرق واليتيمة أنمار، فيما تتكشف خيوط جديدة تعمّق العداوة بين العرب وسحرة فارس.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798824954/6f08dc47ee9a32f0ab0cf7e7b1899ef4.jpg",
+    "pages": "",
+    "date": "2027-01-01",
+    "added": 1798826010409,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/ggvp512l8b51mfm/%25D8%25A8%25D8%25B3%25D8%25A7%25D8%25AA%25D9%258A%25D9%2586_%25D8%25B9%25D8%25B1%25D8%25A8%25D8%25B3%25D8%25AA%25D8%25A7%25D9%2586_2_%25D8%25B9%25D8%25B5%25D8%25A8%25D8%25A9_%25D8%25A7%25D9%2584%25D8%25B4%25D9%258A%25D8%25A7%25D8%25B7%25D9%258A%25D9%2586.pdf/file",
+      "extra": ""
+    },
+    "series": "بساتين عربستان",
+    "part": "2"
+  },
+  {
     "id": "lanha-kyara",
     "title": "لأنها كيارا",
     "author": "سما سامي",
