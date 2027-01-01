@@ -956,6 +956,30 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "alarja",
+    "title": "العرجاء",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "history",
+      "horror",
+      "thriller"
+    ],
+    "desc": "يعود الخطر في عهد جديد تتصدّره نافجة الملقبة بـ«العرجاء»، والتي تخوض رحلة شاقة لمواجهة تهديدٍ غامض تشكّله طائفة المتنورين. يلتفّ حولها رفقاء أبرزهم الفارسة رافدة ورامية السهام الملثمة كميت وعوراء برفقة الجني زمجد، لتبدأ ملحمة تتجاوز ثأر الساحرات القديم.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798824956/Screenshot_20270101_182204_Google.jpg",
+    "pages": "",
+    "date": "2027-01-01",
+    "added": 1798826508075,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/er90vnm4zm8yhcg/%25D8%25A8%25D8%25B3%25D8%25A7%25D8%25AA%25D9%258A%25D9%2586_%25D8%25B9%25D8%25B1%25D8%25A8%25D8%25B3%25D8%25AA%25D8%25A7%25D9%2586_4_%25D8%25A7%25D9%2584%25D8%25B9%25D8%25B1%25D8%25AC%25D8%25A7%25D8%25A1%25E2%2581%25A9.pdf/file",
+      "extra": ""
+    },
+    "series": "بساتين عربستان",
+    "part": "4"
+  },
+  {
     "id": "fn-allambalaa",
     "title": "فن اللامبالاة",
     "author": "مارك مانسون",
