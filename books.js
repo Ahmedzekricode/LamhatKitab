@@ -1244,6 +1244,30 @@ window.BOOKS = [
     "part": "3"
   },
   {
+    "id": "jhym-alaabryn",
+    "title": "جحيم العابرين",
+    "author": "أسامة المسلم",
+    "cats": [
+      "horror",
+      "mystery",
+      "thriller",
+      "fantasy",
+      "dark"
+    ],
+    "desc": "تجري خلال ليلة واحدة على طريق جبلي منعزل جنوب السعودية ارتبط بحوادث اختفاء غامضة؛ حين تتعطل سيارة عاصم وتوافق يُمنى على إيصاله، لتنحرف الرحلة نحو الغابة وتتحول إلى مطاردة مرعبة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798884144/b3da12e235af300b71c3b89361645fb1.jpg",
+    "pages": "",
+    "date": "2027-01-02",
+    "added": 1798885058280,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/xcwk2yd1bf8c3ya/%25D8%25AC%25D8%25AD%25D9%258A%25D9%2585_%25D8%25A7%25D9%2584%25D8%25B9%25D8%25A7%25D8%25A8%25D8%25B1%25D9%258A%25D9%2586.pdf/file",
+      "extra": ""
+    },
+    "series": "الخماسية الأولى"
+  },
+  {
     "id": "skhb-alkhsyf",
     "title": "صخب الخسيف",
     "author": "أسامة المسلم",
