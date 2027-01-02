@@ -2466,6 +2466,31 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "whj-albnfsj-2",
+    "title": "وهج البنفسج 2",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "adventure",
+      "drama",
+      "social",
+      "scifi"
+    ],
+    "desc": "تنتقل الحكاية إلى «رازي»، شاب عاش في قرية معزولة بدافع خوف والدته عليه، قبل أن يلتقي بمريم الفتاة الجريئة القادمة من المدينة. ينطلق الاثنان في رحلة خارج حدود القرية مشحونة بالمخاطر والتساؤلات حول الحب والخيال والهوية وارتباطها بالجزء الأول.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798882957/b1f111942f37d0c76a9cef0f5b34e02b.jpg",
+    "pages": "",
+    "date": "2027-01-02",
+    "added": 1798883568628,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/37xg9nu3ptaivc2/%25D9%2588%25D9%2587%25D8%25AC_%25D8%25A7%25D9%2584%25D8%25A8%25D9%2586%25D9%2581%25D8%25B3%25D8%25AC_2.pdf/file",
+      "extra": ""
+    },
+    "series": "وهج البنفسج",
+    "part": "2"
+  },
+  {
     "id": "study-in-scarlet",
     "title": "لاراسيا إثارة ثأر",
     "author": "نجاح سلامة",
