@@ -2126,6 +2126,31 @@ window.BOOKS = [
     "series": "رسائل من"
   },
   {
+    "id": "whj-albnfsj",
+    "title": "وهج البنفسج",
+    "author": "أسامة المسلم",
+    "cats": [
+      "fantasy",
+      "adventure",
+      "drama",
+      "social",
+      "scifi"
+    ],
+    "desc": "تنطلق القصة من «هياء»، ابنة رجل ثري تعيش برفقة مربيتها حليمة، حين تجد نفسها بعد توزيع الكعك على الجيران متورطةً في عوالم مكتبة مرتبطة بأمين. تستيقظ داخل أحداث الروايات التي تقرؤها فاقدةً يقينها بهويتها، بينما يلاحقها سر زهرة البنفسج المتكررة في كل كتاب.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798882957/9ff2430670e4a82b8e0115d689e9c1fb.jpg",
+    "pages": "",
+    "date": "2027-01-02",
+    "added": 1798883411857,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/02912usn3c7z9wz/%25D9%2588%25D9%2587%25D8%25AC_%25D8%25A7%25D9%2584%25D8%25A8%25D9%2586%25D9%2581%25D8%25B3%25D8%25AC.pdf/file",
+      "extra": ""
+    },
+    "series": "وهج البنفسج",
+    "part": "1"
+  },
+  {
     "id": "stwkhwlm",
     "title": "ستوكهولم",
     "author": "شهد قربان",
