@@ -1779,6 +1779,30 @@ window.BOOKS = [
     "part": "0"
   },
   {
+    "id": "ajyj",
+    "title": "أجيج",
+    "author": "أسامة المسلم",
+    "cats": [
+      "horror",
+      "mystery",
+      "thriller",
+      "fantasy",
+      "dark"
+    ],
+    "desc": "تدور حول يُسرى، الابنة البكر المنبوذة من أسرتها القاسية باستثناء والدها، والتي تعاني كدمات غامضة ونوبات تشتد كلما اقترب منها خطّاب جدد. ومع حضور داوود ودينا، يتأرجح الصراع بين التفسير النفسي وتدخل قوى خفية.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798884143/070a40f38e9c070c4a9e5d4fbb9ff596.jpg",
+    "pages": "",
+    "date": "2027-01-02",
+    "added": 1798884742275,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/16vvxhdn6fx2lyq/%25D8%25A7%25D9%2594%25D8%25AC%25D9%258A%25D8%25AC_.pdf/file",
+      "extra": ""
+    },
+    "series": "الخماسية الأولى"
+  },
+  {
     "id": "jwmana",
     "title": "جومانا",
     "author": "أحمد آل حمدان",
