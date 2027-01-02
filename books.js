@@ -1646,6 +1646,30 @@ window.BOOKS = [
     "part": "2"
   },
   {
+    "id": "shbka-alankbwt",
+    "title": "شبكة العنكبوت",
+    "author": "أسامة المسلم",
+    "cats": [
+      "horror",
+      "mystery",
+      "thriller",
+      "fantasy",
+      "dark"
+    ],
+    "desc": "تلتقي ثلاث صديقات (منى، سارة، نجوى) لقضاء عطلة في منزل منى، فتصادفن جارة مريبة تُدعى «أم حسن» تثير شكوكهن وتقودهن بفضولهن إلى أسرار مظلمة ومصائد نفسية متشابكة.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798884144/6bb6df8e681f36f2da05e4a8a0e13b37.jpg",
+    "pages": "",
+    "date": "2027-01-02",
+    "added": 1798885259029,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/h5fhwi5trldglmv/%25D8%25B4%25D8%25A8%25D9%2583%25D8%25A9_%25D8%25A7%25D9%2584%25D8%25B9%25D9%2586%25D9%2583%25D8%25A8%25D9%2588%25D8%25AA.pdf/file",
+      "extra": ""
+    },
+    "series": "الخماسية الأولى"
+  },
+  {
     "id": "sraa-almlkat",
     "title": "صراع الملكات",
     "author": "أسامة المسلم",
