@@ -2046,6 +2046,30 @@ window.BOOKS = [
     "part": "1"
   },
   {
+    "id": "ard-alqrabyn",
+    "title": "أرض القرابين",
+    "author": "أسامة المسلم",
+    "cats": [
+      "horror",
+      "mystery",
+      "thriller",
+      "fantasy",
+      "dark"
+    ],
+    "desc": "يحصل أستاذ التاريخ تركي على تصاريح لزيارة موقع أثري معزول في مصر برفقة عائلته ومرافقين، لكن خطأً غير مقصود يرتبط بطقس ذبح خروف يطلق سلسلة من الأحداث والطلاسم المرعبة التي تهدد الجميع.",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798884143/925bbf09f207e403a8f2b19d742f7817.jpg",
+    "pages": "",
+    "date": "2027-01-02",
+    "added": 1798884897041,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/smgb9uqeaypz4ol/%25D8%25A7%25D8%25B1%25D8%25B6_%25D8%25A7%25D9%2584%25D9%2582%25D8%25B1%25D8%25A7%25D8%25A8%25D9%258A%25D9%2586_.pdf/file",
+      "extra": ""
+    },
+    "series": "الخماسية الأولى"
+  },
+  {
     "id": "ashyra-brhwt",
     "title": "عشيرة برهوت",
     "author": "أحمد خالد مصطفى",
