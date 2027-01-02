@@ -1559,6 +1559,30 @@ window.BOOKS = [
     "part": "4"
   },
   {
+    "id": "sad-aldbas",
+    "title": "سعد الدباس",
+    "author": "أسامة المسلم",
+    "cats": [
+      "horror",
+      "mystery",
+      "thriller",
+      "fantasy",
+      "dark"
+    ],
+    "desc": "يتجمع خمسة إخوة في بيت والدهم القديم المقرر إزالته لتوديع ذكرياتهم، قبل أن تتحول الجلسة الدافئة إلى كابوس إثر العثور على صورة غامضة لصبي توقظ لعنة مرتبطة بـ«سعد» و«أم سعد».",
+    "cover": "https://res.cloudinary.com/k3vxq0os/image/upload/v1798884142/bb70725032cd9267b4069aee78a71847.jpg",
+    "pages": "",
+    "date": "2027-01-02",
+    "added": 1798885364947,
+    "featured": false,
+    "links": {
+      "telegram": "",
+      "mediafire": "https://www.mediafire.com/file/0rurjiqntm91guy/%25D8%25B3%25D8%25B9%25D8%25AF_%25D8%25A7%25D9%2584%25D8%25AF%25D8%25A8%25D8%25A7%25D8%25B3.pdf/file",
+      "extra": ""
+    },
+    "series": "الخماسية الأولى"
+  },
+  {
     "id": "rsayl-mn-altabayn",
     "title": "رسائل من التابعين",
     "author": "أدهم شرقاوي",
